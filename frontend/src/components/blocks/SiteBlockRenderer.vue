@@ -177,6 +177,13 @@ function submitDemoForm() {
           class="p-6 sm:p-8 md:col-span-5"
           :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius, border: `1px solid ${theme.primaryColor}33` }"
         >
+          <img
+            v-if="block.data.image"
+            :src="block.data.image"
+            alt=""
+            class="mb-4 h-48 w-full object-cover"
+            :style="{ borderRadius: theme.borderRadius }"
+          />
           <div class="text-xs font-semibold uppercase tracking-wider" :style="{ color: theme.primaryColor }">
             {{ block.data.highlight || 'Актуально' }}
           </div>
@@ -220,6 +227,9 @@ function submitDemoForm() {
               {{ block.data.primaryCta }}
             </button>
           </div>
+        </div>
+        <div v-if="block.data.image" class="mt-8 overflow-hidden" :style="{ borderRadius: theme.borderRadius }">
+          <img :src="block.data.image" alt="" class="h-64 w-full object-cover sm:h-80 md:h-96" />
         </div>
       </div>
 
@@ -384,13 +394,19 @@ function submitDemoForm() {
             :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius }"
           >
             <div
-              class="mb-4 flex h-36 items-end p-4"
+              class="relative mb-4 flex h-44 items-end overflow-hidden p-4"
               :style="{
                 background: `linear-gradient(135deg, ${theme.primaryColor}33, ${theme.primaryColor}88)`,
                 borderRadius: theme.borderRadius,
               }"
             >
-              <span class="rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+              <img
+                v-if="item.image"
+                :src="item.image"
+                alt=""
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+              <span class="relative z-10 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                 {{ item.tag }}
               </span>
             </div>

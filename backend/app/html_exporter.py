@@ -31,10 +31,12 @@ def _render_block(blk: dict[str, Any], theme: dict[str, Any]) -> str:
         )
         hl = f"<div class='sf-hl'>{_e(d.get('highlight'))}</div>" if d.get("highlight") else ""
         if hero_layout == "split":
-            hero_items = d.get("items") or [
-                {"label": "Запуск", "value": "от 3 дней"},
-                {"label": "Поддержка", "value": "24/7"},
-            ]
+            hero_img = (
+                f"<img src='{_e(d.get('image'))}' alt='' class='sf-hero-img'>"
+                if d.get("image")
+                else ""
+            )
+            hero_items = d.get("items") or []
             rows = "".join(
                 f"<div class='sf-split-row'><span>{_e(it.get('label'))}</span><b>{_e(it.get('value'))}</b></div>"
                 for it in hero_items
@@ -43,18 +45,23 @@ def _render_block(blk: dict[str, Any], theme: dict[str, Any]) -> str:
                 f"<section class='sf-hero'><div class='sf-wrap sf-hero-split'>"
                 f"<div>{badge}<h1>{_e(d.get('title'))}</h1><p class='sf-sub'>{_e(d.get('subtitle'))}</p>"
                 f"<div class='sf-actions'><a href='#sf-contact' class='sf-btn'>{_e(d.get('primaryCta'))}</a>{sec_cta}</div></div>"
-                f"<div class='sf-card sf-hero-box'><div class='sf-tag'>{_e(d.get('highlight') or 'Актуально')}</div>"
+                f"<div class='sf-card sf-hero-box'>{hero_img}<div class='sf-tag'>{_e(d.get('highlight') or 'Актуально')}</div>"
                 f"<div class='sf-split-list'>{rows}</div></div>"
                 f"</div></section>"
             )
         if hero_layout == "editorial":
+            hero_banner = (
+                f"<div class='sf-ed-img-wrap'><img src='{_e(d.get('image'))}' alt='' class='sf-ed-img'></div>"
+                if d.get("image")
+                else ""
+            )
             return (
                 f"<section class='sf-hero'><div class='sf-wrap'>"
                 f"<div class='sf-ed-top'>{_e(d.get('badge') or 'Проект')}</div>"
                 f"<h1 class='sf-ed-h1'>{_e(d.get('title'))}</h1>"
                 f"<div class='sf-ed-row'><p class='sf-sub'>{_e(d.get('subtitle'))}</p>"
                 f"<a href='#sf-contact' class='sf-btn'>{_e(d.get('primaryCta'))}</a></div>"
-                f"</div></section>"
+                f"{hero_banner}</div></section>"
             )
         return (
             f"<section class='sf-hero sf-center'><div class='sf-wrap sf-narrow'>"
@@ -90,12 +97,14 @@ def _render_block(blk: dict[str, Any], theme: dict[str, Any]) -> str:
 
     if btype == "gallery":
         head = f"<div class='sf-head'><h2 class='sf-h2'>{_e(d.get('title'))}</h2><p class='sf-muted'>{_e(d.get('subtitle'))}</p></div>"
-        cards = "".join(
-            f"<div class='sf-card'><div class='sf-gal-img'><span>{_e(it.get('tag'))}</span></div>"
-            f"<h3>{_e(it.get('title'))}</h3><p class='sf-muted'>{_e(it.get('description'))}</p></div>"
-            for it in (d.get("items") or [])
-        )
-        return f"<section class='sf-sec'><div class='sf-wrap'>{head}<div class='sf-grid-3'>{cards}</div></div></section>"
+        cards = []
+        for it in d.get("items") or []:
+            img_tag = f"<img src='{_e(it.get('image'))}' alt='' class='sf-gal-photo'>" if it.get("image") else ""
+            cards.append(
+                f"<div class='sf-card'><div class='sf-gal-img'>{img_tag}<span class='sf-gal-tag'>{_e(it.get('tag'))}</span></div>"
+                f"<h3>{_e(it.get('title'))}</h3><p class='sf-muted'>{_e(it.get('description'))}</p></div>"
+            )
+        return f"<section class='sf-sec'><div class='sf-wrap'>{head}<div class='sf-grid-3'>{''.join(cards)}</div></div></section>"
 
     if btype == "pricing":
         head = f"<div class='sf-head'><h2 class='sf-h2'>{_e(d.get('title'))}</h2><p class='sf-muted'>{_e(d.get('subtitle'))}</p></div>"
@@ -236,7 +245,12 @@ def render_site_html(site: dict[str, Any]) -> str:
     .sf-list {{ max-width: 820px; margin: 0 auto; }}
     .sf-list-row {{ display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: {border_rule}; }}
     .sf-num {{ color: var(--primary); font-weight: 700; margin-right: 8px; }}
-    .sf-gal-img {{ height: 130px; border-radius: calc(var(--radius) * 0.7); background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(99,102,241,0.6)); display: flex; align-items: flex-end; padding: 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600; }}
+    .sf-gal-img {{ position: relative; overflow: hidden; height: 180px; border-radius: calc(var(--radius) * 0.7); background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(99,102,241,0.6)); display: flex; align-items: flex-end; padding: 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600; }}
+    .sf-gal-photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+    .sf-gal-tag {{ position: relative; z-index: 2; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px); }}
+    .sf-hero-img {{ width: 100%; height: 220px; object-fit: cover; border-radius: calc(var(--radius) * 0.7); margin-bottom: 16px; display: block; }}
+    .sf-ed-img-wrap {{ margin-top: 32px; overflow: hidden; border-radius: var(--radius); border: {border_rule}; }}
+    .sf-ed-img {{ width: 100%; height: 360px; object-fit: cover; display: block; }}
     .sf-price-card {{ display: flex; flex-direction: column; justify-content: space-between; }}
     .sf-popular {{ border: 2px solid var(--primary); }}
     .sf-price-top {{ display: flex; justify-content: space-between; align-items: center; }}
@@ -263,6 +277,8 @@ def render_site_html(site: dict[str, Any]) -> str:
       .sf-hero-split, .sf-grid-3, .sf-grid-2, .sf-ed-row, .sf-list-row {{ grid-template-columns: 1fr; flex-direction: column; align-items: stretch; }}
       .sf-grid-4 {{ grid-template-columns: repeat(2, 1fr); }}
       .sf-span-2 {{ grid-column: span 1; }}
+      .sf-ed-img {{ height: 220px; }}
+      .sf-hero-img {{ height: 180px; }}
     }}
     """
     return (

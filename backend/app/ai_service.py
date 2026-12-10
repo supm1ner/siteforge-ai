@@ -164,38 +164,67 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
     if any(k in p for k in ("кофе", "кафе", "пекар", "ресторан", "пицц", "кондитер")):
         brand = "Покровка 19"
         theme = {
-            "primaryColor": "#c85a32",
+            "primaryColor": "#b45309",
             "bgColor": "#F6F0E4",
             "surfaceColor": "#FCF8F0",
             "textColor": "#231A15",
             "mutedColor": "#6b5b52",
             "fontFamily": "Georgia, serif",
-            "borderRadius": "16px",
+            "borderRadius": "14px",
             "heroLayout": "split",
             "featuresLayout": "list",
             "designStyle": "editorial-light",
         }
-        badge = "Спешелти кофе и пекарня"
-        hero_title = "Свежая обжарка и слоёная выпечка к 8 утра"
-        hero_sub = "Варим фильтр на зерне из Эфиопии и Колумбии. Выпекаем круассаны на фермерском масле каждые два часа."
-        primary_cta = "Забронировать стол"
-        secondary_cta = "Меню дня"
-        highlight = "Скидка 15% на кофе в свою кружку весь день"
-        hero_items = [
-            {"label": "Фильтр Эфиопия", "value": "270 ₽"},
-            {"label": "Миндальный круассан", "value": "310 ₽"},
-            {"label": "Пряный раф", "value": "340 ₽"},
-        ]
-        features = [
-            {"title": "Фильтр-кофе — 270 ₽", "description": "Эфиопия Гуджи: бергамот, персик и жасмин, 250 мл."},
-            {"title": "Миндальный круассан — 310 ₽", "description": "Хрустящее слоёное тесто с миндальным франжипаном."},
-            {"title": "Флэт уайт на овсяном — 310 ₽", "description": "Двойной эспрессо на бразильском зерне, 200 мл."},
-        ]
-        stats_items = [
-            {"value": "08:00", "label": "Открытие каждое утро"},
-            {"value": "18 сортов", "label": "Зерна в ротации"},
-            {"value": "4.9 ★", "label": "Рейтинг на Картах"},
-            {"value": "15 мин", "label": "Доставка по району"},
+        blocks = [
+            {"id": "b1", "type": "header", "data": {"brand": brand, "links": ["Меню", "Отзывы", "Адрес"], "ctaText": "Забронировать стол"}},
+            {
+                "id": "b2",
+                "type": "hero",
+                "data": {
+                    "badge": "Спешелти кофе и пекарня • 08:00–22:00",
+                    "title": "Свежая обжарка и слоёная выпечка к 8 утра",
+                    "subtitle": "Варим фильтр на зерне из Эфиопии и Колумбии. Выпекаем круассаны на фермерском масле каждые два часа.",
+                    "primaryCta": "Забронировать стол",
+                    "secondaryCta": "Смотреть меню",
+                    "highlight": "Москва, Покровка, 19",
+                    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
+                    "items": [
+                        {"label": "Фильтр Эфиопия", "value": "270 ₽"},
+                        {"label": "Миндальный круассан", "value": "310 ₽"},
+                        {"label": "Пряный раф", "value": "340 ₽"},
+                    ],
+                },
+            },
+            {
+                "id": "b3",
+                "type": "gallery",
+                "data": {
+                    "title": "Позиции дня",
+                    "subtitle": "Готовим с раннего утра из свежих продуктов",
+                    "items": [
+                        {"title": "Фильтр Эфиопия Гуджи", "tag": "270 ₽", "description": "Ноты бергамота, персика и жасмина.", "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Миндальный круассан", "tag": "310 ₽", "description": "Слоёное тесто на сливочном масле с франжипаном.", "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Завтрак с лососем", "tag": "590 ₽", "description": "Бриошь, яйцо пашот, авокадо и зелень.", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80"},
+                    ],
+                },
+            },
+            {
+                "id": "b4",
+                "type": "testimonials",
+                "data": {
+                    "title": "Гости о нас",
+                    "items": [
+                        {"author": "Мария К.", "role": "Постоянный гость", "text": "Лучший утренний фильтр на Покровке и тихий второй этаж для работы."},
+                        {"author": "Артём В.", "role": "Дизайнер", "text": "Забегаю за миндальным круассаном перед работой уже второй год."},
+                    ],
+                },
+            },
+            {
+                "id": "b5",
+                "type": "contact",
+                "data": {"title": "Ждём вас в гости", "subtitle": "Ежедневно с 08:00 до 22:00", "email": "hi@pokrovka19.ru", "phone": "+7 (495) 621-19-08", "address": "Москва, ул. Покровка, 19", "buttonText": "Забронировать столик"},
+            },
+            {"id": "b6", "type": "footer", "data": {"brand": brand, "copyright": "© 2026 Покровка 19.", "links": ["Меню", "Доставка", "Telegram"]}},
         ]
     elif any(k in p for k in ("паркур", "фриран", "фитнес", "йога", "спорт", "трениров", "зал")):
         brand = "URBAN JUMP"
@@ -206,68 +235,123 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "textColor": "#F5F5F7",
             "mutedColor": "#9CA3AF",
             "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "2px",
+            "borderRadius": "4px",
             "heroLayout": "editorial",
             "featuresLayout": "bento",
             "designStyle": "brutalist-grid",
         }
-        badge = "Крытый зал 1 200 м² • Москва"
-        hero_title = "Паркур и фриран с нуля до уверенных связок за 12 недель"
-        hero_sub = "Поролоновая яма, бетонные и деревянные конструкции, маты и разбор техники с тренерами в группах до 10 человек."
-        primary_cta = "Записаться на пробное"
-        secondary_cta = "Расписание групп"
-        highlight = "Первая тренировка и страховка — 900 ₽"
-        hero_items = [
-            {"label": "Вт / Чт 19:00", "value": "База"},
-            {"label": "Ср / Пт 20:00", "value": "Акробатика"},
-            {"label": "Сб 14:00", "value": "Открытый зал"},
-        ]
-        features = [
-            {"title": "Безопасный старт", "description": "Прыжковые подушки, мягкие маты и подводящие упражнения без риска травм."},
-            {"title": "Малые группы до 10 человек", "description": "Тренер ставит технику каждому ученику и страхует на элементах."},
-            {"title": "Свободный доступ в зал", "description": "Приходите отрабатывать связки самостоятельно по выходным."},
-        ]
-        stats_items = [
-            {"value": "1 200 м²", "label": "Площадь зала"},
-            {"value": "8", "label": "Тренеров-практиков"},
-            {"value": "до 10", "label": "Человек в группе"},
-            {"value": "7 дней", "label": "Работаем без выходных"},
+        blocks = [
+            {"id": "b1", "type": "header", "data": {"brand": brand, "links": ["Зоны", "Группы", "Цены", "Запись"], "ctaText": "Пробное занятие"}},
+            {
+                "id": "b2",
+                "type": "hero",
+                "data": {
+                    "badge": "Крытый зал 1 200 м² • Москва",
+                    "title": "Паркур и фриран с нуля до уверенных связок",
+                    "subtitle": "Поролоновая яма, бетонные и деревянные конструкции, маты и разбор техники с тренерами в группах до 10 человек.",
+                    "primaryCta": "Записаться на пробное — 900 ₽",
+                    "secondaryCta": "Расписание",
+                    "highlight": "Первая тренировка со страховкой",
+                    "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80",
+                },
+            },
+            {
+                "id": "b3",
+                "type": "gallery",
+                "data": {
+                    "title": "Зоны зала",
+                    "subtitle": "Снаряды для базовой техники, акробатики и сложных связок",
+                    "items": [
+                        {"title": "Паркур-парк", "tag": "350 м²", "description": "Туры, перила и разноуровневые стенки для отработки прыжков.", "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Батуты и яма", "tag": "Безопасно", "description": "Изучение сальто и координации в воздухе с мягким приземлением.", "image": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Зона ОФП", "tag": "Сила и баланс", "description": "Турники, кольца и растяжка для профилактики травм.", "image": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"},
+                    ],
+                },
+            },
+            {
+                "id": "b4",
+                "type": "pricing",
+                "data": {
+                    "title": "Абонементы",
+                    "subtitle": "Можно приходить в группу или на открытый ковёр",
+                    "items": [
+                        {"name": "Разовое", "price": "900 ₽", "period": "/ визит", "popular": False, "features": ["Любая группа", "Аренда шкафчика", "Разбор с тренером"], "cta": "Записаться"},
+                        {"name": "8 занятий", "price": "6 400 ₽", "period": "/ мес", "popular": True, "features": ["2 раза в неделю", "Заморозка 7 дней", "Открытый зал в Сб"], "cta": "Купить"},
+                        {"name": "Безлимит", "price": "9 900 ₽", "period": "/ мес", "popular": False, "features": ["Все группы", "Свободный вход 7 дней", "2 персональные"], "cta": "Выбрать"},
+                    ],
+                },
+            },
+            {
+                "id": "b5",
+                "type": "contact",
+                "data": {"title": "Запись на пробную тренировку", "subtitle": "Зал в 5 минутах от м. Электрозаводская", "email": "jump@urban.ru", "phone": "+7 (495) 902-14-88", "address": "Москва, ул. Большая Семёновская, 42", "buttonText": "Забронировать место"},
+            },
+            {"id": "b6", "type": "footer", "data": {"brand": brand, "copyright": "© 2026 URBAN JUMP.", "links": ["Расписание", "Тренеры", "Telegram"]}},
         ]
     elif any(k in p for k in ("стоматолог", "клиник", "врач", "медиц", "красот", "салон")):
         brand = "Estetica Clinic"
         theme = {
-            "primaryColor": "#0ea5e9",
+            "primaryColor": "#0284c7",
             "bgColor": "#F8FAFC",
             "surfaceColor": "#FFFFFF",
             "textColor": "#0F172A",
             "mutedColor": "#475569",
             "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "20px",
+            "borderRadius": "18px",
             "heroLayout": "split",
             "featuresLayout": "cards",
             "designStyle": "editorial-light",
         }
-        badge = "Бережная стоматология"
-        hero_title = "Точная диагностика и лечение без боли с первого визита"
-        hero_sub = "3D-снимок, план лечения с фиксированной сметой до начала процедур и внимательные врачи со стажем от 10 лет."
-        primary_cta = "Записаться на приём"
-        secondary_cta = "Прайс-лист"
-        highlight = "Бесплатная первичная консультация и КТ-разбор"
-        hero_items = [
-            {"label": "Гигиена AirFlow", "value": "5 500 ₽"},
-            {"label": "Лечение кариеса", "value": "от 6 900 ₽"},
-            {"label": "3D-диагностика", "value": "0 ₽"},
-        ]
-        features = [
-            {"title": "Врачи со стажем 10+ лет", "description": "Терапевты, ортопеды и хирурги работают в одной команде."},
-            {"title": "Лечение под микроскопом", "description": "Сохраняем живые ткани зуба с точностью до долей миллиметра."},
-            {"title": "Фиксированная смета", "description": "Итоговая цена согласуется до лечения и не растёт в процессе."},
-        ]
-        stats_items = [
-            {"value": "12 лет", "label": "Работаем в Москве"},
-            {"value": "4.95 ★", "label": "На ПроДокторов"},
-            {"value": "30 мин", "label": "Готовность 3D-плана"},
-            {"value": "5 лет", "label": "Гарантия на пломбы"},
+        blocks = [
+            {"id": "b1", "type": "header", "data": {"brand": brand, "links": ["Услуги", "Врачи", "Вопросы", "Контакты"], "ctaText": "Записаться"}},
+            {
+                "id": "b2",
+                "type": "hero",
+                "data": {
+                    "badge": "Бережная стоматология",
+                    "title": "Точная диагностика и лечение без боли с первого визита",
+                    "subtitle": "3D-снимок, план лечения с фиксированной сметой до начала процедур и врачи со стажем от 10 лет.",
+                    "primaryCta": "Записаться на приём",
+                    "secondaryCta": "Прайс-лист",
+                    "highlight": "Бесплатный КТ-разбор",
+                    "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80",
+                    "items": [
+                        {"label": "Гигиена AirFlow", "value": "5 500 ₽"},
+                        {"label": "Лечение кариеса", "value": "от 6 900 ₽"},
+                        {"label": "3D-диагностика", "value": "0 ₽"},
+                    ],
+                },
+            },
+            {
+                "id": "b3",
+                "type": "features",
+                "data": {
+                    "title": "Как проходит приём",
+                    "subtitle": "Без спешки и навязывания лишних процедур",
+                    "items": [
+                        {"title": "Врачи со стажем 10+ лет", "description": "Терапевты, ортопеды и хирурги работают в одной команде."},
+                        {"title": "Лечение под микроскопом", "description": "Сохраняем живые ткани зуба с точностью до долей миллиметра."},
+                        {"title": "Фиксированная смета", "description": "Итоговая цена согласуется до лечения и не меняется в процессе."},
+                    ],
+                },
+            },
+            {
+                "id": "b4",
+                "type": "faq",
+                "data": {
+                    "title": "Частые вопросы",
+                    "items": [
+                        {"q": "Больно ли лечить зубы?", "a": "Используем компьютерную анестезию и мягкую седацию, вы ничего не почувствуете."},
+                        {"q": "Сколько действует гарантия?", "a": "Официальная гарантия по договору — до 5 лет на пломбы и коронки."},
+                    ],
+                },
+            },
+            {
+                "id": "b5",
+                "type": "contact",
+                "data": {"title": "Запись на консультацию", "subtitle": "Подберём удобное окно на сегодня или завтра", "email": "care@estetica.ru", "phone": "+7 (495) 540-22-10", "address": "Москва, ул. Малая Бронная, 15", "buttonText": "Записаться"},
+            },
+            {"id": "b6", "type": "footer", "data": {"brand": brand, "copyright": "© 2026 Estetica Clinic.", "links": ["Лицензия", "Прайс", "Контакты"]}},
         ]
     elif any(k in p for k in ("архитектур", "дизайн", "интерьер", "ремонт", "бюро")):
         brand = "ФОРМА БЮРО"
@@ -283,27 +367,53 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "featuresLayout": "list",
             "designStyle": "brutalist-grid",
         }
-        badge = "Архитектура и интерьеры"
-        hero_title = "Частные дома и общественные пространства под ключ"
-        hero_sub = "Берём на себя всё: геологию, архитектурный проект, рабочие чертежи, комплектацию и авторский надзор."
-        primary_cta = "Обсудить объект"
-        secondary_cta = "Портфолио"
-        highlight = "47 реализованных объектов в Москве и области"
-        hero_items = [
-            {"label": "Дом в Переделкино", "value": "340 м²"},
-            {"label": "Офис на Яузе", "value": "620 м²"},
-            {"label": "Павильон у воды", "value": "95 м²"},
-        ]
-        features = [
-            {"title": "Архитектурный проект", "description": "Посадка на рельеф, 3D-визуализация и конструктивные узлы."},
-            {"title": "Рабочая документация", "description": "Детальные чертежи для строителей и инженерия без догадок."},
-            {"title": "Авторский надзор", "description": "Еженедельные выезды на стройку и контроль сметы."},
-        ]
-        stats_items = [
-            {"value": "47", "label": "Сданных объектов"},
-            {"value": "11 лет", "label": "Практики бюро"},
-            {"value": "0 ₽", "label": "Выезд на участок"},
-            {"value": "12 мес", "label": "Средний цикл стройки"},
+        blocks = [
+            {"id": "b1", "type": "header", "data": {"brand": brand, "links": ["Проекты", "Этапы", "Контакты"], "ctaText": "Обсудить объект"}},
+            {
+                "id": "b2",
+                "type": "hero",
+                "data": {
+                    "badge": "Архитектура и интерьеры • Москва",
+                    "title": "Частные дома и общественные пространства под ключ",
+                    "subtitle": "Берём на себя геологию, архитектурный проект, рабочие чертежи и авторский надзор до сдачи ключей.",
+                    "primaryCta": "Обсудить объект",
+                    "secondaryCta": "Портфолио",
+                    "highlight": "47 реализованных объектов",
+                    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+                },
+            },
+            {
+                "id": "b3",
+                "type": "gallery",
+                "data": {
+                    "title": "Реализованные объекты",
+                    "subtitle": "Дома и интерьеры последних лет",
+                    "items": [
+                        {"title": "Дом в Переделкино", "tag": "340 м²", "description": "Клинкерный кирпич, лиственница и панорамное остекление.", "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Офис на Яузе", "tag": "620 м²", "description": "Реконструкция кирпичного цеха 1928 года под IT-команду.", "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"},
+                        {"title": "Павильон у воды", "tag": "95 м²", "description": "Автономный гостевой дом из термоясеня и стали.", "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"},
+                    ],
+                },
+            },
+            {
+                "id": "b4",
+                "type": "features",
+                "data": {
+                    "title": "Этапы работы",
+                    "subtitle": "Фиксируем сроки и смету в договоре",
+                    "items": [
+                        {"title": "Концепция и 3D", "description": "Посадка дома на участок, планировки и фотореалистичные виды."},
+                        {"title": "Рабочая документация", "description": "Полный альбом чертежей для строителей и инженерия."},
+                        {"title": "Авторский надзор", "description": "Регулярные выезды на стройку и подбор материалов."},
+                    ],
+                },
+            },
+            {
+                "id": "b5",
+                "type": "contact",
+                "data": {"title": "Расчёт стоимости проекта", "subtitle": "Пришлите площадь и участок — подготовим смету", "email": "arch@forma.ru", "phone": "+7 (495) 810-24-11", "address": "Москва, Хлебозавод, 9", "buttonText": "Отправить бриф"},
+            },
+            {"id": "b6", "type": "footer", "data": {"brand": brand, "copyright": "© 2026 ФОРМА БЮРО.", "links": ["Проекты", "Instagram", "Контакты"]}},
         ]
     else:
         clean_words = [w for w in re.findall(r"[А-Яа-яA-Za-z0-9]+", prompt) if len(w) > 3]
@@ -321,71 +431,45 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "featuresLayout": "bento",
             "designStyle": "editorial-light" if is_light else "glass-dark",
         }
-        badge = "Готовое решение под ключ"
-        hero_title = f"{brand}: понятный сервис для ваших клиентов"
         short_desc = prompt.strip()[:120]
-        hero_sub = f"Направление: {short_desc}. Прозрачные условия, быстрая связь и запуск в короткие сроки."
-        primary_cta = "Начать сейчас"
-        secondary_cta = "Узнать подробнее"
-        highlight = "Первая консультация и расчёт бесплатно"
-        hero_items = [
-            {"label": "Запуск", "value": "от 3 дней"},
-            {"label": "Поддержка", "value": "24/7"},
-            {"label": "Договор", "value": "Фикс цена"},
-        ]
-        features = [
-            {"title": "Быстрый старт", "description": "Запускаем проект в кратчайшие сроки с понятным результатом."},
-            {"title": "Индивидуальный подход", "description": "Адаптируем решение под специфику вашей ниши."},
-            {"title": "Прозрачная смета", "description": "Фиксируем стоимость и сроки до начала работы."},
-        ]
-        stats_items = [
-            {"value": "3 дня", "label": "Средний запуск"},
-            {"value": "98%", "label": "Соблюдение сроков"},
-            {"value": "24/7", "label": "Связь с командой"},
-            {"value": "100%", "label": "Фиксированная смета"},
-        ]
-
-    return {
-        "title": f"{brand} — официальный сайт",
-        "theme": theme,
-        "blocks": [
+        blocks = [
+            {"id": "b1", "type": "header", "data": {"brand": brand, "links": ["Возможности", "Тарифы", "Контакты"], "ctaText": "Начать"}},
             {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
-                "type": "header",
-                "data": {"brand": brand, "links": ["Преимущества", "Тарифы", "Вопросы", "Контакты"], "ctaText": primary_cta},
-            },
-            {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
+                "id": "b2",
                 "type": "hero",
                 "data": {
-                    "badge": badge,
-                    "title": hero_title,
-                    "subtitle": hero_sub,
-                    "primaryCta": primary_cta,
-                    "secondaryCta": secondary_cta,
-                    "highlight": highlight,
-                    "items": hero_items,
+                    "badge": "Платформа под ключ",
+                    "title": f"{brand}: понятный сервис для ваших клиентов",
+                    "subtitle": f"Направление: {short_desc}. Прозрачные условия, быстрая связь и запуск без лишних задержек.",
+                    "primaryCta": "Начать сейчас",
+                    "secondaryCta": "Узнать подробнее",
+                    "highlight": "Первая консультация бесплатно",
+                    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+                    "items": [
+                        {"label": "Запуск", "value": "от 3 дней"},
+                        {"label": "Поддержка", "value": "24/7"},
+                        {"label": "Договор", "value": "Фикс цена"},
+                    ],
                 },
             },
             {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
-                "type": "stats",
-                "data": {"title": "Ключевые факты", "items": stats_items},
-            },
-            {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
+                "id": "b3",
                 "type": "features",
                 "data": {
                     "title": "Что вы получаете",
                     "subtitle": "Конкретные детали без лишних обещаний",
-                    "items": features,
+                    "items": [
+                        {"title": "Быстрый старт", "description": "Запускаем проект в кратчайшие сроки с понятным результатом."},
+                        {"title": "Индивидуальный подход", "description": "Адаптируем решение под специфику вашей ниши."},
+                        {"title": "Прозрачная смета", "description": "Фиксируем стоимость и сроки до начала работы."},
+                    ],
                 },
             },
             {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
+                "id": "b4",
                 "type": "pricing",
                 "data": {
-                    "title": "Тарифы и форматы",
+                    "title": "Тарифы",
                     "subtitle": "Оплата картой или по СБП",
                     "items": [
                         {"name": "Базовый", "price": "3 900 ₽", "period": "/ мес", "popular": False, "features": ["Базовый доступ", "Поддержка в чате", "Быстрый старт"], "cta": "Выбрать"},
@@ -395,24 +479,14 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
                 },
             },
             {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
+                "id": "b5",
                 "type": "contact",
-                "data": {
-                    "title": "Связаться с нами",
-                    "subtitle": "Отвечаем в течение 15 минут в рабочее время",
-                    "email": "hello@example.ru",
-                    "phone": "+7 (999) 240-18-90",
-                    "address": "Москва, центр",
-                    "buttonText": "Отправить заявку",
-                },
+                "data": {"title": "Связаться с нами", "subtitle": "Отвечаем в течение 15 минут", "email": "hello@example.ru", "phone": "+7 (999) 240-18-90", "address": "Москва, центр", "buttonText": "Отправить заявку"},
             },
-            {
-                "id": f"blk_{uuid.uuid4().hex[:8]}",
-                "type": "footer",
-                "data": {"brand": brand, "copyright": f"© 2026 {brand}.", "links": ["Политика", "Оферта", "Telegram"]},
-            },
-        ],
-    }
+            {"id": "b6", "type": "footer", "data": {"brand": brand, "copyright": f"© 2026 {brand}.", "links": ["Политика", "Оферта", "Telegram"]}},
+        ]
+
+    return {"title": f"{brand} — официальный сайт", "theme": theme, "blocks": blocks}
 
 
 SYSTEM_SITE_PROMPT = """Ты — профессиональный веб-дизайнер и копирайтер. Сгенерируй структуру лендинга на русском языке в формате строгого JSON.
