@@ -162,64 +162,148 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
     p = prompt.lower()
 
     if any(k in p for k in ("кофе", "кафе", "пекар", "ресторан", "пицц", "кондитер")):
-        brand = "Roast & Bloom"
+        brand = "Покровка 19"
         theme = {
-            "primaryColor": "#d97706",
-            "bgColor": "#1c1917",
-            "surfaceColor": "#292524",
-            "textColor": "#fafaf9",
-            "mutedColor": "#a8a29e",
+            "primaryColor": "#c85a32",
+            "bgColor": "#F6F0E4",
+            "surfaceColor": "#FCF8F0",
+            "textColor": "#231A15",
+            "mutedColor": "#6b5b52",
             "fontFamily": "Georgia, serif",
-            "borderRadius": "18px",
+            "borderRadius": "16px",
             "heroLayout": "split",
             "featuresLayout": "list",
+            "designStyle": "editorial-light",
         }
-        badge = "Авторская кухня и спешелти кофе"
-        hero_title = "Вкус, ради которого хочется замедлиться"
-        features = [
-            {"title": "Свежая обжарка", "description": "Зерно от локальных обжарщиков каждую неделю."},
-            {"title": "Выпечка с утра", "description": "Тёплые круассаны и десерты собственного производства."},
-            {"title": "Уютная атмосфера", "description": "Быстрый Wi-Fi, розетки и тихая зона для работы."},
+        badge = "Спешелти кофе и пекарня"
+        hero_title = "Свежая обжарка и слоёная выпечка к 8 утра"
+        hero_sub = "Варим фильтр на зерне из Эфиопии и Колумбии. Выпекаем круассаны на фермерском масле каждые два часа."
+        primary_cta = "Забронировать стол"
+        secondary_cta = "Меню дня"
+        highlight = "Скидка 15% на кофе в свою кружку весь день"
+        hero_items = [
+            {"label": "Фильтр Эфиопия", "value": "270 ₽"},
+            {"label": "Миндальный круассан", "value": "310 ₽"},
+            {"label": "Пряный раф", "value": "340 ₽"},
         ]
-    elif any(k in p for k in ("фитнес", "йога", "спорт", "трениров", "зал")):
-        brand = "APEX GYM"
+        features = [
+            {"title": "Фильтр-кофе — 270 ₽", "description": "Эфиопия Гуджи: бергамот, персик и жасмин, 250 мл."},
+            {"title": "Миндальный круассан — 310 ₽", "description": "Хрустящее слоёное тесто с миндальным франжипаном."},
+            {"title": "Флэт уайт на овсяном — 310 ₽", "description": "Двойной эспрессо на бразильском зерне, 200 мл."},
+        ]
+        stats_items = [
+            {"value": "08:00", "label": "Открытие каждое утро"},
+            {"value": "18 сортов", "label": "Зерна в ротации"},
+            {"value": "4.9 ★", "label": "Рейтинг на Картах"},
+            {"value": "15 мин", "label": "Доставка по району"},
+        ]
+    elif any(k in p for k in ("паркур", "фриран", "фитнес", "йога", "спорт", "трениров", "зал")):
+        brand = "URBAN JUMP"
         theme = {
-            "primaryColor": "#84cc16",
-            "bgColor": "#0a0a0a",
-            "surfaceColor": "#171717",
-            "textColor": "#fafafa",
-            "mutedColor": "#a3a3a3",
+            "primaryColor": "#b8f229",
+            "bgColor": "#0A0A0C",
+            "surfaceColor": "#141418",
+            "textColor": "#F5F5F7",
+            "mutedColor": "#9CA3AF",
             "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "12px",
+            "borderRadius": "2px",
             "heroLayout": "editorial",
             "featuresLayout": "bento",
+            "designStyle": "brutalist-grid",
         }
-        badge = "Персональный прогресс каждый день"
-        hero_title = "Сильное тело и энергия без изнурительных диет"
+        badge = "Крытый зал 1 200 м² • Москва"
+        hero_title = "Паркур и фриран с нуля до уверенных связок за 12 недель"
+        hero_sub = "Поролоновая яма, бетонные и деревянные конструкции, маты и разбор техники с тренерами в группах до 10 человек."
+        primary_cta = "Записаться на пробное"
+        secondary_cta = "Расписание групп"
+        highlight = "Первая тренировка и страховка — 900 ₽"
+        hero_items = [
+            {"label": "Вт / Чт 19:00", "value": "База"},
+            {"label": "Ср / Пт 20:00", "value": "Акробатика"},
+            {"label": "Сб 14:00", "value": "Открытый зал"},
+        ]
         features = [
-            {"title": "Опытные тренеры", "description": "Индивидуальная программа под ваши цели и здоровье."},
-            {"title": "Современный зал", "description": "Новые тренажёры и просторные залы для групповых занятий."},
-            {"title": "Гибкий график", "description": "Работаем с 07:00 до 23:00 без выходных."},
+            {"title": "Безопасный старт", "description": "Прыжковые подушки, мягкие маты и подводящие упражнения без риска травм."},
+            {"title": "Малые группы до 10 человек", "description": "Тренер ставит технику каждому ученику и страхует на элементах."},
+            {"title": "Свободный доступ в зал", "description": "Приходите отрабатывать связки самостоятельно по выходным."},
+        ]
+        stats_items = [
+            {"value": "1 200 м²", "label": "Площадь зала"},
+            {"value": "8", "label": "Тренеров-практиков"},
+            {"value": "до 10", "label": "Человек в группе"},
+            {"value": "7 дней", "label": "Работаем без выходных"},
         ]
     elif any(k in p for k in ("стоматолог", "клиник", "врач", "медиц", "красот", "салон")):
         brand = "Estetica Clinic"
         theme = {
             "primaryColor": "#0ea5e9",
-            "bgColor": "#f8fafc",
-            "surfaceColor": "#ffffff",
-            "textColor": "#0f172a",
+            "bgColor": "#F8FAFC",
+            "surfaceColor": "#FFFFFF",
+            "textColor": "#0F172A",
             "mutedColor": "#475569",
             "fontFamily": "Inter, system-ui, sans-serif",
             "borderRadius": "20px",
             "heroLayout": "split",
             "featuresLayout": "cards",
+            "designStyle": "editorial-light",
         }
-        badge = "Забота о здоровье и комфорте"
-        hero_title = "Бережный подход и точная диагностика с первого визита"
+        badge = "Бережная стоматология"
+        hero_title = "Точная диагностика и лечение без боли с первого визита"
+        hero_sub = "3D-снимок, план лечения с фиксированной сметой до начала процедур и внимательные врачи со стажем от 10 лет."
+        primary_cta = "Записаться на приём"
+        secondary_cta = "Прайс-лист"
+        highlight = "Бесплатная первичная консультация и КТ-разбор"
+        hero_items = [
+            {"label": "Гигиена AirFlow", "value": "5 500 ₽"},
+            {"label": "Лечение кариеса", "value": "от 6 900 ₽"},
+            {"label": "3D-диагностика", "value": "0 ₽"},
+        ]
         features = [
-            {"title": "Врачи высшей категории", "description": "Средний стаж специалистов — более 10 лет."},
-            {"title": "Без боли и стресса", "description": "Современное оборудование и деликатная анестезия."},
-            {"title": "Прозрачный план", "description": "Фиксируем стоимость лечения до начала процедур."},
+            {"title": "Врачи со стажем 10+ лет", "description": "Терапевты, ортопеды и хирурги работают в одной команде."},
+            {"title": "Лечение под микроскопом", "description": "Сохраняем живые ткани зуба с точностью до долей миллиметра."},
+            {"title": "Фиксированная смета", "description": "Итоговая цена согласуется до лечения и не растёт в процессе."},
+        ]
+        stats_items = [
+            {"value": "12 лет", "label": "Работаем в Москве"},
+            {"value": "4.95 ★", "label": "На ПроДокторов"},
+            {"value": "30 мин", "label": "Готовность 3D-плана"},
+            {"value": "5 лет", "label": "Гарантия на пломбы"},
+        ]
+    elif any(k in p for k in ("архитектур", "дизайн", "интерьер", "ремонт", "бюро")):
+        brand = "ФОРМА БЮРО"
+        theme = {
+            "primaryColor": "#1D4ED8",
+            "bgColor": "#EAE7DF",
+            "surfaceColor": "#F5F3EE",
+            "textColor": "#141413",
+            "mutedColor": "#57534E",
+            "fontFamily": "Georgia, serif",
+            "borderRadius": "0px",
+            "heroLayout": "editorial",
+            "featuresLayout": "list",
+            "designStyle": "brutalist-grid",
+        }
+        badge = "Архитектура и интерьеры"
+        hero_title = "Частные дома и общественные пространства под ключ"
+        hero_sub = "Берём на себя всё: геологию, архитектурный проект, рабочие чертежи, комплектацию и авторский надзор."
+        primary_cta = "Обсудить объект"
+        secondary_cta = "Портфолио"
+        highlight = "47 реализованных объектов в Москве и области"
+        hero_items = [
+            {"label": "Дом в Переделкино", "value": "340 м²"},
+            {"label": "Офис на Яузе", "value": "620 м²"},
+            {"label": "Павильон у воды", "value": "95 м²"},
+        ]
+        features = [
+            {"title": "Архитектурный проект", "description": "Посадка на рельеф, 3D-визуализация и конструктивные узлы."},
+            {"title": "Рабочая документация", "description": "Детальные чертежи для строителей и инженерия без догадок."},
+            {"title": "Авторский надзор", "description": "Еженедельные выезды на стройку и контроль сметы."},
+        ]
+        stats_items = [
+            {"value": "47", "label": "Сданных объектов"},
+            {"value": "11 лет", "label": "Практики бюро"},
+            {"value": "0 ₽", "label": "Выезд на участок"},
+            {"value": "12 мес", "label": "Средний цикл стройки"},
         ]
     else:
         clean_words = [w for w in re.findall(r"[А-Яа-яA-Za-z0-9]+", prompt) if len(w) > 3]
@@ -227,26 +311,39 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
         is_light = style == "light"
         theme = {
             "primaryColor": "#6366f1",
-            "bgColor": "#f8fafc" if is_light else "#090d16",
-            "surfaceColor": "#ffffff" if is_light else "#111827",
+            "bgColor": "#f8fafc" if is_light else "#07090F",
+            "surfaceColor": "#ffffff" if is_light else "#111624",
             "textColor": "#0f172a" if is_light else "#f8fafc",
             "mutedColor": "#475569" if is_light else "#94a3b8",
             "fontFamily": "Inter, system-ui, sans-serif",
             "borderRadius": "16px",
-            "heroLayout": "centered",
+            "heroLayout": "split" if is_light else "centered",
             "featuresLayout": "bento",
+            "designStyle": "editorial-light" if is_light else "glass-dark",
         }
-        badge = "Под ключ за несколько дней"
+        badge = "Готовое решение под ключ"
         hero_title = f"{brand}: понятный сервис для ваших клиентов"
+        short_desc = prompt.strip()[:120]
+        hero_sub = f"Направление: {short_desc}. Прозрачные условия, быстрая связь и запуск в короткие сроки."
+        primary_cta = "Начать сейчас"
+        secondary_cta = "Узнать подробнее"
+        highlight = "Первая консультация и расчёт бесплатно"
+        hero_items = [
+            {"label": "Запуск", "value": "от 3 дней"},
+            {"label": "Поддержка", "value": "24/7"},
+            {"label": "Договор", "value": "Фикс цена"},
+        ]
         features = [
             {"title": "Быстрый старт", "description": "Запускаем проект в кратчайшие сроки с понятным результатом."},
             {"title": "Индивидуальный подход", "description": "Адаптируем решение под специфику вашей ниши."},
-            {"title": "Поддержка 24/7", "description": "Всегда на связи и готовы помочь с развитием."},
+            {"title": "Прозрачная смета", "description": "Фиксируем стоимость и сроки до начала работы."},
         ]
-
-    short_desc = prompt.strip()
-    if len(short_desc) > 140:
-        short_desc = short_desc[:137] + "..."
+        stats_items = [
+            {"value": "3 дня", "label": "Средний запуск"},
+            {"value": "98%", "label": "Соблюдение сроков"},
+            {"value": "24/7", "label": "Связь с командой"},
+            {"value": "100%", "label": "Фиксированная смета"},
+        ]
 
     return {
         "title": f"{brand} — официальный сайт",
@@ -255,7 +352,7 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             {
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
                 "type": "header",
-                "data": {"brand": brand, "links": ["Преимущества", "Тарифы", "Отзывы", "Контакты"], "ctaText": "Оставить заявку"},
+                "data": {"brand": brand, "links": ["Преимущества", "Тарифы", "Вопросы", "Контакты"], "ctaText": primary_cta},
             },
             {
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
@@ -263,31 +360,24 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
                 "data": {
                     "badge": badge,
                     "title": hero_title,
-                    "subtitle": f"Направление: {short_desc}. Понятные условия, быстрая связь и прозрачный расчёт стоимости.",
-                    "primaryCta": "Начать сейчас",
-                    "secondaryCta": "Узнать подробнее",
-                    "highlight": "Первая консультация бесплатно",
+                    "subtitle": hero_sub,
+                    "primaryCta": primary_cta,
+                    "secondaryCta": secondary_cta,
+                    "highlight": highlight,
+                    "items": hero_items,
                 },
             },
             {
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
                 "type": "stats",
-                "data": {
-                    "title": "Ключевые показатели",
-                    "items": [
-                        {"value": "5+ лет", "label": "Опыта в нише"},
-                        {"value": "500+", "label": "Довольных клиентов"},
-                        {"value": "99%", "label": "Положительных отзывов"},
-                        {"value": "15 мин", "label": "Среднее время ответа"},
-                    ],
-                },
+                "data": {"title": "Ключевые факты", "items": stats_items},
             },
             {
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
                 "type": "features",
                 "data": {
-                    "title": "Почему выбирают нас",
-                    "subtitle": "Главные преимущества нашего предложения",
+                    "title": "Что вы получаете",
+                    "subtitle": "Конкретные детали без лишних обещаний",
                     "items": features,
                 },
             },
@@ -295,12 +385,12 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
                 "type": "pricing",
                 "data": {
-                    "title": "Тарифы и пакеты",
-                    "subtitle": "Выберите оптимальный вариант",
+                    "title": "Тарифы и форматы",
+                    "subtitle": "Оплата картой или по СБП",
                     "items": [
-                        {"name": "Старт", "price": "3 900 ₽", "period": "/ мес", "popular": False, "features": ["Базовый пакет", "Поддержка в чате", "Быстрый запуск"], "cta": "Выбрать"},
-                        {"name": "Оптимальный", "price": "7 900 ₽", "period": "/ мес", "popular": True, "features": ["Полный функционал", "Приоритетная поддержка", "Персональный куратор"], "cta": "Подключить"},
-                        {"name": "Премиум", "price": "15 900 ₽", "period": "/ мес", "popular": False, "features": ["Максимум возможностей", "Индивидуальная настройка", "Гарантия SLA"], "cta": "Обсудить"},
+                        {"name": "Базовый", "price": "3 900 ₽", "period": "/ мес", "popular": False, "features": ["Базовый доступ", "Поддержка в чате", "Быстрый старт"], "cta": "Выбрать"},
+                        {"name": "Оптимальный", "price": "7 900 ₽", "period": "/ мес", "popular": True, "features": ["Полный набор", "Приоритетный ответ", "Персональный куратор"], "cta": "Подключить"},
+                        {"name": "Про", "price": "14 900 ₽", "period": "/ мес", "popular": False, "features": ["Максимум опций", "Индивидуальная настройка", "Гарантия SLA"], "cta": "Обсудить"},
                     ],
                 },
             },
@@ -309,9 +399,9 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
                 "type": "contact",
                 "data": {
                     "title": "Связаться с нами",
-                    "subtitle": "Оставьте контакты — мы перезвоним в течение 15 минут",
-                    "email": "info@example.ru",
-                    "phone": "+7 (999) 000-11-22",
+                    "subtitle": "Отвечаем в течение 15 минут в рабочее время",
+                    "email": "hello@example.ru",
+                    "phone": "+7 (999) 240-18-90",
                     "address": "Москва, центр",
                     "buttonText": "Отправить заявку",
                 },
@@ -319,7 +409,7 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             {
                 "id": f"blk_{uuid.uuid4().hex[:8]}",
                 "type": "footer",
-                "data": {"brand": brand, "copyright": f"© 2026 {brand}. Все права защищены.", "links": ["Политика", "Оферта", "Telegram"]},
+                "data": {"brand": brand, "copyright": f"© 2026 {brand}.", "links": ["Политика", "Оферта", "Telegram"]},
             },
         ],
     }

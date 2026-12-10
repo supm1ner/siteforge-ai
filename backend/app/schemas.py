@@ -28,6 +28,7 @@ class SiteTheme(BaseModel):
     buttonEffect: str = "specular"  # classic | specular
     heroLayout: str = "centered"  # centered | split | editorial
     featuresLayout: str = "cards"  # cards | bento | list
+    designStyle: str = "glass-dark"  # glass-dark | editorial-light | brutalist-grid
 
 
 class SiteBlock(BaseModel):

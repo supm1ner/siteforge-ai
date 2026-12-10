@@ -466,6 +466,14 @@ function getBlockLabel(type: string) {
                   <option value="list">Список со строками</option>
                 </select>
               </div>
+              <div>
+                <label class="mb-1 block text-slate-400">Характер дизайна</label>
+                <select v-model="site.theme.designStyle" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white">
+                  <option value="glass-dark">Стекло и свечение</option>
+                  <option value="editorial-light">Журнальный (чистый)</option>
+                  <option value="brutalist-grid">Брутализм (жёсткая сетка)</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>

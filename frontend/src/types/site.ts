@@ -45,6 +45,7 @@ export interface SiteTheme {
   buttonEffect?: 'classic' | 'specular'
   heroLayout?: 'centered' | 'split' | 'editorial'
   featuresLayout?: 'cards' | 'bento' | 'list'
+  designStyle?: 'glass-dark' | 'editorial-light' | 'brutalist-grid'
 }
 
 export interface SiteBlock {

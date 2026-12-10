@@ -177,16 +177,18 @@ function submitDemoForm() {
           class="p-6 sm:p-8 md:col-span-5"
           :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius, border: `1px solid ${theme.primaryColor}33` }"
         >
-          <div class="text-xs font-semibold uppercase tracking-wider" :style="{ color: theme.primaryColor }">Ключевой фокус</div>
-          <div class="mt-3 text-xl font-bold leading-snug sm:text-2xl">{{ block.data.highlight || block.data.primaryCta }}</div>
-          <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3" :style="{ backgroundColor: theme.bgColor, borderRadius: theme.borderRadius }">
-              <div class="font-bold" :style="{ color: theme.primaryColor }">24/7</div>
-              <div class="mt-0.5" :style="{ color: theme.mutedColor }">Приём заявок</div>
-            </div>
-            <div class="p-3" :style="{ backgroundColor: theme.bgColor, borderRadius: theme.borderRadius }">
-              <div class="font-bold" :style="{ color: theme.primaryColor }">100%</div>
-              <div class="mt-0.5" :style="{ color: theme.mutedColor }">Под ключ</div>
+          <div class="text-xs font-semibold uppercase tracking-wider" :style="{ color: theme.primaryColor }">
+            {{ block.data.highlight || 'Актуально' }}
+          </div>
+          <div class="mt-4 space-y-2.5">
+            <div
+              v-for="(it, idx) in (block.data.items || [{ label: 'Запуск', value: 'от 3 дней' }, { label: 'Поддержка', value: '24/7' }])"
+              :key="idx"
+              class="flex items-center justify-between px-4 py-3 text-xs sm:text-sm"
+              :style="{ backgroundColor: theme.bgColor, borderRadius: theme.borderRadius }"
+            >
+              <span :style="{ color: theme.mutedColor }">{{ it.label }}</span>
+              <span class="font-bold" :style="{ color: theme.primaryColor }">{{ it.value }}</span>
             </div>
           </div>
         </div>

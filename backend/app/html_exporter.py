@@ -31,12 +31,20 @@ def _render_block(blk: dict[str, Any], theme: dict[str, Any]) -> str:
         )
         hl = f"<div class='sf-hl'>{_e(d.get('highlight'))}</div>" if d.get("highlight") else ""
         if hero_layout == "split":
+            hero_items = d.get("items") or [
+                {"label": "Запуск", "value": "от 3 дней"},
+                {"label": "Поддержка", "value": "24/7"},
+            ]
+            rows = "".join(
+                f"<div class='sf-split-row'><span>{_e(it.get('label'))}</span><b>{_e(it.get('value'))}</b></div>"
+                for it in hero_items
+            )
             return (
                 f"<section class='sf-hero'><div class='sf-wrap sf-hero-split'>"
                 f"<div>{badge}<h1>{_e(d.get('title'))}</h1><p class='sf-sub'>{_e(d.get('subtitle'))}</p>"
                 f"<div class='sf-actions'><a href='#sf-contact' class='sf-btn'>{_e(d.get('primaryCta'))}</a>{sec_cta}</div></div>"
-                f"<div class='sf-card sf-hero-box'><div class='sf-tag'>Фокус</div><h3>{_e(d.get('highlight') or d.get('primaryCta'))}</h3>"
-                f"<div class='sf-mini-grid'><div class='sf-mini'><b>24/7</b><span>Заявки</span></div><div class='sf-mini'><b>100%</b><span>Под ключ</span></div></div></div>"
+                f"<div class='sf-card sf-hero-box'><div class='sf-tag'>{_e(d.get('highlight') or 'Актуально')}</div>"
+                f"<div class='sf-split-list'>{rows}</div></div>"
                 f"</div></section>"
             )
         if hero_layout == "editorial":
@@ -160,7 +168,19 @@ def _render_block(blk: dict[str, Any], theme: dict[str, Any]) -> str:
 
 def render_site_html(site: dict[str, Any]) -> str:
     t = site["theme"]
+    dstyle = t.get("designStyle", "glass-dark")
     sections = "".join(_render_block(b, t) for b in site["blocks"])
+    border_rule = (
+        "2px solid var(--text)" if dstyle == "brutalist-grid"
+        else "1px solid rgba(0,0,0,0.09)" if dstyle == "editorial-light"
+        else "1px solid rgba(255,255,255,0.10)"
+    )
+    hero_bg = (
+        f"radial-gradient(ellipse at 50% 0%, {_e(t.get('primaryColor', '#6366f1'))}30 0%, transparent 65%)"
+        if dstyle == "glass-dark"
+        else "none"
+    )
+    btn_text = "#0a0a0a" if dstyle == "brutalist-grid" and t.get("primaryColor", "").lower() in ("#b8f229", "#84cc16", "#c2f936", "#eab308") else "#ffffff"
     css = f"""
     :root {{
       --primary: {_e(t.get('primaryColor', '#6366f1'))};
@@ -177,67 +197,68 @@ def render_site_html(site: dict[str, Any]) -> str:
     .sf-narrow {{ max-width: 820px; }}
     .sf-center {{ text-align: center; }}
     .sf-muted {{ color: var(--muted); font-size: 15px; }}
-    .sf-header {{ border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0; }}
+    .sf-header {{ border-bottom: {border_rule}; padding: 14px 0; }}
     .sf-header-in {{ display: flex; align-items: center; justify-content: space-between; gap: 16px; }}
-    .sf-brand {{ font-weight: 800; font-size: 20px; }}
+    .sf-brand {{ font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }}
     .sf-nav {{ display: flex; gap: 24px; font-size: 14px; color: var(--muted); }}
-    .sf-btn {{ display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: var(--radius); border: none; cursor: pointer; }}
+    .sf-btn {{ display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: {btn_text}; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: var(--radius); border: none; cursor: pointer; }}
     .sf-btn-full {{ width: 100%; }}
-    .sf-btn-outline {{ display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid rgba(255,255,255,0.16); padding: 12px 24px; border-radius: var(--radius); font-weight: 600; font-size: 14px; }}
+    .sf-btn-outline {{ display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: {border_rule}; padding: 12px 24px; border-radius: var(--radius); font-weight: 600; font-size: 14px; }}
     .sf-btn-white {{ display: inline-block; margin-top: 24px; background: #fff; color: #0f172a; font-weight: 700; padding: 14px 28px; border-radius: var(--radius); }}
-    .sf-hero {{ padding: 80px 0; }}
-    .sf-hero h1 {{ font-size: clamp(30px, 5vw, 56px); line-height: 1.08; margin: 16px 0; font-weight: 800; letter-spacing: -0.02em; }}
+    .sf-hero {{ padding: 76px 0; background-image: {hero_bg}; }}
+    .sf-hero h1 {{ font-size: clamp(30px, 5vw, 56px); line-height: 1.06; margin: 16px 0; font-weight: 800; letter-spacing: -0.025em; }}
     .sf-sub {{ font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; }}
-    .sf-badge {{ display: inline-block; background: var(--surface); color: var(--primary); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 14px; border-radius: 999px; }}
+    .sf-badge {{ display: inline-block; background: var(--surface); border: {border_rule}; color: var(--primary); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 14px; border-radius: {'2px' if dstyle == 'brutalist-grid' else '999px'}; }}
     .sf-actions {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }}
     .sf-actions-center {{ justify-content: center; }}
     .sf-hl {{ margin-top: 20px; font-size: 13px; color: var(--muted); }}
-    .sf-hero-split {{ display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; }}
+    .sf-hero-split {{ display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }}
     .sf-hero-split .sf-sub {{ margin: 0; }}
-    .sf-ed-top {{ border-bottom: 1px solid var(--surface); padding-bottom: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }}
+    .sf-tag {{ font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); margin-bottom: 14px; }}
+    .sf-split-list {{ display: grid; gap: 10px; }}
+    .sf-split-row {{ display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border-radius: calc(var(--radius) * 0.7); border: {border_rule}; font-size: 14px; }}
+    .sf-split-row b {{ color: var(--primary); }}
+    .sf-ed-top {{ border-bottom: {border_rule}; padding-bottom: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }}
     .sf-ed-h1 {{ max-width: 860px; }}
     .sf-ed-row {{ display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 20px; }}
     .sf-ed-row .sf-sub {{ margin: 0; }}
     .sf-sec {{ padding: 56px 0; }}
     .sf-head {{ text-align: center; margin-bottom: 40px; }}
-    .sf-h2 {{ font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; margin: 0 0 10px; }}
+    .sf-h2 {{ font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; }}
     .sf-grid-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }}
     .sf-grid-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }}
     .sf-grid-2 {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }}
     .sf-span-2 {{ grid-column: span 2; }}
-    .sf-card {{ background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid rgba(255,255,255,0.06); }}
+    .sf-card {{ background: var(--surface); border-radius: var(--radius); padding: 24px; border: {border_rule}; }}
     .sf-card h3 {{ margin: 0 0 8px; font-size: 18px; }}
     .sf-stat-val {{ font-size: 32px; font-weight: 800; color: var(--primary); }}
-    .sf-pill-num {{ width: 38px; height: 38px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 13px; }}
+    .sf-pill-num {{ width: 38px; height: 38px; border-radius: {'2px' if dstyle == 'brutalist-grid' else '10px'}; background: var(--primary); color: {btn_text}; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 13px; }}
     .sf-list {{ max-width: 820px; margin: 0 auto; }}
-    .sf-list-row {{ display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--surface); }}
+    .sf-list-row {{ display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: {border_rule}; }}
     .sf-num {{ color: var(--primary); font-weight: 700; margin-right: 8px; }}
-    .sf-gal-img {{ height: 130px; border-radius: calc(var(--radius) - 4px); background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(99,102,241,0.6)); display: flex; align-items: flex-end; padding: 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600; }}
+    .sf-gal-img {{ height: 130px; border-radius: calc(var(--radius) * 0.7); background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(99,102,241,0.6)); display: flex; align-items: flex-end; padding: 12px; margin-bottom: 14px; font-size: 12px; font-weight: 600; }}
     .sf-price-card {{ display: flex; flex-direction: column; justify-content: space-between; }}
     .sf-popular {{ border: 2px solid var(--primary); }}
     .sf-price-top {{ display: flex; justify-content: space-between; align-items: center; }}
-    .sf-pop-badge {{ background: var(--primary); color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }}
+    .sf-pop-badge {{ background: var(--primary); color: {btn_text}; font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 700; }}
     .sf-price {{ margin: 16px 0; font-size: 30px; }}
     .sf-feats {{ list-style: none; padding: 0; margin: 0 0 24px; font-size: 14px; display: grid; gap: 8px; }}
     .sf-quote {{ font-style: italic; font-size: 16px; margin: 0 0 16px; }}
-    .sf-faq {{ background: var(--surface); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px; }}
+    .sf-faq {{ background: var(--surface); border: {border_rule}; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px; }}
     .sf-faq summary {{ font-weight: 600; cursor: pointer; }}
-    .sf-cta-box {{ background: var(--primary); color: #fff; border-radius: var(--radius); padding: 48px 28px; text-align: center; }}
+    .sf-cta-box {{ background: var(--primary); color: {btn_text}; border-radius: var(--radius); padding: 48px 28px; text-align: center; }}
     .sf-cta-box h2 {{ margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); }}
     .sf-contacts {{ margin-top: 20px; display: grid; gap: 8px; font-size: 14px; }}
     .sf-form {{ display: grid; gap: 12px; }}
-    .sf-form input {{ width: 100%; padding: 12px 14px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.14); background: rgba(0,0,0,0.18); color: inherit; font-size: 14px; }}
+    .sf-form input {{ width: 100%; padding: 12px 14px; border-radius: var(--radius); border: {border_rule}; background: var(--bg); color: inherit; font-size: 14px; }}
     .sf-orb-wrap {{ display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }}
     .sf-orb {{ width: 92px; height: 92px; border-radius: 999px; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }}
-    .sf-footer {{ border-top: 1px solid var(--surface); padding: 32px 0; font-size: 14px; }}
+    .sf-footer {{ border-top: {border_rule}; padding: 32px 0; font-size: 14px; }}
     .sf-footer-in {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }}
     .sf-foot-links {{ display: flex; gap: 16px; color: var(--muted); }}
-    .sf-mini-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }}
-    .sf-mini {{ background: var(--bg); padding: 12px; border-radius: calc(var(--radius) - 4px); font-size: 12px; }}
-    .sf-mini span {{ display: block; color: var(--muted); }}
     @media (max-width: 768px) {{
       .sf-nav {{ display: none; }}
-      .sf-hero {{ padding: 48px 0; }}
+      .sf-hero {{ padding: 44px 0; }}
       .sf-sec {{ padding: 36px 0; }}
       .sf-hero-split, .sf-grid-3, .sf-grid-2, .sf-ed-row, .sf-list-row {{ grid-template-columns: 1fr; flex-direction: column; align-items: stretch; }}
       .sf-grid-4 {{ grid-template-columns: repeat(2, 1fr); }}
