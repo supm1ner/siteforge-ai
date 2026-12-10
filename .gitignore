@@ -1,0 +1,15 @@
+# Dependencies & virtualenvs
+node_modules/
+frontend/dist/
+backend/.venv/
+library/vue-bits/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local state
+.env
+backend/.env
+*.db
+*.sqlite
+*.log

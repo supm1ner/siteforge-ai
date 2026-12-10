@@ -1,0 +1,1611 @@
+{
+  "name": "SiteForge + Vue Bits Component & Template Library",
+  "vue_bits_categories": {
+    "Animations": 38,
+    "Backgrounds": 65,
+    "Components": 48,
+    "Micro": 34,
+    "TextAnimations": 33
+  },
+  "vue_bits_total": 218,
+  "vue_bits": {
+    "Animations": [
+      {
+        "name": "AnimatedContent",
+        "path": "library/vue-bits/src/content/Animations/AnimatedContent",
+        "files": [
+          "AnimatedContent.vue"
+        ]
+      },
+      {
+        "name": "BlobCursor",
+        "path": "library/vue-bits/src/content/Animations/BlobCursor",
+        "files": [
+          "BlobCursor.vue"
+        ]
+      },
+      {
+        "name": "ClickSpark",
+        "path": "library/vue-bits/src/content/Animations/ClickSpark",
+        "files": [
+          "ClickSpark.vue"
+        ]
+      },
+      {
+        "name": "Crosshair",
+        "path": "library/vue-bits/src/content/Animations/Crosshair",
+        "files": [
+          "Crosshair.vue"
+        ]
+      },
+      {
+        "name": "CrystalizedBall",
+        "path": "library/vue-bits/src/content/Animations/CrystalizedBall",
+        "files": [
+          "CrystalizedBall.vue"
+        ]
+      },
+      {
+        "name": "Cubes",
+        "path": "library/vue-bits/src/content/Animations/Cubes",
+        "files": [
+          "Cubes.vue"
+        ]
+      },
+      {
+        "name": "CursorGrid",
+        "path": "library/vue-bits/src/content/Animations/CursorGrid",
+        "files": [
+          "CursorGrid.vue"
+        ]
+      },
+      {
+        "name": "DitherVeil",
+        "path": "library/vue-bits/src/content/Animations/DitherVeil",
+        "files": [
+          "DitherVeil.vue"
+        ]
+      },
+      {
+        "name": "ElasticMesh",
+        "path": "library/vue-bits/src/content/Animations/ElasticMesh",
+        "files": [
+          "ElasticMesh.vue"
+        ]
+      },
+      {
+        "name": "ElectricBorder",
+        "path": "library/vue-bits/src/content/Animations/ElectricBorder",
+        "files": [
+          "ElectricBorder.vue"
+        ]
+      },
+      {
+        "name": "ElectricLogo",
+        "path": "library/vue-bits/src/content/Animations/ElectricLogo",
+        "files": [
+          "ElectricLogo.vue"
+        ]
+      },
+      {
+        "name": "FadeContent",
+        "path": "library/vue-bits/src/content/Animations/FadeContent",
+        "files": [
+          "FadeContent.vue"
+        ]
+      },
+      {
+        "name": "GhostCursor",
+        "path": "library/vue-bits/src/content/Animations/GhostCursor",
+        "files": [
+          "GhostCursor.vue"
+        ]
+      },
+      {
+        "name": "GlareHover",
+        "path": "library/vue-bits/src/content/Animations/GlareHover",
+        "files": [
+          "GlareHover.vue"
+        ]
+      },
+      {
+        "name": "GlowCursor",
+        "path": "library/vue-bits/src/content/Animations/GlowCursor",
+        "files": [
+          "GlowCursor.vue"
+        ]
+      },
+      {
+        "name": "GradualBlur",
+        "path": "library/vue-bits/src/content/Animations/GradualBlur",
+        "files": [
+          "GradualBlur.vue"
+        ]
+      },
+      {
+        "name": "HalftoneReveal",
+        "path": "library/vue-bits/src/content/Animations/HalftoneReveal",
+        "files": [
+          "HalftoneReveal.vue"
+        ]
+      },
+      {
+        "name": "ImageTrail",
+        "path": "library/vue-bits/src/content/Animations/ImageTrail",
+        "files": [
+          "ImageTrail.vue"
+        ]
+      },
+      {
+        "name": "LaserFlow",
+        "path": "library/vue-bits/src/content/Animations/LaserFlow",
+        "files": [
+          "LaserFlow.vue"
+        ]
+      },
+      {
+        "name": "LogoLoop",
+        "path": "library/vue-bits/src/content/Animations/LogoLoop",
+        "files": [
+          "LogoLoop.vue"
+        ]
+      },
+      {
+        "name": "Magnet",
+        "path": "library/vue-bits/src/content/Animations/Magnet",
+        "files": [
+          "Magnet.vue"
+        ]
+      },
+      {
+        "name": "MetaBalls",
+        "path": "library/vue-bits/src/content/Animations/MetaBalls",
+        "files": [
+          "MetaBalls.vue"
+        ]
+      },
+      {
+        "name": "MetallicPaint",
+        "path": "library/vue-bits/src/content/Animations/MetallicPaint",
+        "files": [
+          "MetallicPaint.vue"
+        ]
+      },
+      {
+        "name": "Noise",
+        "path": "library/vue-bits/src/content/Animations/Noise",
+        "files": [
+          "Noise.vue"
+        ]
+      },
+      {
+        "name": "OrbitImages",
+        "path": "library/vue-bits/src/content/Animations/OrbitImages",
+        "files": [
+          "OrbitImages.vue"
+        ]
+      },
+      {
+        "name": "PixelSwap",
+        "path": "library/vue-bits/src/content/Animations/PixelSwap",
+        "files": [
+          "PixelSwap.vue"
+        ]
+      },
+      {
+        "name": "PixelTrail",
+        "path": "library/vue-bits/src/content/Animations/PixelTrail",
+        "files": [
+          "PixelTrail.vue"
+        ]
+      },
+      {
+        "name": "PixelTransition",
+        "path": "library/vue-bits/src/content/Animations/PixelTransition",
+        "files": [
+          "PixelTransition.vue"
+        ]
+      },
+      {
+        "name": "Ribbons",
+        "path": "library/vue-bits/src/content/Animations/Ribbons",
+        "files": [
+          "Ribbons.vue"
+        ]
+      },
+      {
+        "name": "RippleDistortion",
+        "path": "library/vue-bits/src/content/Animations/RippleDistortion",
+        "files": [
+          "RippleDistortion.vue"
+        ]
+      },
+      {
+        "name": "ScrollExpand",
+        "path": "library/vue-bits/src/content/Animations/ScrollExpand",
+        "files": [
+          "ScrollExpand.vue"
+        ]
+      },
+      {
+        "name": "ShapeBlur",
+        "path": "library/vue-bits/src/content/Animations/ShapeBlur",
+        "files": [
+          "ShapeBlur.vue"
+        ]
+      },
+      {
+        "name": "SplashCursor",
+        "path": "library/vue-bits/src/content/Animations/SplashCursor",
+        "files": [
+          "SplashCursor.vue"
+        ]
+      },
+      {
+        "name": "StarBorder",
+        "path": "library/vue-bits/src/content/Animations/StarBorder",
+        "files": [
+          "StarBorder.vue"
+        ]
+      },
+      {
+        "name": "StickerPeel",
+        "path": "library/vue-bits/src/content/Animations/StickerPeel",
+        "files": [
+          "StickerPeel.vue"
+        ]
+      },
+      {
+        "name": "Strands",
+        "path": "library/vue-bits/src/content/Animations/Strands",
+        "files": [
+          "Strands.vue"
+        ]
+      },
+      {
+        "name": "SwarmCursor",
+        "path": "library/vue-bits/src/content/Animations/SwarmCursor",
+        "files": [
+          "SwarmCursor.vue"
+        ]
+      },
+      {
+        "name": "TargetCursor",
+        "path": "library/vue-bits/src/content/Animations/TargetCursor",
+        "files": [
+          "TargetCursor.vue"
+        ]
+      }
+    ],
+    "Backgrounds": [
+      {
+        "name": "AcidSquares",
+        "path": "library/vue-bits/src/content/Backgrounds/AcidSquares",
+        "files": [
+          "AcidSquares.vue"
+        ]
+      },
+      {
+        "name": "AeroShards",
+        "path": "library/vue-bits/src/content/Backgrounds/AeroShards",
+        "files": [
+          "AeroShards.vue"
+        ]
+      },
+      {
+        "name": "Antigravity",
+        "path": "library/vue-bits/src/content/Backgrounds/Antigravity",
+        "files": [
+          "Antigravity.vue"
+        ]
+      },
+      {
+        "name": "Aurora",
+        "path": "library/vue-bits/src/content/Backgrounds/Aurora",
+        "files": [
+          "Aurora.vue"
+        ]
+      },
+      {
+        "name": "Balatro",
+        "path": "library/vue-bits/src/content/Backgrounds/Balatro",
+        "files": [
+          "Balatro.vue"
+        ]
+      },
+      {
+        "name": "Ballpit",
+        "path": "library/vue-bits/src/content/Backgrounds/Ballpit",
+        "files": [
+          "Ballpit.vue"
+        ]
+      },
+      {
+        "name": "Beams",
+        "path": "library/vue-bits/src/content/Backgrounds/Beams",
+        "files": [
+          "Beams.vue"
+        ]
+      },
+      {
+        "name": "CRTWarp",
+        "path": "library/vue-bits/src/content/Backgrounds/CRTWarp",
+        "files": [
+          "CRTWarp.vue"
+        ]
+      },
+      {
+        "name": "ColorBends",
+        "path": "library/vue-bits/src/content/Backgrounds/ColorBends",
+        "files": [
+          "ColorBends.vue"
+        ]
+      },
+      {
+        "name": "DarkVeil",
+        "path": "library/vue-bits/src/content/Backgrounds/DarkVeil",
+        "files": [
+          "DarkVeil.vue"
+        ]
+      },
+      {
+        "name": "Dither",
+        "path": "library/vue-bits/src/content/Backgrounds/Dither",
+        "files": [
+          "Dither.vue"
+        ]
+      },
+      {
+        "name": "DotField",
+        "path": "library/vue-bits/src/content/Backgrounds/DotField",
+        "files": [
+          "DotField.vue"
+        ]
+      },
+      {
+        "name": "DotGrid",
+        "path": "library/vue-bits/src/content/Backgrounds/DotGrid",
+        "files": [
+          "DotGrid.vue"
+        ]
+      },
+      {
+        "name": "EvilEye",
+        "path": "library/vue-bits/src/content/Backgrounds/EvilEye",
+        "files": [
+          "EvilEye.vue"
+        ]
+      },
+      {
+        "name": "FaultyTerminal",
+        "path": "library/vue-bits/src/content/Backgrounds/FaultyTerminal",
+        "files": [
+          "FaultyTerminal.vue"
+        ]
+      },
+      {
+        "name": "Ferrofluid",
+        "path": "library/vue-bits/src/content/Backgrounds/Ferrofluid",
+        "files": [
+          "Ferrofluid.vue"
+        ]
+      },
+      {
+        "name": "FloatingLines",
+        "path": "library/vue-bits/src/content/Backgrounds/FloatingLines",
+        "files": [
+          "FloatingLines.vue"
+        ]
+      },
+      {
+        "name": "FluxLines",
+        "path": "library/vue-bits/src/content/Backgrounds/FluxLines",
+        "files": [
+          "FluxLines.vue"
+        ]
+      },
+      {
+        "name": "Galaxy",
+        "path": "library/vue-bits/src/content/Backgrounds/Galaxy",
+        "files": [
+          "Galaxy.vue"
+        ]
+      },
+      {
+        "name": "GhostFibers",
+        "path": "library/vue-bits/src/content/Backgrounds/GhostFibers",
+        "files": [
+          "GhostFibers.vue"
+        ]
+      },
+      {
+        "name": "GradientASCII",
+        "path": "library/vue-bits/src/content/Backgrounds/GradientASCII",
+        "files": [
+          "GradientASCII.vue"
+        ]
+      },
+      {
+        "name": "GradientBlinds",
+        "path": "library/vue-bits/src/content/Backgrounds/GradientBlinds",
+        "files": [
+          "GradientBlinds.vue"
+        ]
+      },
+      {
+        "name": "GradientWaves",
+        "path": "library/vue-bits/src/content/Backgrounds/GradientWaves",
+        "files": [
+          "GradientWaves.vue"
+        ]
+      },
+      {
+        "name": "Grainient",
+        "path": "library/vue-bits/src/content/Backgrounds/Grainient",
+        "files": [
+          "Grainient.vue"
+        ]
+      },
+      {
+        "name": "GridDistortion",
+        "path": "library/vue-bits/src/content/Backgrounds/GridDistortion",
+        "files": [
+          "GridDistortion.vue"
+        ]
+      },
+      {
+        "name": "GridMotion",
+        "path": "library/vue-bits/src/content/Backgrounds/GridMotion",
+        "files": [
+          "GridMotion.vue"
+        ]
+      },
+      {
+        "name": "GridScan",
+        "path": "library/vue-bits/src/content/Backgrounds/GridScan",
+        "files": [
+          "GridScan.vue"
+        ]
+      },
+      {
+        "name": "HoloMosaic",
+        "path": "library/vue-bits/src/content/Backgrounds/HoloMosaic",
+        "files": [
+          "HoloMosaic.vue"
+        ]
+      },
+      {
+        "name": "Hyperspeed",
+        "path": "library/vue-bits/src/content/Backgrounds/Hyperspeed",
+        "files": [
+          "Hyperspeed.vue"
+        ]
+      },
+      {
+        "name": "Iridescence",
+        "path": "library/vue-bits/src/content/Backgrounds/Iridescence",
+        "files": [
+          "Iridescence.vue"
+        ]
+      },
+      {
+        "name": "LetterGlitch",
+        "path": "library/vue-bits/src/content/Backgrounds/LetterGlitch",
+        "files": [
+          "LetterGlitch.vue"
+        ]
+      },
+      {
+        "name": "LightPillar",
+        "path": "library/vue-bits/src/content/Backgrounds/LightPillar",
+        "files": [
+          "LightPillar.vue"
+        ]
+      },
+      {
+        "name": "LightRays",
+        "path": "library/vue-bits/src/content/Backgrounds/LightRays",
+        "files": [
+          "LightRays.vue"
+        ]
+      },
+      {
+        "name": "LightTunnel",
+        "path": "library/vue-bits/src/content/Backgrounds/LightTunnel",
+        "files": [
+          "LightTunnel.vue"
+        ]
+      },
+      {
+        "name": "Lightfall",
+        "path": "library/vue-bits/src/content/Backgrounds/Lightfall",
+        "files": [
+          "Lightfall.vue"
+        ]
+      },
+      {
+        "name": "Lightning",
+        "path": "library/vue-bits/src/content/Backgrounds/Lightning",
+        "files": [
+          "Lightning.vue"
+        ]
+      },
+      {
+        "name": "LineWaves",
+        "path": "library/vue-bits/src/content/Backgrounds/LineWaves",
+        "files": [
+          "LineWaves.vue"
+        ]
+      },
+      {
+        "name": "LiquidChrome",
+        "path": "library/vue-bits/src/content/Backgrounds/LiquidChrome",
+        "files": [
+          "LiquidChrome.vue"
+        ]
+      },
+      {
+        "name": "LiquidEther",
+        "path": "library/vue-bits/src/content/Backgrounds/LiquidEther",
+        "files": [
+          "LiquidEther.vue"
+        ]
+      },
+      {
+        "name": "MagicRings",
+        "path": "library/vue-bits/src/content/Backgrounds/MagicRings",
+        "files": [
+          "MagicRings.vue"
+        ]
+      },
+      {
+        "name": "MagnetLines",
+        "path": "library/vue-bits/src/content/Backgrounds/MagnetLines",
+        "files": [
+          "MagnetLines.vue"
+        ]
+      },
+      {
+        "name": "MicroSlats",
+        "path": "library/vue-bits/src/content/Backgrounds/MicroSlats",
+        "files": [
+          "MicroSlats.vue"
+        ]
+      },
+      {
+        "name": "MoltenMetal",
+        "path": "library/vue-bits/src/content/Backgrounds/MoltenMetal",
+        "files": [
+          "MoltenMetal.vue"
+        ]
+      },
+      {
+        "name": "Orb",
+        "path": "library/vue-bits/src/content/Backgrounds/Orb",
+        "files": [
+          "Orb.vue"
+        ]
+      },
+      {
+        "name": "Particles",
+        "path": "library/vue-bits/src/content/Backgrounds/Particles",
+        "files": [
+          "Particles.vue"
+        ]
+      },
+      {
+        "name": "PatternWaves",
+        "path": "library/vue-bits/src/content/Backgrounds/PatternWaves",
+        "files": [
+          "PatternWaves.vue"
+        ]
+      },
+      {
+        "name": "PixelBlast",
+        "path": "library/vue-bits/src/content/Backgrounds/PixelBlast",
+        "files": [
+          "PixelBlast.vue"
+        ]
+      },
+      {
+        "name": "PixelSnow",
+        "path": "library/vue-bits/src/content/Backgrounds/PixelSnow",
+        "files": [
+          "PixelSnow.vue"
+        ]
+      },
+      {
+        "name": "Plasma",
+        "path": "library/vue-bits/src/content/Backgrounds/Plasma",
+        "files": [
+          "Plasma.vue"
+        ]
+      },
+      {
+        "name": "PlasmaWave",
+        "path": "library/vue-bits/src/content/Backgrounds/PlasmaWave",
+        "files": [
+          "PlasmaWave.vue"
+        ]
+      },
+      {
+        "name": "Prism",
+        "path": "library/vue-bits/src/content/Backgrounds/Prism",
+        "files": [
+          "Prism.vue"
+        ]
+      },
+      {
+        "name": "PrismaticBurst",
+        "path": "library/vue-bits/src/content/Backgrounds/PrismaticBurst",
+        "files": [
+          "PrismaticBurst.vue"
+        ]
+      },
+      {
+        "name": "Radar",
+        "path": "library/vue-bits/src/content/Backgrounds/Radar",
+        "files": [
+          "Radar.vue"
+        ]
+      },
+      {
+        "name": "RippleGrid",
+        "path": "library/vue-bits/src/content/Backgrounds/RippleGrid",
+        "files": [
+          "RippleGrid.vue"
+        ]
+      },
+      {
+        "name": "Scanner",
+        "path": "library/vue-bits/src/content/Backgrounds/Scanner",
+        "files": [
+          "Scanner.vue"
+        ]
+      },
+      {
+        "name": "ShapeGrid",
+        "path": "library/vue-bits/src/content/Backgrounds/ShapeGrid",
+        "files": [
+          "ShapeGrid.vue"
+        ]
+      },
+      {
+        "name": "ShapeWaves",
+        "path": "library/vue-bits/src/content/Backgrounds/ShapeWaves",
+        "files": [
+          "ShapeWaves.vue"
+        ]
+      },
+      {
+        "name": "SideRays",
+        "path": "library/vue-bits/src/content/Backgrounds/SideRays",
+        "files": [
+          "SideRays.vue"
+        ]
+      },
+      {
+        "name": "Silk",
+        "path": "library/vue-bits/src/content/Backgrounds/Silk",
+        "files": [
+          "Silk.vue"
+        ]
+      },
+      {
+        "name": "SlicedWaves",
+        "path": "library/vue-bits/src/content/Backgrounds/SlicedWaves",
+        "files": [
+          "SlicedWaves.vue"
+        ]
+      },
+      {
+        "name": "SoftAurora",
+        "path": "library/vue-bits/src/content/Backgrounds/SoftAurora",
+        "files": [
+          "SoftAurora.vue"
+        ]
+      },
+      {
+        "name": "Threads",
+        "path": "library/vue-bits/src/content/Backgrounds/Threads",
+        "files": [
+          "Threads.vue"
+        ]
+      },
+      {
+        "name": "Topography",
+        "path": "library/vue-bits/src/content/Backgrounds/Topography",
+        "files": [
+          "Topography.vue"
+        ]
+      },
+      {
+        "name": "Waves",
+        "path": "library/vue-bits/src/content/Backgrounds/Waves",
+        "files": [
+          "Waves.vue"
+        ]
+      },
+      {
+        "name": "WebThreads",
+        "path": "library/vue-bits/src/content/Backgrounds/WebThreads",
+        "files": [
+          "WebThreads.vue"
+        ]
+      }
+    ],
+    "Components": [
+      {
+        "name": "AccordionGallery",
+        "path": "library/vue-bits/src/content/Components/AccordionGallery",
+        "files": [
+          "AccordionGallery.vue"
+        ]
+      },
+      {
+        "name": "AnimatedList",
+        "path": "library/vue-bits/src/content/Components/AnimatedList",
+        "files": [
+          "AnimatedList.vue"
+        ]
+      },
+      {
+        "name": "BorderGlow",
+        "path": "library/vue-bits/src/content/Components/BorderGlow",
+        "files": [
+          "BorderGlow.vue"
+        ]
+      },
+      {
+        "name": "BounceCards",
+        "path": "library/vue-bits/src/content/Components/BounceCards",
+        "files": [
+          "BounceCards.vue"
+        ]
+      },
+      {
+        "name": "BubbleMenu",
+        "path": "library/vue-bits/src/content/Components/BubbleMenu",
+        "files": [
+          "BubbleMenu.vue"
+        ]
+      },
+      {
+        "name": "CardNav",
+        "path": "library/vue-bits/src/content/Components/CardNav",
+        "files": [
+          "CardNav.vue"
+        ]
+      },
+      {
+        "name": "CardSwap",
+        "path": "library/vue-bits/src/content/Components/CardSwap",
+        "files": [
+          "CardSwap.vue"
+        ]
+      },
+      {
+        "name": "Carousel",
+        "path": "library/vue-bits/src/content/Components/Carousel",
+        "files": [
+          "Carousel.vue"
+        ]
+      },
+      {
+        "name": "ChromaGrid",
+        "path": "library/vue-bits/src/content/Components/ChromaGrid",
+        "files": [
+          "ChromaGrid.vue"
+        ]
+      },
+      {
+        "name": "CircularCarousel",
+        "path": "library/vue-bits/src/content/Components/CircularCarousel",
+        "files": [
+          "CircularCarousel.vue"
+        ]
+      },
+      {
+        "name": "CircularGallery",
+        "path": "library/vue-bits/src/content/Components/CircularGallery",
+        "files": [
+          "CircularGallery.vue"
+        ]
+      },
+      {
+        "name": "Counter",
+        "path": "library/vue-bits/src/content/Components/Counter",
+        "files": [
+          "Counter.vue"
+        ]
+      },
+      {
+        "name": "CurvedInput",
+        "path": "library/vue-bits/src/content/Components/CurvedInput",
+        "files": [
+          "CurvedInput.vue"
+        ]
+      },
+      {
+        "name": "DecayCard",
+        "path": "library/vue-bits/src/content/Components/DecayCard",
+        "files": [
+          "DecayCard.vue"
+        ]
+      },
+      {
+        "name": "DepthCarousel",
+        "path": "library/vue-bits/src/content/Components/DepthCarousel",
+        "files": [
+          "DepthCarousel.vue"
+        ]
+      },
+      {
+        "name": "Dock",
+        "path": "library/vue-bits/src/content/Components/Dock",
+        "files": [
+          "Dock.vue"
+        ]
+      },
+      {
+        "name": "DomeGallery",
+        "path": "library/vue-bits/src/content/Components/DomeGallery",
+        "files": [
+          "DomeGallery.vue"
+        ]
+      },
+      {
+        "name": "DriftWall",
+        "path": "library/vue-bits/src/content/Components/DriftWall",
+        "files": [
+          "DriftWall.vue"
+        ]
+      },
+      {
+        "name": "ElasticSlider",
+        "path": "library/vue-bits/src/content/Components/ElasticSlider",
+        "files": [
+          "ElasticSlider.vue"
+        ]
+      },
+      {
+        "name": "FlexCarousel",
+        "path": "library/vue-bits/src/content/Components/FlexCarousel",
+        "files": [
+          "FlexCarousel.vue"
+        ]
+      },
+      {
+        "name": "FlowingMenu",
+        "path": "library/vue-bits/src/content/Components/FlowingMenu",
+        "files": [
+          "FlowingMenu.vue"
+        ]
+      },
+      {
+        "name": "FluidGlass",
+        "path": "library/vue-bits/src/content/Components/FluidGlass",
+        "files": [
+          "FluidGlass.vue"
+        ]
+      },
+      {
+        "name": "FlyingPosters",
+        "path": "library/vue-bits/src/content/Components/FlyingPosters",
+        "files": [
+          "FlyingPosters.vue"
+        ]
+      },
+      {
+        "name": "Folder",
+        "path": "library/vue-bits/src/content/Components/Folder",
+        "files": [
+          "Folder.vue"
+        ]
+      },
+      {
+        "name": "GlassIcons",
+        "path": "library/vue-bits/src/content/Components/GlassIcons",
+        "files": [
+          "GlassIcons.vue"
+        ]
+      },
+      {
+        "name": "GlassSurface",
+        "path": "library/vue-bits/src/content/Components/GlassSurface",
+        "files": [
+          "GlassSurface.vue"
+        ]
+      },
+      {
+        "name": "GooeyNav",
+        "path": "library/vue-bits/src/content/Components/GooeyNav",
+        "files": [
+          "GooeyNav.vue"
+        ]
+      },
+      {
+        "name": "HoloCard",
+        "path": "library/vue-bits/src/content/Components/HoloCard",
+        "files": [
+          "HoloCard.vue"
+        ]
+      },
+      {
+        "name": "InfiniteMenu",
+        "path": "library/vue-bits/src/content/Components/InfiniteMenu",
+        "files": [
+          "InfiniteMenu.vue"
+        ]
+      },
+      {
+        "name": "InfiniteSpiral",
+        "path": "library/vue-bits/src/content/Components/InfiniteSpiral",
+        "files": [
+          "InfiniteSpiral.vue"
+        ]
+      },
+      {
+        "name": "Lanyard",
+        "path": "library/vue-bits/src/content/Components/Lanyard",
+        "files": [
+          "Lanyard.vue"
+        ]
+      },
+      {
+        "name": "LineSidebar",
+        "path": "library/vue-bits/src/content/Components/LineSidebar",
+        "files": [
+          "LineSidebar.vue"
+        ]
+      },
+      {
+        "name": "MagicBento",
+        "path": "library/vue-bits/src/content/Components/MagicBento",
+        "files": [
+          "MagicBento.vue"
+        ]
+      },
+      {
+        "name": "Masonry",
+        "path": "library/vue-bits/src/content/Components/Masonry",
+        "files": [
+          "Masonry.vue"
+        ]
+      },
+      {
+        "name": "ModelViewer",
+        "path": "library/vue-bits/src/content/Components/ModelViewer",
+        "files": [
+          "ModelViewer.vue"
+        ]
+      },
+      {
+        "name": "MorphSlider",
+        "path": "library/vue-bits/src/content/Components/MorphSlider",
+        "files": [
+          "MorphSlider.vue"
+        ]
+      },
+      {
+        "name": "OptionWheel",
+        "path": "library/vue-bits/src/content/Components/OptionWheel",
+        "files": [
+          "OptionWheel.vue"
+        ]
+      },
+      {
+        "name": "PillNav",
+        "path": "library/vue-bits/src/content/Components/PillNav",
+        "files": [
+          "PillNav.vue"
+        ]
+      },
+      {
+        "name": "PixelCard",
+        "path": "library/vue-bits/src/content/Components/PixelCard",
+        "files": [
+          "PixelCard.vue"
+        ]
+      },
+      {
+        "name": "ProfileCard",
+        "path": "library/vue-bits/src/content/Components/ProfileCard",
+        "files": [
+          "ProfileCard.vue"
+        ]
+      },
+      {
+        "name": "ReflectiveCard",
+        "path": "library/vue-bits/src/content/Components/ReflectiveCard",
+        "files": [
+          "ReflectiveCard.vue"
+        ]
+      },
+      {
+        "name": "ScrollStack",
+        "path": "library/vue-bits/src/content/Components/ScrollStack",
+        "files": [
+          "ScrollStack.vue"
+        ]
+      },
+      {
+        "name": "SpecularButton",
+        "path": "library/vue-bits/src/content/Components/SpecularButton",
+        "files": [
+          "SpecularButton.vue"
+        ]
+      },
+      {
+        "name": "SpotlightCard",
+        "path": "library/vue-bits/src/content/Components/SpotlightCard",
+        "files": [
+          "SpotlightCard.vue"
+        ]
+      },
+      {
+        "name": "Stack",
+        "path": "library/vue-bits/src/content/Components/Stack",
+        "files": [
+          "Stack.vue"
+        ]
+      },
+      {
+        "name": "StaggeredMenu",
+        "path": "library/vue-bits/src/content/Components/StaggeredMenu",
+        "files": [
+          "StaggeredMenu.vue"
+        ]
+      },
+      {
+        "name": "Stepper",
+        "path": "library/vue-bits/src/content/Components/Stepper",
+        "files": [
+          "Stepper.vue"
+        ]
+      },
+      {
+        "name": "TiltedCard",
+        "path": "library/vue-bits/src/content/Components/TiltedCard",
+        "files": [
+          "TiltedCard.vue"
+        ]
+      }
+    ],
+    "Micro": [
+      {
+        "name": "BellToggle",
+        "path": "library/vue-bits/src/content/Micro/BellToggle",
+        "files": [
+          "BellToggle.vue"
+        ]
+      },
+      {
+        "name": "BranchedMenu",
+        "path": "library/vue-bits/src/content/Micro/BranchedMenu",
+        "files": [
+          "BranchedMenu.vue"
+        ]
+      },
+      {
+        "name": "CallChip",
+        "path": "library/vue-bits/src/content/Micro/CallChip",
+        "files": [
+          "CallChip.vue"
+        ]
+      },
+      {
+        "name": "CodeSlots",
+        "path": "library/vue-bits/src/content/Micro/CodeSlots",
+        "files": [
+          "CodeSlots.vue"
+        ]
+      },
+      {
+        "name": "CometDial",
+        "path": "library/vue-bits/src/content/Micro/CometDial",
+        "files": [
+          "CometDial.vue"
+        ]
+      },
+      {
+        "name": "DodgeField",
+        "path": "library/vue-bits/src/content/Micro/DodgeField",
+        "files": [
+          "DodgeField.vue"
+        ]
+      },
+      {
+        "name": "FlipCard",
+        "path": "library/vue-bits/src/content/Micro/FlipCard",
+        "files": [
+          "FlipCard.vue"
+        ]
+      },
+      {
+        "name": "FolderFloat",
+        "path": "library/vue-bits/src/content/Micro/FolderFloat",
+        "files": [
+          "FolderFloat.vue"
+        ]
+      },
+      {
+        "name": "FuseButton",
+        "path": "library/vue-bits/src/content/Micro/FuseButton",
+        "files": [
+          "FuseButton.vue"
+        ]
+      },
+      {
+        "name": "GlideSelect",
+        "path": "library/vue-bits/src/content/Micro/GlideSelect",
+        "files": [
+          "GlideSelect.vue"
+        ]
+      },
+      {
+        "name": "HoldButton",
+        "path": "library/vue-bits/src/content/Micro/HoldButton",
+        "files": [
+          "HoldButton.vue"
+        ]
+      },
+      {
+        "name": "JellyRadio",
+        "path": "library/vue-bits/src/content/Micro/JellyRadio",
+        "files": [
+          "JellyRadio.vue"
+        ]
+      },
+      {
+        "name": "LatticeLoader",
+        "path": "library/vue-bits/src/content/Micro/LatticeLoader",
+        "files": [
+          "LatticeLoader.vue"
+        ]
+      },
+      {
+        "name": "PaperCrumple",
+        "path": "library/vue-bits/src/content/Micro/PaperCrumple",
+        "files": [
+          "PaperCrumple.vue"
+        ]
+      },
+      {
+        "name": "PeekRating",
+        "path": "library/vue-bits/src/content/Micro/PeekRating",
+        "files": [
+          "PeekRating.vue"
+        ]
+      },
+      {
+        "name": "PromptBar",
+        "path": "library/vue-bits/src/content/Micro/PromptBar",
+        "files": [
+          "PromptBar.vue"
+        ]
+      },
+      {
+        "name": "PulseHeart",
+        "path": "library/vue-bits/src/content/Micro/PulseHeart",
+        "files": [
+          "PulseHeart.vue"
+        ]
+      },
+      {
+        "name": "RefineFrame",
+        "path": "library/vue-bits/src/content/Micro/RefineFrame",
+        "files": [
+          "RefineFrame.vue"
+        ]
+      },
+      {
+        "name": "RubberSegment",
+        "path": "library/vue-bits/src/content/Micro/RubberSegment",
+        "files": [
+          "RubberSegment.vue"
+        ]
+      },
+      {
+        "name": "ScrubField",
+        "path": "library/vue-bits/src/content/Micro/ScrubField",
+        "files": [
+          "ScrubField.vue"
+        ]
+      },
+      {
+        "name": "Shredder",
+        "path": "library/vue-bits/src/content/Micro/Shredder",
+        "files": [
+          "Shredder.vue"
+        ]
+      },
+      {
+        "name": "SlideCommit",
+        "path": "library/vue-bits/src/content/Micro/SlideCommit",
+        "files": [
+          "SlideCommit.vue"
+        ]
+      },
+      {
+        "name": "SlingButton",
+        "path": "library/vue-bits/src/content/Micro/SlingButton",
+        "files": [
+          "SlingButton.vue"
+        ]
+      },
+      {
+        "name": "SloshGauge",
+        "path": "library/vue-bits/src/content/Micro/SloshGauge",
+        "files": [
+          "SloshGauge.vue"
+        ]
+      },
+      {
+        "name": "SpringCheck",
+        "path": "library/vue-bits/src/content/Micro/SpringCheck",
+        "files": [
+          "SpringCheck.vue"
+        ]
+      },
+      {
+        "name": "SquishSwitch",
+        "path": "library/vue-bits/src/content/Micro/SquishSwitch",
+        "files": [
+          "SquishSwitch.vue"
+        ]
+      },
+      {
+        "name": "StatusMark",
+        "path": "library/vue-bits/src/content/Micro/StatusMark",
+        "files": [
+          "StatusMark.vue"
+        ]
+      },
+      {
+        "name": "SwipeRow",
+        "path": "library/vue-bits/src/content/Micro/SwipeRow",
+        "files": [
+          "SwipeRow.vue"
+        ]
+      },
+      {
+        "name": "SwipeToast",
+        "path": "library/vue-bits/src/content/Micro/SwipeToast",
+        "files": [
+          "SwipeToast.vue"
+        ]
+      },
+      {
+        "name": "TearTicket",
+        "path": "library/vue-bits/src/content/Micro/TearTicket",
+        "files": [
+          "TearTicket.vue"
+        ]
+      },
+      {
+        "name": "ThoughtLine",
+        "path": "library/vue-bits/src/content/Micro/ThoughtLine",
+        "files": [
+          "ThoughtLine.vue"
+        ]
+      },
+      {
+        "name": "VoicePill",
+        "path": "library/vue-bits/src/content/Micro/VoicePill",
+        "files": [
+          "VoicePill.vue"
+        ]
+      },
+      {
+        "name": "WakeSlider",
+        "path": "library/vue-bits/src/content/Micro/WakeSlider",
+        "files": [
+          "WakeSlider.vue"
+        ]
+      },
+      {
+        "name": "WarmTooltip",
+        "path": "library/vue-bits/src/content/Micro/WarmTooltip",
+        "files": [
+          "WarmTooltip.vue"
+        ]
+      }
+    ],
+    "TextAnimations": [
+      {
+        "name": "ASCIIText",
+        "path": "library/vue-bits/src/content/TextAnimations/ASCIIText",
+        "files": [
+          "ASCIIText.vue"
+        ]
+      },
+      {
+        "name": "BlurText",
+        "path": "library/vue-bits/src/content/TextAnimations/BlurText",
+        "files": [
+          "BlurText.vue"
+        ]
+      },
+      {
+        "name": "CircularText",
+        "path": "library/vue-bits/src/content/TextAnimations/CircularText",
+        "files": [
+          "CircularText.vue"
+        ]
+      },
+      {
+        "name": "CountUp",
+        "path": "library/vue-bits/src/content/TextAnimations/CountUp",
+        "files": [
+          "CountUp.vue"
+        ]
+      },
+      {
+        "name": "CurvedLoop",
+        "path": "library/vue-bits/src/content/TextAnimations/CurvedLoop",
+        "files": [
+          "CurvedLoop.vue"
+        ]
+      },
+      {
+        "name": "DecryptedText",
+        "path": "library/vue-bits/src/content/TextAnimations/DecryptedText",
+        "files": [
+          "DecryptedText.vue"
+        ]
+      },
+      {
+        "name": "DepthText",
+        "path": "library/vue-bits/src/content/TextAnimations/DepthText",
+        "files": [
+          "DepthText.vue"
+        ]
+      },
+      {
+        "name": "EchoText",
+        "path": "library/vue-bits/src/content/TextAnimations/EchoText",
+        "files": [
+          "EchoText.vue"
+        ]
+      },
+      {
+        "name": "FallingText",
+        "path": "library/vue-bits/src/content/TextAnimations/FallingText",
+        "files": [
+          "FallingText.vue"
+        ]
+      },
+      {
+        "name": "FoldText",
+        "path": "library/vue-bits/src/content/TextAnimations/FoldText",
+        "files": [
+          "FoldText.vue"
+        ]
+      },
+      {
+        "name": "FuzzyText",
+        "path": "library/vue-bits/src/content/TextAnimations/FuzzyText",
+        "files": [
+          "FuzzyText.vue"
+        ]
+      },
+      {
+        "name": "GlitchText",
+        "path": "library/vue-bits/src/content/TextAnimations/GlitchText",
+        "files": [
+          "GlitchText.vue"
+        ]
+      },
+      {
+        "name": "GradientText",
+        "path": "library/vue-bits/src/content/TextAnimations/GradientText",
+        "files": [
+          "GradientText.vue"
+        ]
+      },
+      {
+        "name": "MaskedHeading",
+        "path": "library/vue-bits/src/content/TextAnimations/MaskedHeading",
+        "files": [
+          "MaskedHeading.vue"
+        ]
+      },
+      {
+        "name": "ParticleText",
+        "path": "library/vue-bits/src/content/TextAnimations/ParticleText",
+        "files": [
+          "ParticleText.vue"
+        ]
+      },
+      {
+        "name": "RotatingText",
+        "path": "library/vue-bits/src/content/TextAnimations/RotatingText",
+        "files": [
+          "RotatingText.vue"
+        ]
+      },
+      {
+        "name": "ScrambledText",
+        "path": "library/vue-bits/src/content/TextAnimations/ScrambledText",
+        "files": [
+          "ScrambledText.vue"
+        ]
+      },
+      {
+        "name": "ScrollFloat",
+        "path": "library/vue-bits/src/content/TextAnimations/ScrollFloat",
+        "files": [
+          "ScrollFloat.vue"
+        ]
+      },
+      {
+        "name": "ScrollReveal",
+        "path": "library/vue-bits/src/content/TextAnimations/ScrollReveal",
+        "files": [
+          "ScrollReveal.vue"
+        ]
+      },
+      {
+        "name": "ScrollVelocity",
+        "path": "library/vue-bits/src/content/TextAnimations/ScrollVelocity",
+        "files": [
+          "ScrollVelocity.vue"
+        ]
+      },
+      {
+        "name": "ShinyText",
+        "path": "library/vue-bits/src/content/TextAnimations/ShinyText",
+        "files": [
+          "ShinyText.vue"
+        ]
+      },
+      {
+        "name": "Shuffle",
+        "path": "library/vue-bits/src/content/TextAnimations/Shuffle",
+        "files": [
+          "Shuffle.vue"
+        ]
+      },
+      {
+        "name": "SplitFlapText",
+        "path": "library/vue-bits/src/content/TextAnimations/SplitFlapText",
+        "files": [
+          "SplitFlapText.vue"
+        ]
+      },
+      {
+        "name": "SplitText",
+        "path": "library/vue-bits/src/content/TextAnimations/SplitText",
+        "files": [
+          "SplitText.vue"
+        ]
+      },
+      {
+        "name": "StrokeText",
+        "path": "library/vue-bits/src/content/TextAnimations/StrokeText",
+        "files": [
+          "StrokeText.vue"
+        ]
+      },
+      {
+        "name": "TechText",
+        "path": "library/vue-bits/src/content/TextAnimations/TechText",
+        "files": [
+          "TechText.vue"
+        ]
+      },
+      {
+        "name": "TextCursor",
+        "path": "library/vue-bits/src/content/TextAnimations/TextCursor",
+        "files": [
+          "TextCursor.vue"
+        ]
+      },
+      {
+        "name": "TextLoop",
+        "path": "library/vue-bits/src/content/TextAnimations/TextLoop",
+        "files": [
+          "TextLoop.vue"
+        ]
+      },
+      {
+        "name": "TextPressure",
+        "path": "library/vue-bits/src/content/TextAnimations/TextPressure",
+        "files": [
+          "TextPressure.vue"
+        ]
+      },
+      {
+        "name": "TextType",
+        "path": "library/vue-bits/src/content/TextAnimations/TextType",
+        "files": [
+          "TextType.vue"
+        ]
+      },
+      {
+        "name": "TrueFocus",
+        "path": "library/vue-bits/src/content/TextAnimations/TrueFocus",
+        "files": [
+          "TrueFocus.vue"
+        ]
+      },
+      {
+        "name": "VariableProximity",
+        "path": "library/vue-bits/src/content/TextAnimations/VariableProximity",
+        "files": [
+          "VariableProximity.vue"
+        ]
+      },
+      {
+        "name": "WarpText",
+        "path": "library/vue-bits/src/content/TextAnimations/WarpText",
+        "files": [
+          "WarpText.vue"
+        ]
+      }
+    ]
+  },
+  "siteforge_effects": [
+    {
+      "id": "AuroraBackground",
+      "category": "Backgrounds",
+      "themeKey": "heroEffect",
+      "value": "aurora"
+    },
+    {
+      "id": "ParticlesCanvas",
+      "category": "Backgrounds",
+      "themeKey": "heroEffect",
+      "value": "particles"
+    },
+    {
+      "id": "LiquidCircles",
+      "category": "Backgrounds / Blocks",
+      "themeKey": "heroEffect",
+      "value": "liquid-circles"
+    },
+    {
+      "id": "BlurText",
+      "category": "TextAnimations",
+      "themeKey": "textEffect",
+      "value": "blur"
+    },
+    {
+      "id": "ShinyText",
+      "category": "TextAnimations",
+      "themeKey": "textEffect",
+      "value": "blur"
+    },
+    {
+      "id": "SpotlightCard",
+      "category": "Components",
+      "themeKey": "cardEffect",
+      "value": "spotlight"
+    },
+    {
+      "id": "ShaderCard",
+      "category": "Components",
+      "themeKey": "cardEffect",
+      "value": "shader"
+    },
+    {
+      "id": "RubberSegment",
+      "category": "Micro",
+      "themeKey": "microControls",
+      "value": "rubber"
+    },
+    {
+      "id": "SlideCommit",
+      "category": "Micro",
+      "themeKey": "microControls",
+      "value": "rubber"
+    },
+    {
+      "id": "SpecularButton",
+      "category": "Components",
+      "themeKey": "buttonEffect",
+      "value": "specular"
+    }
+  ]
+}
