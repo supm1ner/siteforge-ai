@@ -26,6 +26,8 @@ class SiteTheme(BaseModel):
     cardEffect: str = "spotlight"  # none | spotlight | shader
     microControls: str = "rubber"  # classic | rubber
     buttonEffect: str = "specular"  # classic | specular
+    heroLayout: str = "centered"  # centered | split | editorial
+    featuresLayout: str = "cards"  # cards | bento | list
 
 
 class SiteBlock(BaseModel):

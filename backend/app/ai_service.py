@@ -171,6 +171,8 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "mutedColor": "#a8a29e",
             "fontFamily": "Georgia, serif",
             "borderRadius": "18px",
+            "heroLayout": "split",
+            "featuresLayout": "list",
         }
         badge = "Авторская кухня и спешелти кофе"
         hero_title = "Вкус, ради которого хочется замедлиться"
@@ -189,6 +191,8 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "mutedColor": "#a3a3a3",
             "fontFamily": "Inter, system-ui, sans-serif",
             "borderRadius": "12px",
+            "heroLayout": "editorial",
+            "featuresLayout": "bento",
         }
         badge = "Персональный прогресс каждый день"
         hero_title = "Сильное тело и энергия без изнурительных диет"
@@ -207,6 +211,8 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "mutedColor": "#475569",
             "fontFamily": "Inter, system-ui, sans-serif",
             "borderRadius": "20px",
+            "heroLayout": "split",
+            "featuresLayout": "cards",
         }
         badge = "Забота о здоровье и комфорте"
         hero_title = "Бережный подход и точная диагностика с первого визита"
@@ -227,9 +233,11 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
             "mutedColor": "#475569" if is_light else "#94a3b8",
             "fontFamily": "Inter, system-ui, sans-serif",
             "borderRadius": "16px",
+            "heroLayout": "centered",
+            "featuresLayout": "bento",
         }
-        badge = "ИИ-сгенерированный проект"
-        hero_title = f"{brand}: решение задач вашего бизнеса на новом уровне"
+        badge = "Под ключ за несколько дней"
+        hero_title = f"{brand}: понятный сервис для ваших клиентов"
         features = [
             {"title": "Быстрый старт", "description": "Запускаем проект в кратчайшие сроки с понятным результатом."},
             {"title": "Индивидуальный подход", "description": "Адаптируем решение под специфику вашей ниши."},
@@ -255,7 +263,7 @@ def _smart_demo_site(prompt: str, style: str | None = None) -> dict[str, Any]:
                 "data": {
                     "badge": badge,
                     "title": hero_title,
-                    "subtitle": f"Создано по вашему запросу: «{short_desc}». Готовая структура для привлечения первых клиентов.",
+                    "subtitle": f"Направление: {short_desc}. Понятные условия, быстрая связь и прозрачный расчёт стоимости.",
                     "primaryCta": "Начать сейчас",
                     "secondaryCta": "Узнать подробнее",
                     "highlight": "Первая консультация бесплатно",
@@ -328,7 +336,9 @@ SYSTEM_SITE_PROMPT = """Ты — профессиональный веб-диз�
     "textColor": "#f8fafc",
     "mutedColor": "#94a3b8",
     "fontFamily": "Inter, system-ui, sans-serif",
-    "borderRadius": "16px"
+    "borderRadius": "16px",
+    "heroLayout": "centered",
+    "featuresLayout": "bento"
   },
   "blocks": [
     {"id": "b1", "type": "header", "data": {"brand": "...", "links": ["..."], "ctaText": "..."}},

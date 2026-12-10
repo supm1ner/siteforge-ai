@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from .ai_service import generate_site_with_ai, rewrite_block_with_ai
 from .auth import get_current_user
 from .database import db_session
+from .html_exporter import render_site_html
 from .plans import get_plan
 from .schemas import (
     AiGenerateSiteRequest,
@@ -273,19 +274,7 @@ def export_site_html(site_id: int, user: dict[str, Any] = Depends(get_current_us
     if not row:
         raise HTTPException(status_code=404, detail="Сайт не найден")
     site = _serialize_site(row)
-    theme = site["theme"]
-    sections = []
-    for blk in site["blocks"]:
-        d = blk["data"]
-        title = html.escape(str(d.get("title") or d.get("brand") or ""))
-        sub = html.escape(str(d.get("subtitle") or d.get("copyright") or ""))
-        sections.append(f"<section style='padding:48px 24px;max-width:1080px;margin:0 auto;'><h2>{title}</h2><p>{sub}</p></section>")
-    doc = (
-        f"<!doctype html><html lang='ru'><head><meta charset='utf-8'><title>{html.escape(site['title'])}</title></head>"
-        f"<body style='margin:0;background:{theme['bgColor']};color:{theme['textColor']};font-family:{theme['fontFamily']};'>"
-        f"{''.join(sections)}</body></html>"
-    )
-    return {"html": doc, "filename": f"{site['slug']}.html"}
+    return {"html": render_site_html(site), "filename": f"{site['slug']}.html"}
 
 
 @router.get("/public/sites/{slug}")

@@ -43,6 +43,8 @@ export interface SiteTheme {
   cardEffect?: 'none' | 'spotlight' | 'shader'
   microControls?: 'classic' | 'rubber'
   buttonEffect?: 'classic' | 'specular'
+  heroLayout?: 'centered' | 'split' | 'editorial'
+  featuresLayout?: 'cards' | 'bento' | 'list'
 }
 
 export interface SiteBlock {

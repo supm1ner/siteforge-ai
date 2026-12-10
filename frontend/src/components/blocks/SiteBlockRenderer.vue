@@ -82,11 +82,11 @@ function submitDemoForm() {
     <!-- HEADER -->
     <header
       v-if="block.type === 'header'"
-      class="border-b px-6 py-4"
+      class="border-b px-4 py-3.5 sm:px-6 sm:py-4"
       :style="{ borderColor: theme.surfaceColor }"
     >
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
-        <div class="text-xl font-bold tracking-tight">{{ block.data.brand }}</div>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <div class="min-w-0 truncate text-base font-bold tracking-tight sm:text-xl">{{ block.data.brand }}</div>
         <nav class="hidden items-center gap-6 text-sm md:flex" :style="{ color: theme.mutedColor }">
           <span v-for="(link, i) in block.data.links || []" :key="i" class="cursor-pointer hover:opacity-80">
             {{ link }}
@@ -95,7 +95,7 @@ function submitDemoForm() {
         <button
           type="button"
           @click="onPublicCtaClick"
-          class="px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          class="shrink-0 px-3.5 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4 sm:text-sm"
           :style="{ backgroundColor: theme.primaryColor, borderRadius: theme.borderRadius }"
         >
           {{ block.data.ctaText }}
@@ -104,7 +104,7 @@ function submitDemoForm() {
     </header>
 
     <!-- HERO -->
-    <section v-else-if="block.type === 'hero'" class="relative overflow-hidden px-6 py-20 md:py-28">
+    <section v-else-if="block.type === 'hero'" class="relative overflow-hidden px-4 py-12 sm:px-6 sm:py-20 md:py-28">
       <AuroraBackground
         v-if="theme.heroEffect === 'aurora' || theme.heroEffect === 'aurora-particles'"
         :primary-color="theme.primaryColor"
@@ -120,10 +120,112 @@ function submitDemoForm() {
       >
         <LiquidCircles :accent-color="theme.primaryColor" :interactive="false" :background-mode="true" />
       </div>
-      <div class="relative z-10 mx-auto max-w-4xl text-center">
+
+      <!-- SPLIT HERO LAYOUT -->
+      <div
+        v-if="theme.heroLayout === 'split'"
+        class="relative z-10 mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12 md:gap-10"
+      >
+        <div class="md:col-span-7">
+          <div
+            v-if="block.data.badge"
+            class="mb-4 inline-flex items-center gap-2 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider"
+            :style="{ backgroundColor: theme.surfaceColor, color: theme.primaryColor, borderRadius: '999px' }"
+          >
+            <Sparkles class="h-3.5 w-3.5" />
+            <span>{{ block.data.badge }}</span>
+          </div>
+          <h1 class="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+            <BlurText v-if="theme.textEffect !== 'none'" :text="String(block.data.title || '')" />
+            <span v-else>{{ block.data.title }}</span>
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed sm:mt-5 sm:text-lg" :style="{ color: theme.mutedColor }">
+            {{ block.data.subtitle }}
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <SpecularButton
+              v-if="theme.buttonEffect !== 'classic'"
+              :accent-color="theme.primaryColor"
+              variant="solid"
+              :border-radius="theme.borderRadius"
+              class="w-full sm:w-auto"
+              @click="onPublicCtaClick"
+            >
+              {{ block.data.primaryCta }}
+            </SpecularButton>
+            <button
+              v-else
+              type="button"
+              @click="onPublicCtaClick"
+              class="w-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 sm:w-auto sm:text-base"
+              :style="{ backgroundColor: theme.primaryColor, borderRadius: theme.borderRadius }"
+            >
+              {{ block.data.primaryCta }}
+            </button>
+            <button
+              v-if="block.data.secondaryCta"
+              type="button"
+              @click="onPublicCtaClick"
+              class="w-full border px-6 py-3 text-sm font-semibold transition hover:opacity-80 sm:w-auto sm:text-base"
+              :style="{ borderColor: theme.mutedColor + '55', backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius }"
+            >
+              {{ block.data.secondaryCta }}
+            </button>
+          </div>
+        </div>
+        <div
+          class="p-6 sm:p-8 md:col-span-5"
+          :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius, border: `1px solid ${theme.primaryColor}33` }"
+        >
+          <div class="text-xs font-semibold uppercase tracking-wider" :style="{ color: theme.primaryColor }">Ключевой фокус</div>
+          <div class="mt-3 text-xl font-bold leading-snug sm:text-2xl">{{ block.data.highlight || block.data.primaryCta }}</div>
+          <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3" :style="{ backgroundColor: theme.bgColor, borderRadius: theme.borderRadius }">
+              <div class="font-bold" :style="{ color: theme.primaryColor }">24/7</div>
+              <div class="mt-0.5" :style="{ color: theme.mutedColor }">Приём заявок</div>
+            </div>
+            <div class="p-3" :style="{ backgroundColor: theme.bgColor, borderRadius: theme.borderRadius }">
+              <div class="font-bold" :style="{ color: theme.primaryColor }">100%</div>
+              <div class="mt-0.5" :style="{ color: theme.mutedColor }">Под ключ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITORIAL HERO LAYOUT -->
+      <div
+        v-else-if="theme.heroLayout === 'editorial'"
+        class="relative z-10 mx-auto max-w-6xl"
+      >
+        <div class="border-b pb-4 text-xs uppercase tracking-widest" :style="{ borderColor: theme.surfaceColor, color: theme.mutedColor }">
+          {{ block.data.badge || 'Проект' }}
+        </div>
+        <h1 class="mt-6 max-w-4xl text-3xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl md:text-6xl">
+          <BlurText v-if="theme.textEffect !== 'none'" :text="String(block.data.title || '')" />
+          <span v-else>{{ block.data.title }}</span>
+        </h1>
+        <div class="mt-6 grid items-end gap-6 md:grid-cols-12">
+          <p class="text-base leading-relaxed sm:text-lg md:col-span-7" :style="{ color: theme.mutedColor }">
+            {{ block.data.subtitle }}
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row md:col-span-5 md:justify-end">
+            <button
+              type="button"
+              @click="onPublicCtaClick"
+              class="w-full px-6 py-3.5 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
+              :style="{ backgroundColor: theme.primaryColor, borderRadius: theme.borderRadius }"
+            >
+              {{ block.data.primaryCta }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTERED HERO LAYOUT (DEFAULT) -->
+      <div v-else class="relative z-10 mx-auto max-w-4xl text-center">
         <div
           v-if="block.data.badge"
-          class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider"
+          class="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider"
           :style="{
             backgroundColor: theme.surfaceColor,
             color: theme.primaryColor,
@@ -134,19 +236,20 @@ function submitDemoForm() {
           <ShinyText v-if="theme.textEffect !== 'none'" :text="block.data.badge" />
           <span v-else>{{ block.data.badge }}</span>
         </div>
-        <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+        <h1 class="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
           <BlurText v-if="theme.textEffect !== 'none'" :text="String(block.data.title || '')" />
           <span v-else>{{ block.data.title }}</span>
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg md:text-xl" :style="{ color: theme.mutedColor }">
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:mt-6 sm:text-xl" :style="{ color: theme.mutedColor }">
           {{ block.data.subtitle }}
         </p>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <SpecularButton
             v-if="theme.buttonEffect !== 'classic'"
             :accent-color="theme.primaryColor"
             variant="solid"
             :border-radius="theme.borderRadius"
+            class="w-full sm:w-auto"
             @click="onPublicCtaClick"
           >
             {{ block.data.primaryCta }}
@@ -155,7 +258,7 @@ function submitDemoForm() {
             v-else
             type="button"
             @click="onPublicCtaClick"
-            class="px-7 py-3.5 text-base font-semibold text-white shadow-lg transition hover:opacity-90"
+            class="w-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 sm:w-auto sm:text-base"
             :style="{ backgroundColor: theme.primaryColor, borderRadius: theme.borderRadius }"
           >
             {{ block.data.primaryCta }}
@@ -165,6 +268,7 @@ function submitDemoForm() {
             :accent-color="theme.primaryColor"
             variant="glass"
             :border-radius="theme.borderRadius"
+            class="w-full sm:w-auto"
             @click="onPublicCtaClick"
           >
             {{ block.data.secondaryCta }}
@@ -173,7 +277,7 @@ function submitDemoForm() {
             v-else-if="block.data.secondaryCta"
             type="button"
             @click="onPublicCtaClick"
-            class="border px-7 py-3.5 text-base font-semibold transition hover:opacity-80"
+            class="w-full border px-7 py-3.5 text-sm font-semibold transition hover:opacity-80 sm:w-auto sm:text-base"
             :style="{
               borderColor: theme.mutedColor + '55',
               backgroundColor: theme.surfaceColor,
@@ -183,40 +287,58 @@ function submitDemoForm() {
             {{ block.data.secondaryCta }}
           </button>
         </div>
-        <p v-if="block.data.highlight" class="mt-6 text-sm" :style="{ color: theme.mutedColor }">
+        <p v-if="block.data.highlight" class="mt-5 text-xs sm:mt-6 sm:text-sm" :style="{ color: theme.mutedColor }">
           {{ block.data.highlight }}
         </p>
       </div>
     </section>
 
     <!-- STATS -->
-    <section v-else-if="block.type === 'stats'" class="px-6 py-14">
+    <section v-else-if="block.type === 'stats'" class="px-4 py-10 sm:px-6 sm:py-14">
       <div class="mx-auto max-w-6xl">
-        <h2 v-if="block.data.title" class="mb-8 text-center text-2xl font-bold">{{ block.data.title }}</h2>
-        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <h2 v-if="block.data.title" class="mb-6 text-center text-xl font-bold sm:mb-8 sm:text-2xl">{{ block.data.title }}</h2>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           <div
             v-for="(item, i) in block.data.items || []"
             :key="i"
-            class="p-6 text-center"
+            class="p-4 text-center sm:p-6"
             :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius }"
           >
-            <div class="text-3xl font-extrabold" :style="{ color: theme.primaryColor }">{{ item.value }}</div>
-            <div class="mt-1 text-sm" :style="{ color: theme.mutedColor }">{{ item.label }}</div>
+            <div class="text-2xl font-extrabold sm:text-3xl" :style="{ color: theme.primaryColor }">{{ item.value }}</div>
+            <div class="mt-1 text-xs sm:text-sm" :style="{ color: theme.mutedColor }">{{ item.label }}</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FEATURES -->
-    <section v-else-if="block.type === 'features'" class="px-6 py-16">
+    <section v-else-if="block.type === 'features'" class="px-4 py-10 sm:px-6 sm:py-16">
       <div class="mx-auto max-w-6xl">
-        <div class="mb-12 text-center">
-          <h2 class="text-3xl font-bold md:text-4xl">{{ block.data.title }}</h2>
-          <p v-if="block.data.subtitle" class="mt-3 text-base" :style="{ color: theme.mutedColor }">
+        <div class="mb-8 text-center sm:mb-12">
+          <h2 class="text-2xl font-bold sm:text-3xl md:text-4xl">{{ block.data.title }}</h2>
+          <p v-if="block.data.subtitle" class="mt-2.5 text-sm sm:mt-3 sm:text-base" :style="{ color: theme.mutedColor }">
             {{ block.data.subtitle }}
           </p>
         </div>
-        <div class="grid gap-6 md:grid-cols-3">
+
+        <!-- LIST LAYOUT -->
+        <div v-if="theme.featuresLayout === 'list'" class="mx-auto max-w-4xl divide-y" :style="{ borderColor: theme.surfaceColor }">
+          <div
+            v-for="(item, i) in block.data.items || []"
+            :key="i"
+            class="flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+            :style="{ borderColor: theme.surfaceColor }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold" :style="{ color: theme.primaryColor }">0{{ i + 1 }}</span>
+              <h3 class="text-base font-bold sm:text-lg">{{ item.title }}</h3>
+            </div>
+            <p class="text-sm sm:max-w-md sm:text-right" :style="{ color: theme.mutedColor }">{{ item.description }}</p>
+          </div>
+        </div>
+
+        <!-- CARDS / BENTO LAYOUT -->
+        <div v-else class="grid gap-4 sm:gap-6 md:grid-cols-3">
           <component
             :is="theme.cardEffect === 'shader' ? ShaderCard : SpotlightCard"
             v-for="(item, i) in block.data.items || []"
@@ -224,7 +346,8 @@ function submitDemoForm() {
             :enabled="theme.cardEffect !== 'none'"
             :primary-color="theme.primaryColor"
             :spotlight-color="`${theme.primaryColor}33`"
-            class="p-6"
+            class="p-5 sm:p-6"
+            :class="theme.featuresLayout === 'bento' && i === 0 ? 'md:col-span-2' : ''"
             :style="{ backgroundColor: theme.surfaceColor, borderRadius: theme.borderRadius }"
           >
             <div

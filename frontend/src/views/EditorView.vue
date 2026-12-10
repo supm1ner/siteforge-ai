@@ -450,6 +450,22 @@ function getBlockLabel(type: string) {
                   <option value="classic">Обычные кнопки</option>
                 </select>
               </div>
+              <div>
+                <label class="mb-1 block text-slate-400">Макет первого экрана</label>
+                <select v-model="site.theme.heroLayout" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white">
+                  <option value="centered">По центру</option>
+                  <option value="split">Две колонки (Split)</option>
+                  <option value="editorial">Журнальный (Editorial)</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-slate-400">Сетка преимуществ</label>
+                <select v-model="site.theme.featuresLayout" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white">
+                  <option value="cards">3 карточки</option>
+                  <option value="bento">Bento-сетка</option>
+                  <option value="list">Список со строками</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
