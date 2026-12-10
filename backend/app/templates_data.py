@@ -1,6 +1,82 @@
 from typing import Any
 
+from .demo_blueprints import (
+    _architecture_blueprint,
+    _clinic_or_beauty_blueprint,
+    _coffee_blueprint,
+    _parkour_blueprint,
+    _saas_blueprint,
+)
+from .media_library import VERIFIED_NICHE_PHOTOS
+
 BLOCK_PRESETS: list[dict[str, Any]] = [
+    {
+        "type": "section",
+        "label": "Разделённый Hero с фото",
+        "description": "Две колонки: оффер, кнопки действий и фотография в рамке",
+        "category": "Первый экран",
+        "default_data": {
+            "name": "Hero Split",
+            "category": "hero",
+            "html": """<section class="relative overflow-hidden mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+  <div data-sf-hero-canvas></div>
+  <div class="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
+    <div class="md:col-span-6 space-y-5">
+      <div class="font-mono inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs text-[var(--primary)]">Новое направление</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.06] text-[var(--text)]">Заголовок вашего главного предложения</h1>
+      <p class="text-base leading-relaxed text-[var(--muted)]">Короткое объяснение ценности для клиента: сроки, результат и чем вы отличаетесь от конкурентов.</p>
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <a href="#sf-contact" data-sf-specular class="inline-flex items-center justify-center rounded-[var(--radius)] bg-[var(--primary)] px-6 py-3.5 text-sm font-semibold text-[var(--on-primary)]">Оставить заявку</a>
+        <a href="#sf-features" class="inline-flex items-center justify-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold">Подробнее</a>
+      </div>
+    </div>
+    <div class="md:col-span-6">
+      <img src="https://images.unsplash.com/photo-1587522384446-64daf3e2689a?auto=format&fit=crop&w=1200&q=85" alt="" class="h-64 sm:h-80 md:h-[380px] w-full rounded-[var(--radius)] object-cover border border-[var(--border)]" />
+    </div>
+  </div>
+</section>""",
+        },
+    },
+    {
+        "type": "section",
+        "label": "Bento-возможности",
+        "description": "Асимметричная сетка преимуществ 7/5 с живыми акцентами",
+        "category": "Контент",
+        "default_data": {
+            "name": "Bento секция",
+            "category": "features",
+            "html": """<section id="sf-features" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <div class="mb-8"><div class="font-mono text-xs uppercase tracking-widest text-[var(--primary)]">Подход</div><h2 class="font-display mt-2 text-3xl sm:text-4xl font-bold">Что входит в работу</h2></div>
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+    <div data-sf-spotlight class="md:col-span-7 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-7">
+      <div class="font-mono text-xs text-[var(--primary)] mb-2">01 · ОСНОВА</div>
+      <h3 class="font-display text-2xl font-bold">Понятный процесс с фиксированными этапами</h3>
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Сразу согласуем сроки, стоимость и формат сдачи результата — без скрытых доплат по ходу проекта.</p>
+    </div>
+    <div data-sf-spotlight class="md:col-span-5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-7 space-y-4">
+      <div><div class="font-mono text-xs text-[var(--primary)]">02 · СКОРОСТЬ</div><h3 class="font-bold mt-1">Быстрый старт за 1 день</h3><p class="mt-1 text-sm text-[var(--muted)]">Без лишних согласований.</p></div>
+      <div class="border-t border-[var(--border)] pt-4"><div class="font-mono text-xs text-[var(--primary)]">03 · ГАРАНТИЯ</div><h3 class="font-bold mt-1">Поддержка команды</h3><p class="mt-1 text-sm text-[var(--muted)]">Прямой чат со специалистами.</p></div>
+    </div>
+  </div>
+</section>""",
+        },
+    },
+    {
+        "type": "section",
+        "label": "Бегущая строка тезисов",
+        "description": "Горизонтальная лента преимуществ с паузой при наведении",
+        "category": "Эффекты",
+        "default_data": {
+            "name": "Бегущая строка",
+            "category": "features",
+            "html": """<section class="overflow-hidden border-y border-[var(--border)] bg-[var(--surface)] py-4">
+  <div class="sf-marquee-track font-mono text-xs sm:text-sm uppercase tracking-widest text-[var(--text)]">
+    <div class="flex items-center gap-10 px-5"><span>Фиксированная смета</span><span class="text-[var(--primary)]">✦</span><span>Адаптив под все экраны</span><span class="text-[var(--primary)]">✦</span><span>Прямая связь без посредников</span><span class="text-[var(--primary)]">✦</span><span>Быстрый старт за 24 часа</span><span class="text-[var(--primary)]">✦</span></div>
+    <div class="flex items-center gap-10 px-5"><span>Фиксированная смета</span><span class="text-[var(--primary)]">✦</span><span>Адаптив под все экраны</span><span class="text-[var(--primary)]">✦</span><span>Прямая связь без посредников</span><span class="text-[var(--primary)]">✦</span><span>Быстрый старт за 24 часа</span><span class="text-[var(--primary)]">✦</span></div>
+  </div>
+</section>""",
+        },
+    },
     {
         "type": "header",
         "label": "Шапка и меню",
@@ -200,196 +276,128 @@ BLOCK_PRESETS: list[dict[str, Any]] = [
 ]
 
 
+_coffee_tpl_blocks = _coffee_blueprint(
+    "Покровка 19",
+    VERIFIED_NICHE_PHOTOS["coffee"],
+    {},
+)
+_parkour_tpl_blocks = _parkour_blueprint(
+    "URBAN JUMP",
+    VERIFIED_NICHE_PHOTOS["parkour"],
+    {},
+)
+_arch_tpl_blocks = _architecture_blueprint(
+    "ФОРМА БЮРО",
+    VERIFIED_NICHE_PHOTOS["architecture"],
+    {},
+)
+_saas_tpl_blocks = _saas_blueprint(
+    "NovaAI",
+    VERIFIED_NICHE_PHOTOS["saas"],
+    {},
+)
+_beauty_tpl_blocks = _clinic_or_beauty_blueprint(
+    "LUMIÉRE",
+    VERIFIED_NICHE_PHOTOS["beauty"],
+    {},
+    is_beauty=True,
+)
+_clinic_tpl_blocks = _clinic_or_beauty_blueprint(
+    "Estetica Clinic",
+    VERIFIED_NICHE_PHOTOS["clinic"],
+    {},
+    is_beauty=False,
+)
+
+
 TEMPLATES: list[dict[str, Any]] = [
     {
         "id": "saas-ai",
-        "name": "NovaAI — SaaS и нейросети",
+        "name": "NovaAI — SaaS и аналитика",
         "category": "Технологии и SaaS",
         "tier": "free",
-        "description": "Современный тёмный лендинг для ИИ-сервиса, стартапа или облачной платформы.",
+        "description": "Тёмный SaaS-лендинг с живым UI-дашбордом, bento-сеткой и переключателем оплаты на год.",
         "theme": {
             "primaryColor": "#6366f1",
-            "bgColor": "#090d16",
-            "surfaceColor": "#111827",
-            "textColor": "#f8fafc",
-            "mutedColor": "#94a3b8",
+            "bgColor": "#07090F",
+            "surfaceColor": "#111624",
+            "textColor": "#F8FAFC",
+            "mutedColor": "#94A3B8",
+            "borderColor": "rgba(255,255,255,0.10)",
             "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "16px",
+            "fontDisplay": "Unbounded",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "14px",
+            "heroEffect": "aurora",
+            "cardEffect": "spotlight",
         },
-        "blocks": [
-            {
-                "id": "b1",
-                "type": "header",
-                "data": {"brand": "NovaAI", "links": ["Возможности", "Тарифы", "FAQ"], "ctaText": "Попробовать"},
-            },
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "ИИ-платформа нового поколения",
-                    "title": "Автоматизируйте рутину и ускорьте команду в 5 раз",
-                    "subtitle": "NovaAI берёт на себя аналитику, генерацию отчётов и ответы клиентам в едином окне.",
-                    "primaryCta": "Начать бесплатно",
-                    "secondaryCta": "Смотреть демо",
-                    "highlight": "14 дней бесплатно без привязки карты",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "stats",
-                "data": {
-                    "title": "Результаты наших пользователей",
-                    "items": [
-                        {"value": "5x", "label": "Быстрее запуск задач"},
-                        {"value": "42 000+", "label": "Активных команд"},
-                        {"value": "99.95%", "label": "Аптайм сервиса"},
-                        {"value": "3 мин", "label": "На подключение"},
-                    ],
-                },
-            },
-            {
-                "id": "b4",
-                "type": "features",
-                "data": {
-                    "title": "Всё для роста продукта",
-                    "subtitle": "Инструменты, которые заменяют десяток разрозненных сервисов",
-                    "items": [
-                        {"title": "Умный ассистент", "description": "Понимает контекст бизнеса и отвечает за секунды."},
-                        {"title": "Готовые интеграции", "description": "Telegram, CRM, 1С и вебхуки из коробки."},
-                        {"title": "Безопасность данных", "description": "Шифрование и хранение в соответствии с 152-ФЗ."},
-                    ],
-                },
-            },
-            {
-                "id": "b5",
-                "type": "pricing",
-                "data": {
-                    "title": "Тарифы под любой масштаб",
-                    "subtitle": "Оплата картой или через СБП",
-                    "items": [
-                        {"name": "Старт", "price": "0 ₽", "period": "/ мес", "popular": False, "features": ["До 2 пользователей", "100 запросов/мес", "Базовая аналитика"], "cta": "Начать"},
-                        {"name": "Про", "price": "1 490 ₽", "period": "/ мес", "popular": True, "features": ["До 10 пользователей", "5 000 запросов/мес", "Все интеграции"], "cta": "Подключить"},
-                        {"name": "Команда", "price": "4 900 ₽", "period": "/ мес", "popular": False, "features": ["Безлимит мест", "Приоритетный API", "Персональный менеджер"], "cta": "Выбрать"},
-                    ],
-                },
-            },
-            {
-                "id": "b6",
-                "type": "footer",
-                "data": {"brand": "NovaAI", "copyright": "© 2026 NovaAI. Все права защищены.", "links": ["Документация", "Оферта", "Telegram"]},
-            },
-        ],
-    },
-    {
-        "id": "agency-studio",
-        "name": "Kvadrat — Дизайн и веб-студия",
-        "category": "Агентства и услуги",
-        "tier": "free",
-        "description": "Чистый контрастный шаблон для креативной студии, разработчиков и маркетологов.",
-        "theme": {
-            "primaryColor": "#0f172a",
-            "bgColor": "#f8fafc",
-            "surfaceColor": "#ffffff",
-            "textColor": "#0f172a",
-            "mutedColor": "#475569",
-            "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "12px",
-        },
-        "blocks": [
-            {"id": "b1", "type": "header", "data": {"brand": "KVADRAT", "links": ["Кейсы", "Услуги", "Отзывы", "Контакты"], "ctaText": "Обсудить проект"}},
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "Digital-студия полного цикла",
-                    "title": "Проектируем сайты и бренды, которые продают",
-                    "subtitle": "От стратегии и фирменного стиля до запуска высоконагруженных веб-продуктов.",
-                    "primaryCta": "Рассчитать смету",
-                    "secondaryCta": "Наши кейсы",
-                    "highlight": "Средний рост заявок у клиентов — +64%",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "gallery",
-                "data": {
-                    "title": "Избранные кейсы",
-                    "subtitle": "Реальные проекты с измеримым результатом",
-                    "items": [
-                        {"title": "Ребрендинг FinPay", "tag": "Брендинг + UI", "description": "Новая дизайн-система и рост регистраций на 38%."},
-                        {"title": "Портал МедЦентр", "tag": "Веб-разработка", "description": "Онлайн-запись к врачам за 2 клика."},
-                        {"title": "Магазин NordWear", "tag": "E-commerce", "description": "Запуск новой коллекции с конверсией 4.8%."},
-                    ],
-                },
-            },
-            {
-                "id": "b4",
-                "type": "testimonials",
-                "data": {
-                    "title": "Отзывы заказчиков",
-                    "items": [
-                        {"author": "Илья Громов", "role": "CEO FinPay", "text": "Команда глубоко погрузилась в продукт и сделала сайт лучше, чем мы ожидали."},
-                        {"author": "Марина Белова", "role": "Директор NordWear", "text": "Чёткие сроки, сильный дизайн и поддержка после запуска."},
-                    ],
-                },
-            },
-            {
-                "id": "b5",
-                "type": "contact",
-                "data": {"title": "Давайте создадим ваш проект", "subtitle": "Отправьте бриф — подготовим оценку за 24 часа", "email": "hi@kvadrat.studio", "phone": "+7 (495) 212-85-06", "address": "Москва, Artplay", "buttonText": "Отправить заявку"},
-            },
-            {"id": "b6", "type": "footer", "data": {"brand": "KVADRAT", "copyright": "© 2026 Kvadrat Studio.", "links": ["Behance", "Telegram", "Политика"]}},
-        ],
+        "blocks": _saas_tpl_blocks,
     },
     {
         "id": "coffee-bakery",
-        "name": "Зерно и Круассан — Кофейня",
+        "name": "Покровка 19 — Кофейня и пекарня",
         "category": "Кафе и рестораны",
         "tier": "free",
-        "description": "Тёплый атмосферный сайт для кофейни, пекарни или локального бистро.",
+        "description": "Тёплый журнальный сайт с фотографиями, живым переключателем табов меню и бронированием.",
         "theme": {
-            "primaryColor": "#d97706",
-            "bgColor": "#1c1917",
-            "surfaceColor": "#292524",
-            "textColor": "#fafaf9",
-            "mutedColor": "#a8a29e",
-            "fontFamily": "Georgia, serif",
-            "borderRadius": "20px",
+            "primaryColor": "#b45309",
+            "bgColor": "#F6F0E4",
+            "surfaceColor": "#FCF8F0",
+            "textColor": "#231A15",
+            "mutedColor": "#6b5b52",
+            "borderColor": "rgba(35,26,21,0.14)",
+            "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Cormorant Garamond",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "10px",
+            "heroEffect": "none",
+            "cardEffect": "spotlight",
         },
-        "blocks": [
-            {"id": "b1", "type": "header", "data": {"brand": "Зерно & Круассан", "links": ["Меню", "О нас", "Адреса"], "ctaText": "Забронировать"}},
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "Спешелти кофе и ремесленная выпечка",
-                    "title": "Свежая обжарка и тёплая выпечка каждое утро с 8:00",
-                    "subtitle": "Готовим на зерне класса спешелти и печём круассаны на настоящем сливочном масле.",
-                    "primaryCta": "Посмотреть меню",
-                    "secondaryCta": "Заказать с собой",
-                    "highlight": "Скидка 20% на утренний кофе до 10:00",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "features",
-                "data": {
-                    "title": "Наше меню",
-                    "subtitle": "Позиции, ради которых возвращаются каждый день",
-                    "items": [
-                        {"title": "Фильтр-кофе — 250 ₽", "description": "Эфиопия с нотами бергамота, персика и жасмина."},
-                        {"title": "Миндальный круассан — 290 ₽", "description": "Хрустящее слоёное тесто и нежный миндальный крем."},
-                        {"title": "Сырный раф — 340 ₽", "description": "Авторский сливочный вкус с карамельной корочкой."},
-                    ],
-                },
-            },
-            {
-                "id": "b4",
-                "type": "contact",
-                "data": {"title": "Ждём вас в гости", "subtitle": "Ежедневно с 08:00 до 22:00", "email": "coffee@zerno.ru", "phone": "+7 (921) 555-33-11", "address": "Санкт-Петербург, ул. Рубинштейна, 18", "buttonText": "Забронировать столик"},
-            },
-            {"id": "b5", "type": "footer", "data": {"brand": "Зерно & Круассан", "copyright": "© 2026 Кофейня Зерно & Круассан", "links": ["Меню", "Доставка", "Instagram"]}},
-        ],
+        "blocks": _coffee_tpl_blocks,
+    },
+    {
+        "id": "agency-studio",
+        "name": "ФОРМА БЮРО — Архитектура и студия",
+        "category": "Агентства и услуги",
+        "tier": "free",
+        "description": "Бетонная редакционная вёрстка с интерактивным индексом объектов и жёсткой модульной сеткой.",
+        "theme": {
+            "primaryColor": "#1D4ED8",
+            "bgColor": "#EAE7DF",
+            "surfaceColor": "#F5F3EE",
+            "textColor": "#141413",
+            "mutedColor": "#57534E",
+            "borderColor": "rgba(20,20,19,0.22)",
+            "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Inter",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "0px",
+            "heroEffect": "none",
+            "cardEffect": "none",
+        },
+        "blocks": _arch_tpl_blocks,
+    },
+    {
+        "id": "parkour-urban",
+        "name": "URBAN JUMP — Паркур и спорт",
+        "category": "Спорт и фитнес",
+        "tier": "free",
+        "description": "Дерзкий брутализм с плотной типографикой Oswald, зонами зала и расчётом абонементов.",
+        "theme": {
+            "primaryColor": "#b8f229",
+            "bgColor": "#0A0A0C",
+            "surfaceColor": "#141418",
+            "textColor": "#F5F5F7",
+            "mutedColor": "#9CA3AF",
+            "borderColor": "rgba(255,255,255,0.14)",
+            "fontFamily": "'Golos Text', Inter, sans-serif",
+            "fontDisplay": "Oswald",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "2px",
+            "heroEffect": "none",
+            "cardEffect": "shader",
+        },
+        "blocks": _parkour_tpl_blocks,
     },
     {
         "id": "online-course",
@@ -462,53 +470,43 @@ TEMPLATES: list[dict[str, Any]] = [
     },
     {
         "id": "beauty-salon",
-        "name": "Lumiére — Салон красоты",
+        "name": "Lumiére — Салон красоты и клиника",
         "category": "Красота и здоровье",
         "tier": "pro",
-        "description": "Эстетичный премиальный сайт для салона красоты, клиники или бьюти-студии.",
+        "description": "Эстетичный премиальный сайт с фотоколлажем, прайс-карточками и FAQ для бьюти и клиник.",
         "theme": {
-            "primaryColor": "#e11d48",
-            "bgColor": "#fff1f2",
-            "surfaceColor": "#ffffff",
-            "textColor": "#1f2937",
-            "mutedColor": "#6b7280",
-            "fontFamily": "Georgia, serif",
-            "borderRadius": "24px",
+            "primaryColor": "#9F1239",
+            "bgColor": "#FDFBF7",
+            "surfaceColor": "#F5EFE6",
+            "textColor": "#1F1215",
+            "mutedColor": "#6E585D",
+            "borderColor": "rgba(31,18,21,0.14)",
+            "fontFamily": "Manrope, sans-serif",
+            "fontDisplay": "Playfair Display",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "10px",
         },
-        "blocks": [
-            {"id": "b1", "type": "header", "data": {"brand": "LUMIÉRE", "links": ["Услуги", "Мастера", "Отзывы", "Контакты"], "ctaText": "Записаться онлайн"}},
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "Пространство эстетики и заботы",
-                    "title": "Подчеркните вашу естественную красоту",
-                    "subtitle": "Авторские уходы, окрашивания и косметология на сертифицированной косметике премиум-класса.",
-                    "primaryCta": "Записаться на визит",
-                    "secondaryCta": "Прайс-лист",
-                    "highlight": "Скидка 15% на первое посещение",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "features",
-                "data": {
-                    "title": "Популярные услуги",
-                    "subtitle": "Индивидуальный подбор ухода под каждого гостя",
-                    "items": [
-                        {"title": "Сложное окрашивание", "description": "Airtouch, шатуш и бережный уход для блеска волос."},
-                        {"title": "Эстетическая косметология", "description": "Чистки, пилинги и аппаратное омоложение."},
-                        {"title": "Маникюр и педикюр", "description": "Идеальное покрытие и стерильность по СанПиН."},
-                    ],
-                },
-            },
-            {
-                "id": "b4",
-                "type": "cta",
-                "data": {"title": "Подарите себе время отдыха", "subtitle": "Выберите удобное окно в расписании онлайн", "ctaText": "Выбрать время"},
-            },
-            {"id": "b5", "type": "footer", "data": {"brand": "LUMIÉRE", "copyright": "© 2026 Lumiére Beauty", "links": ["Прайс", "Сертификаты", "Адрес"]}},
-        ],
+        "blocks": _beauty_tpl_blocks,
+    },
+    {
+        "id": "clinic-care",
+        "name": "Estetica Clinic — Стоматология и медицина",
+        "category": "Красота и здоровье",
+        "tier": "free",
+        "description": "Спокойный светлый лендинг клиники с реальными фото кабинетов и фиксированной сметой.",
+        "theme": {
+            "primaryColor": "#0284c7",
+            "bgColor": "#F8FAFC",
+            "surfaceColor": "#FFFFFF",
+            "textColor": "#0F172A",
+            "mutedColor": "#475569",
+            "borderColor": "rgba(15,23,42,0.12)",
+            "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Golos Text",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "14px",
+        },
+        "blocks": _clinic_tpl_blocks,
     },
     {
         "id": "fitness-club",

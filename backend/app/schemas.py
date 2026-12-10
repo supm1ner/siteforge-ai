@@ -19,7 +19,10 @@ class SiteTheme(BaseModel):
     surfaceColor: str = "#1e293b"
     textColor: str = "#f8fafc"
     mutedColor: str = "#94a3b8"
+    borderColor: str = "rgba(255,255,255,0.12)"
     fontFamily: str = "Inter, system-ui, sans-serif"
+    fontDisplay: str = "Inter"
+    fontMono: str = "JetBrains Mono"
     borderRadius: str = "16px"
     heroEffect: str = "aurora"  # none | aurora | particles | aurora-particles | liquid-circles
     textEffect: str = "blur"    # none | blur
@@ -60,12 +63,14 @@ class AiGenerateSiteRequest(BaseModel):
     colors: dict[str, str] | None = None
     effects: dict[str, str] | None = None
     sections: list[str] | None = None
+    model: str | None = None
 
 
 class AiRewriteBlockRequest(BaseModel):
     block_type: str
     instruction: str = Field(..., min_length=1, max_length=500)
     current_data: dict[str, Any]
+    model: str | None = None
 
 
 class CreateCheckoutRequest(BaseModel):

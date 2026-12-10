@@ -288,6 +288,7 @@ def get_public_site(slug: str) -> dict[str, Any]:
     return {
         "site": _serialize_site(row),
         "show_watermark": not plan_cfg.remove_watermark,
+        "rendered_html": render_site_html(_serialize_site(row)),
     }
 
 
@@ -310,6 +311,7 @@ async def ai_generate_site(
         colors=body.colors,
         effects=body.effects,
         sections=body.sections,
+        model=body.model,
     )
     if user["max_blocks_per_site"] is not None:
         result["blocks"] = result.get("blocks", [])[: user["max_blocks_per_site"]]
@@ -343,7 +345,7 @@ async def ai_rewrite_block(
         )
 
     new_data, used_provider = await rewrite_block_with_ai(
-        body.block_type, body.instruction, body.current_data
+        body.block_type, body.instruction, body.current_data, model=body.model
     )
     with db_session() as conn:
         conn.execute(

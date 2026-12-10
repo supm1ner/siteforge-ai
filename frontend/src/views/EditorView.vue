@@ -17,19 +17,34 @@ import {
 } from 'lucide-vue-next'
 import { apiFetch } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import SiteBlockRenderer from '@/components/blocks/SiteBlockRenderer.vue'
+import PreviewIframe from '@/components/PreviewIframe.vue'
 import RubberSegment from '@/components/effects/RubberSegment.vue'
+import { applyImageUpdate, applyTextUpdate, extractEditableFields } from '@/utils/htmlDomEditor'
 import type { BlockPreset, SiteBlock, SiteItem } from '@/types/site'
 
 const viewportOptions = [
   { value: 'desktop', label: 'Десктоп' },
-  { value: 'mobile', label: 'Мобайл' },
+  { value: 'mobile', label: 'Мобайл 375px' },
 ]
 
 const leftTabOptions = [
   { value: 'blocks', label: 'Блоки' },
   { value: 'theme', label: 'Стиль' },
   { value: 'ai', label: 'ИИ' },
+]
+
+const modelOptions = [
+  { value: 'gc/gemini-2.5-flash', label: 'Быстро (Flash · ~10с)' },
+  { value: 'am/nemotron-3-ultra-550b-a55b', label: 'Nemotron 550B (~60с)' },
+]
+
+const curatedGalleryThumbs = [
+  { label: 'Кофе', url: 'https://images.unsplash.com/photo-1565252556328-92ee4a9a0983?auto=format&fit=crop&w=1200&q=85' },
+  { label: 'Паркур', url: 'https://images.unsplash.com/photo-1555131672-5fc5c9dec8dc?auto=format&fit=crop&w=1200&q=85' },
+  { label: 'Архитектура', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85' },
+  { label: 'Клиника', url: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85' },
+  { label: 'Студия', url: 'https://images.unsplash.com/photo-1587522384446-64daf3e2689a?auto=format&fit=crop&w=1200&q=85' },
+  { label: 'Ресторан', url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85' },
 ]
 
 const route = useRoute()
@@ -41,6 +56,8 @@ const selectedBlockId = ref<string | null>(null)
 const leftTab = ref<'blocks' | 'theme' | 'ai'>('blocks')
 const viewport = ref<'desktop' | 'mobile'>('desktop')
 const showBlockModal = ref(false)
+const showRawHtml = ref(false)
+const aiModel = ref('gc/gemini-2.5-flash')
 
 const loading = ref(true)
 const saving = ref(false)
@@ -57,6 +74,23 @@ const selectedBlock = computed<SiteBlock | null>(() => {
   if (!site.value || !selectedBlockId.value) return null
   return site.value.blocks.find((b) => b.id === selectedBlockId.value) || null
 })
+
+const editableDom = computed(() => {
+  if (!selectedBlock.value || selectedBlock.value.type !== 'section' || typeof selectedBlock.value.data?.html !== 'string') {
+    return null
+  }
+  return extractEditableFields(selectedBlock.value.data.html)
+})
+
+function updateDomText(idx: number, value: string, href?: string) {
+  if (!selectedBlock.value || typeof selectedBlock.value.data?.html !== 'string') return
+  selectedBlock.value.data.html = applyTextUpdate(selectedBlock.value.data.html, idx, value, href)
+}
+
+function updateDomImage(idx: number, src: string) {
+  if (!selectedBlock.value || typeof selectedBlock.value.data?.html !== 'string') return
+  selectedBlock.value.data.html = applyImageUpdate(selectedBlock.value.data.html, idx, src)
+}
 
 onMounted(async () => {
   loading.value = true
@@ -169,7 +203,7 @@ async function regenerateWholeSite() {
       '/ai/generate-site',
       {
         method: 'POST',
-        body: JSON.stringify({ prompt: fullAiPrompt.value.trim() }),
+        body: JSON.stringify({ prompt: fullAiPrompt.value.trim(), model: aiModel.value }),
       },
     )
     site.value.theme = res.generated.theme
@@ -195,6 +229,7 @@ async function rewriteSelectedBlock() {
         block_type: selectedBlock.value.type,
         instruction: blockAiInstruction.value.trim(),
         current_data: selectedBlock.value.data,
+        model: aiModel.value,
       }),
     })
     selectedBlock.value.data = res.data
@@ -225,8 +260,14 @@ async function exportHtml() {
   }
 }
 
-function getBlockLabel(type: string) {
-  return presets.value.find((p) => p.type === type)?.label || type
+function getBlockLabel(blkOrType: SiteBlock | string) {
+  if (typeof blkOrType !== 'string') {
+    const customName = blkOrType.data?.name
+    if (customName && typeof customName === 'string') return customName
+    const type = blkOrType.type
+    return presets.value.find((p) => p.type === type)?.label || type
+  }
+  return presets.value.find((p) => p.type === blkOrType)?.label || blkOrType
 }
 </script>
 
@@ -342,7 +383,7 @@ function getBlockLabel(type: string) {
                   : 'border-white/[0.07] bg-white/[0.02] text-zinc-300 hover:border-white/15'
               "
             >
-              <span class="truncate font-medium">{{ idx + 1 }}. {{ getBlockLabel(blk.type) }}</span>
+              <span class="truncate font-medium">{{ idx + 1 }}. {{ getBlockLabel(blk) }}</span>
               <div class="flex items-center gap-1">
                 <button @click.stop="moveBlock(idx, -1)" class="rounded p-1 hover:bg-slate-800" title="Вверх">
                   <ArrowUp class="h-3 w-3" />
@@ -398,11 +439,25 @@ function getBlockLabel(type: string) {
             </select>
           </div>
           <div>
-            <label class="mb-1 block text-slate-400">Шрифт</label>
+            <label class="mb-1 block text-slate-400">Шрифт заголовков</label>
+            <select v-model="site.theme.fontDisplay" class="w-full rounded-lg border border-white/10 bg-[#060608] px-3 py-2 text-white">
+              <option value="Inter">Inter (универсальный)</option>
+              <option value="Cormorant Garamond">Cormorant Garamond (журнальный)</option>
+              <option value="Oswald">Oswald (плотный спортивный)</option>
+              <option value="Unbounded">Unbounded (современный акцент)</option>
+              <option value="Playfair Display">Playfair Display (классический)</option>
+              <option value="Golos Text">Golos Text (продуктовый)</option>
+              <option value="JetBrains Mono">JetBrains Mono (технический)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-slate-400">Шрифт текста</label>
             <select v-model="site.theme.fontFamily" class="w-full rounded-lg border border-white/10 bg-[#060608] px-3 py-2 text-white">
-              <option value="Inter, system-ui, sans-serif">Современный (Inter)</option>
-              <option value="'JetBrains Mono', ui-monospace, monospace">Моно (JetBrains Mono)</option>
-              <option value="Georgia, serif">Классический (Serif)</option>
+              <option value="Inter, system-ui, sans-serif">Inter</option>
+              <option value="'Golos Text', Inter, sans-serif">Golos Text</option>
+              <option value="Onest, Inter, sans-serif">Onest</option>
+              <option value="Manrope, Inter, sans-serif">Manrope</option>
+              <option value="'JetBrains Mono', ui-monospace, monospace">JetBrains Mono</option>
             </select>
           </div>
 
@@ -481,12 +536,18 @@ function getBlockLabel(type: string) {
         <!-- Tab: AI Full Regenerate -->
         <div v-else class="flex-1 space-y-4 overflow-y-auto p-4 text-xs">
           <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-indigo-200">
-            Опишите, как должен выглядеть сайт, и ИИ пересоберёт все блоки и тексты.
+            Опишите бизнес или задачу — ИИ соберёт свежую уникальную композицию с адаптивными секциями и фото.
+          </div>
+          <div>
+            <label class="mb-1 block text-slate-400">Модель ИИ</label>
+            <select v-model="aiModel" class="w-full rounded-lg border border-white/10 bg-[#060608] px-3 py-2 text-white">
+              <option v-for="m in modelOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
+            </select>
           </div>
           <textarea
             v-model="fullAiPrompt"
             rows="4"
-            placeholder="Например: Лендинг для школы английского языка с фокусом на разговорную практику..."
+            placeholder="Например: Барбершоп в центре Казани с онлайн-записью, ценами и фото интерьера..."
             class="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white outline-none focus:border-indigo-500"
           />
           <button
@@ -495,25 +556,20 @@ function getBlockLabel(type: string) {
             class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 py-2.5 font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
           >
             <Sparkles class="h-4 w-4" />
-            {{ aiLoading ? 'Генерирую...' : 'Пересобрать с ИИ' }}
+            {{ aiLoading ? 'Собираю уникальный макет...' : 'Пересобрать с ИИ' }}
           </button>
         </div>
       </aside>
 
-      <!-- Center Live Canvas -->
-      <main class="flex-1 overflow-y-auto bg-[#060608] p-4 sm:p-8">
-        <div
-          class="mx-auto overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl transition-all"
-          :class="viewport === 'mobile' ? 'max-w-[390px]' : 'max-w-6xl'"
-        >
-          <SiteBlockRenderer
-            v-for="blk in site.blocks"
-            :key="blk.id"
-            :block="blk"
-            :theme="site.theme"
-            :editable="true"
-            :selected="selectedBlockId === blk.id"
-            @select="selectedBlockId = blk.id"
+      <!-- Center Live Isolated Iframe Canvas -->
+      <main class="flex-1 overflow-hidden bg-[#060608] p-3 sm:p-5">
+        <div class="h-full w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b0f] shadow-2xl">
+          <PreviewIframe
+            :site="site"
+            :viewport="viewport"
+            :editor-mode="true"
+            :selected-block-id="selectedBlockId"
+            @select-block="(id) => (selectedBlockId = id)"
           />
         </div>
       </main>
@@ -523,8 +579,8 @@ function getBlockLabel(type: string) {
         <template v-if="selectedBlock">
           <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
-              <div class="text-xs text-slate-400">Редактирование блока</div>
-              <div class="font-bold text-white">{{ getBlockLabel(selectedBlock.type) }}</div>
+              <div class="text-xs text-slate-400">Редактирование секции</div>
+              <div class="font-bold text-white">{{ getBlockLabel(selectedBlock) }}</div>
             </div>
           </div>
 
@@ -532,13 +588,13 @@ function getBlockLabel(type: string) {
           <div class="mb-5 rounded-xl border border-indigo-500/30 bg-indigo-950/30 p-3">
             <div class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-300">
               <Wand2 class="h-3.5 w-3.5" />
-              Улучшить блок с ИИ
+              Доработать блок с ИИ
             </div>
             <div class="flex gap-2">
               <input
                 v-model="blockAiInstruction"
                 type="text"
-                placeholder="Сделай текст короче и ярче"
+                placeholder="Сделай в 3 колонки / добавь цену"
                 class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white outline-none"
               />
               <button
@@ -551,8 +607,77 @@ function getBlockLabel(type: string) {
             </div>
           </div>
 
-          <!-- Dynamic scalar fields -->
-          <div class="space-y-3 text-xs">
+          <!-- Visual DOM fields for bespoke HTML section blocks -->
+          <div v-if="editableDom" class="space-y-4 text-xs">
+            <div v-if="editableDom.images.length" class="space-y-3">
+              <div class="font-semibold text-zinc-200">Фотографии в секции ({{ editableDom.images.length }})</div>
+              <div
+                v-for="img in editableDom.images"
+                :key="img.index"
+                class="space-y-2 rounded-xl border border-white/[0.08] bg-black/40 p-3"
+              >
+                <img :src="img.src" alt="" class="h-24 w-full rounded-lg object-cover" />
+                <input
+                  :value="img.src"
+                  @input="updateDomImage(img.index, ($event.target as HTMLInputElement).value)"
+                  type="text"
+                  placeholder="URL изображения"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white outline-none"
+                />
+                <div class="flex flex-wrap gap-1 pt-0.5">
+                  <button
+                    v-for="thumb in curatedGalleryThumbs"
+                    :key="thumb.label"
+                    type="button"
+                    @click="updateDomImage(img.index, thumb.url)"
+                    class="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-300 hover:border-indigo-500 hover:text-white"
+                  >
+                    {{ thumb.label }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="font-semibold text-zinc-200">Тексты и кнопки ({{ editableDom.texts.length }})</div>
+              <div v-for="slot in editableDom.texts" :key="slot.index" class="space-y-1">
+                <label class="block text-[11px] text-zinc-400">{{ slot.label }}</label>
+                <textarea
+                  v-if="slot.text.length > 68"
+                  :value="slot.text"
+                  rows="2"
+                  @input="updateDomText(slot.index, ($event.target as HTMLTextAreaElement).value)"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white outline-none focus:border-indigo-500"
+                />
+                <input
+                  v-else
+                  :value="slot.text"
+                  type="text"
+                  @input="updateDomText(slot.index, ($event.target as HTMLInputElement).value)"
+                  class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white outline-none focus:border-indigo-500"
+                />
+              </div>
+            </div>
+
+            <div class="border-t border-white/[0.08] pt-3">
+              <button
+                type="button"
+                @click="showRawHtml = !showRawHtml"
+                class="text-[11px] font-medium text-indigo-300 hover:underline"
+              >
+                {{ showRawHtml ? 'Скрыть HTML / Tailwind код' : 'Показать HTML / Tailwind код' }}
+              </button>
+              <textarea
+                v-if="showRawHtml"
+                v-model="selectedBlock.data.html"
+                rows="10"
+                class="font-mono-accent mt-2 w-full rounded-lg border border-slate-700 bg-black p-2.5 text-[11px] text-emerald-300 outline-none focus:border-indigo-500"
+              />
+            </div>
+          </div>
+
+          <!-- Fallback Dynamic scalar fields for structured Vue Bits / legacy blocks -->
+          <div v-else class="space-y-3 text-xs">
             <template v-for="(val, key) in selectedBlock.data" :key="key">
               <div v-if="typeof val === 'string'">
                 <label class="mb-1 block font-medium text-slate-400">{{ key }}</label>
@@ -570,7 +695,6 @@ function getBlockLabel(type: string) {
                 />
               </div>
 
-              <!-- Array of strings (e.g. header/footer links) -->
               <div v-else-if="Array.isArray(val) && typeof val[0] === 'string'">
                 <label class="mb-1 block font-medium text-slate-400">{{ key }}</label>
                 <div class="space-y-1.5">
@@ -584,7 +708,6 @@ function getBlockLabel(type: string) {
                 </div>
               </div>
 
-              <!-- Array of objects (items) -->
               <div v-else-if="Array.isArray(val)" class="space-y-3 pt-2">
                 <div class="font-semibold text-slate-300">Элементы ({{ val.length }})</div>
                 <div
@@ -609,7 +732,7 @@ function getBlockLabel(type: string) {
           </div>
         </template>
         <div v-else class="py-12 text-center text-xs text-slate-500">
-          Кликните на любой блок на холсте, чтобы отредактировать его содержимое.
+          Кликните на любой блок на холсте, чтобы отредактировать тексты и фото.
         </div>
       </aside>
     </div>

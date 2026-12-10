@@ -36,7 +36,10 @@ export interface SiteTheme {
   surfaceColor: string
   textColor: string
   mutedColor: string
+  borderColor?: string
   fontFamily: string
+  fontDisplay?: string
+  fontMono?: string
   borderRadius: string
   heroEffect?: 'none' | 'aurora' | 'particles' | 'aurora-particles' | 'liquid-circles'
   textEffect?: 'none' | 'blur'

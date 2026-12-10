@@ -23,6 +23,7 @@ export interface WizardPayload {
     buttonEffect: string
   }
   sections: string[]
+  model?: string
 }
 
 defineProps<{
@@ -177,6 +178,12 @@ function toggleSection(id: string) {
   }
 }
 
+const selectedModel = ref('gc/gemini-2.5-flash')
+const modelOptions = [
+  { value: 'gc/gemini-2.5-flash', label: 'Студия Flash (~10с)' },
+  { value: 'am/nemotron-3-ultra-550b-a55b', label: 'Nemotron 550B (~60с)' },
+]
+
 function submitWizard() {
   const base = currentPalette.value
   emit('generate', {
@@ -197,6 +204,7 @@ function submitWizard() {
       buttonEffect: buttonEffect.value,
     },
     sections: selectedSections.value,
+    model: selectedModel.value,
   })
 }
 </script>
@@ -359,9 +367,15 @@ function submitWizard() {
           </div>
         </div>
 
-        <div>
-          <div class="mb-1.5 text-xs font-medium text-zinc-300">Стиль кнопок</div>
-          <RubberSegment v-model="buttonEffect" :options="buttonEffectOptions" accent-color="#6366f1" size="sm" />
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <div class="mb-1.5 text-xs font-medium text-zinc-300">Стиль кнопок</div>
+            <RubberSegment v-model="buttonEffect" :options="buttonEffectOptions" accent-color="#6366f1" size="sm" />
+          </div>
+          <div>
+            <div class="mb-1.5 text-xs font-medium text-zinc-300">Модель ИИ</div>
+            <RubberSegment v-model="selectedModel" :options="modelOptions" accent-color="#6366f1" size="sm" />
+          </div>
         </div>
 
         <div>

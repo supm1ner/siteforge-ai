@@ -39,6 +39,11 @@ const styleOptions = [
   { value: 'dark', label: 'Тёмная' },
   { value: 'light', label: 'Светлая' },
 ]
+const quickModel = ref('gc/gemini-2.5-flash')
+const quickModelOptions = [
+  { value: 'gc/gemini-2.5-flash', label: 'Flash ~10с' },
+  { value: 'am/nemotron-3-ultra-550b-a55b', label: 'Nemotron 550B' },
+]
 const generating = ref(false)
 
 async function loadData() {
@@ -87,7 +92,7 @@ async function generateWithAi() {
   try {
     const aiRes = await apiFetch<{ generated: { title: string; theme: any; blocks: any[] } }>('/ai/generate-site', {
       method: 'POST',
-      body: JSON.stringify({ prompt: aiPrompt.value.trim(), style: aiStyle.value }),
+      body: JSON.stringify({ prompt: aiPrompt.value.trim(), style: aiStyle.value, model: quickModel.value }),
     })
     const created = await apiFetch<{ site: SiteItem }>('/sites', {
       method: 'POST',
@@ -243,7 +248,8 @@ async function deleteSite(site: SiteItem) {
         />
 
         <div v-else>
-          <div class="mb-4 flex justify-end">
+          <div class="mb-4 flex flex-wrap items-center justify-end gap-2">
+            <RubberSegment v-model="quickModel" :options="quickModelOptions" accent-color="#6366f1" size="sm" />
             <RubberSegment v-model="aiStyle" :options="styleOptions" accent-color="#6366f1" size="sm" />
           </div>
           <form @submit.prevent="generateWithAi" class="flex flex-col gap-3 sm:flex-row">
