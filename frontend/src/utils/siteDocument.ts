@@ -364,6 +364,58 @@ export function buildSiteDocument(
     }
   }, true);
 
+  document.addEventListener('dblclick', function(e){
+    var wrap = e.target.closest('[data-block-id]');
+    if (!wrap) return;
+    var el = e.target.closest('h1,h2,h3,h4,p,a,button,summary,blockquote,li,span');
+    if (!el || !wrap.contains(el) || el.closest('script, style, svg')) return;
+    var hasChildText = Array.from(el.children).some(function(ch){
+      return ch.tagName !== 'I' && ch.tagName !== 'SVG' && ch.tagName !== 'BR' && (ch.textContent || '').trim().length > 0;
+    });
+    if (hasChildText) return;
+    var candidates = Array.from(wrap.querySelectorAll('h1,h2,h3,h4,p,a,button,summary,blockquote,li,span,div')).filter(function(node){
+      if (node.closest('script, style, svg')) return false;
+      var childTxt = Array.from(node.children).some(function(ch){
+        return ch.tagName !== 'I' && ch.tagName !== 'SVG' && ch.tagName !== 'BR' && (ch.textContent || '').trim().length > 0;
+      });
+      if (childTxt) return false;
+      var own = (node.textContent || '').replace(/\\s+/g, ' ').trim();
+      return node.hasAttribute('data-sf-slot') || (own.length > 0 && own.length <= 420);
+    });
+    var slotIndex = candidates.indexOf(el);
+    if (slotIndex === -1 || slotIndex >= 28) return;
+    e.preventDefault();
+    e.stopPropagation();
+    el.setAttribute('contenteditable', 'true');
+    el.style.outline = '2px solid #818cf8';
+    el.style.outlineOffset = '2px';
+    el.style.borderRadius = '4px';
+    el.focus();
+    var finishEdit = function(){
+      el.removeAttribute('contenteditable');
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+      window.parent.postMessage({
+        type: 'siteforge:inlineEdit',
+        blockId: wrap.getAttribute('data-block-id'),
+        slotIndex: slotIndex,
+        text: (el.textContent || '').replace(/\\s+/g, ' ').trim()
+      }, '*');
+      el.removeEventListener('blur', finishEdit);
+      el.removeEventListener('keydown', onKey);
+    };
+    var onKey = function(ev){
+      if (ev.key === 'Enter' && el.tagName !== 'P') {
+        ev.preventDefault();
+        el.blur();
+      } else if (ev.key === 'Escape') {
+        el.blur();
+      }
+    };
+    el.addEventListener('blur', finishEdit);
+    el.addEventListener('keydown', onKey);
+  }, true);
+
   window.addEventListener('message', function(e){
     if (!e.data) return;
     if (e.data.type === 'siteforge:highlight') {

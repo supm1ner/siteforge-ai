@@ -38,6 +38,7 @@ function getDirectLeafElements(doc: Document): HTMLElement[] {
     })
     if (hasChildTextEl) return false
     const ownText = (el.textContent || '').replace(/\s+/g, ' ').trim()
+    if (el.hasAttribute('data-sf-slot')) return true
     return ownText.length > 0 && ownText.length <= 420
   })
 }
@@ -91,6 +92,11 @@ export function applyTextUpdate(
 
   const icons = Array.from(target.querySelectorAll('i, svg')).map((n) => n.cloneNode(true))
   target.textContent = newText
+  if (newText.trim().length === 0) {
+    target.setAttribute('data-sf-slot', '1')
+  } else {
+    target.removeAttribute('data-sf-slot')
+  }
   if (icons.length > 0) {
     target.appendChild(doc.createTextNode(' '))
     icons.forEach((ic) => target.appendChild(ic))

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   ArrowLeft,
@@ -14,6 +14,8 @@ import {
   Wand2,
   Sparkles,
   Download,
+  Undo2,
+  Redo2,
   X,
 } from 'lucide-vue-next'
 import { apiFetch } from '@/api/client'
@@ -25,7 +27,23 @@ import type { BlockPreset, SiteBlock, SiteItem } from '@/types/site'
 
 const viewportOptions = [
   { value: 'desktop', label: 'Десктоп' },
+  { value: 'tablet', label: 'Планшет' },
   { value: 'mobile', label: 'Мобайл 375px' },
+]
+
+const fontPairPresets = [
+  { label: 'Техно · Unbounded', display: 'Unbounded', body: 'Inter, system-ui, sans-serif' },
+  { label: 'Журнал · Cormorant', display: 'Cormorant Garamond', body: 'Inter, system-ui, sans-serif' },
+  { label: 'Спорт · Oswald', display: 'Oswald', body: "'Golos Text', Inter, sans-serif" },
+  { label: 'Классика · Playfair', display: 'Playfair Display', body: 'Manrope, Inter, sans-serif' },
+  { label: 'Код · JetBrains', display: 'JetBrains Mono', body: "'JetBrains Mono', ui-monospace, monospace" },
+]
+
+const blockAiChips = [
+  'Короче и жёстче',
+  'Добавить цифры и факты',
+  'Усилить призыв к действию',
+  'Сделать в 3 колонки',
 ]
 
 const leftTabOptions = [
@@ -55,7 +73,7 @@ const site = ref<SiteItem | null>(null)
 const presets = ref<BlockPreset[]>([])
 const selectedBlockId = ref<string | null>(null)
 const leftTab = ref<'blocks' | 'theme' | 'ai'>('blocks')
-const viewport = ref<'desktop' | 'mobile'>('desktop')
+const viewport = ref<'desktop' | 'tablet' | 'mobile'>('desktop')
 const showBlockModal = ref(false)
 const showRawHtml = ref(false)
 const aiModel = ref('gc/gemini-2.5-flash')
@@ -76,12 +94,126 @@ const selectedBlock = computed<SiteBlock | null>(() => {
   return site.value.blocks.find((b) => b.id === selectedBlockId.value) || null
 })
 
+const selectedBlockIndex = computed<number>(() => {
+  if (!site.value || !selectedBlockId.value) return -1
+  return site.value.blocks.findIndex((b) => b.id === selectedBlockId.value)
+})
+
 const editableDom = computed(() => {
   if (!selectedBlock.value || selectedBlock.value.type !== 'section' || typeof selectedBlock.value.data?.html !== 'string') {
     return null
   }
   return extractEditableFields(selectedBlock.value.data.html)
 })
+
+const historyStack = ref<string[]>([])
+const historyIndex = ref(-1)
+let isRestoringHistory = false
+let historyTimer: ReturnType<typeof setTimeout> | null = null
+
+const canUndo = computed(() => historyIndex.value > 0)
+const canRedo = computed(() => historyIndex.value >= 0 && historyIndex.value < historyStack.value.length - 1)
+
+function takeSnapshot(item: SiteItem): string {
+  return JSON.stringify({ title: item.title, theme: item.theme, blocks: item.blocks })
+}
+
+function resetHistory(item: SiteItem) {
+  historyStack.value = [takeSnapshot(item)]
+  historyIndex.value = 0
+}
+
+function applySnapshot(snap: string) {
+  if (!site.value) return
+  isRestoringHistory = true
+  try {
+    const parsed = JSON.parse(snap)
+    site.value.title = parsed.title
+    site.value.theme = parsed.theme
+    site.value.blocks = parsed.blocks
+    if (!site.value.blocks.some((b) => b.id === selectedBlockId.value)) {
+      selectedBlockId.value = site.value.blocks[0]?.id || null
+    }
+  } finally {
+    setTimeout(() => {
+      isRestoringHistory = false
+    }, 30)
+  }
+}
+
+function undoHistory() {
+  if (!canUndo.value) return
+  historyIndex.value -= 1
+  applySnapshot(historyStack.value[historyIndex.value])
+  flashStatus('Отменено')
+}
+
+function redoHistory() {
+  if (!canRedo.value) return
+  historyIndex.value += 1
+  applySnapshot(historyStack.value[historyIndex.value])
+  flashStatus('Повторено')
+}
+
+watch(
+  () => (site.value ? takeSnapshot(site.value) : ''),
+  (snap) => {
+    if (!snap || isRestoringHistory || historyIndex.value < 0) return
+    if (snap === historyStack.value[historyIndex.value]) return
+    if (historyTimer) clearTimeout(historyTimer)
+    historyTimer = setTimeout(() => {
+      if (isRestoringHistory || snap === historyStack.value[historyIndex.value]) return
+      const next = historyStack.value.slice(0, historyIndex.value + 1)
+      next.push(snap)
+      if (next.length > 40) next.shift()
+      historyStack.value = next
+      historyIndex.value = next.length - 1
+    }, 380)
+  },
+)
+
+function onEditorKeydown(ev: KeyboardEvent) {
+  const tag = (ev.target as HTMLElement | null)?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
+    ev.preventDefault()
+    if (ev.shiftKey) redoHistory()
+    else undoHistory()
+  } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y') {
+    ev.preventDefault()
+    redoHistory()
+  }
+}
+
+function handleInlineEdit(payload: { blockId: string; slotIndex: number; text: string }) {
+  if (!site.value) return
+  const blk = site.value.blocks.find((b) => b.id === payload.blockId)
+  if (!blk || blk.type !== 'section' || typeof blk.data?.html !== 'string') return
+  selectedBlockId.value = blk.id
+  blk.data.html = applyTextUpdate(blk.data.html, payload.slotIndex, payload.text)
+}
+
+function applyFontPair(pair: { display: string; body: string }) {
+  if (!site.value) return
+  site.value.theme.fontDisplay = pair.display
+  site.value.theme.fontFamily = pair.body
+  flashStatus(`Шрифт: ${pair.display}`)
+}
+
+async function copySectionHtml() {
+  if (!selectedBlock.value || typeof selectedBlock.value.data?.html !== 'string') return
+  try {
+    await navigator.clipboard.writeText(selectedBlock.value.data.html)
+    flashStatus('HTML секции скопирован')
+  } catch {
+    showRawHtml.value = true
+  }
+}
+
+function applyAiChip(chip: string) {
+  blockAiInstruction.value = chip
+  rewriteSelectedBlock()
+}
 
 function updateDomText(idx: number, value: string, href?: string) {
   if (!selectedBlock.value || typeof selectedBlock.value.data?.html !== 'string') return
@@ -106,11 +238,18 @@ onMounted(async () => {
     if (site.value.blocks.length > 0) {
       selectedBlockId.value = site.value.blocks[0].id
     }
+    resetHistory(site.value)
+    window.addEventListener('keydown', onEditorKeydown)
   } catch (err: any) {
     errorMsg.value = err.message
   } finally {
     loading.value = false
   }
+})
+
+onBeforeUnmount(() => {
+  if (historyTimer) clearTimeout(historyTimer)
+  window.removeEventListener('keydown', onEditorKeydown)
 })
 
 function flashStatus(msg: string) {
@@ -323,6 +462,25 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
       </div>
 
       <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5">
+          <button
+            @click="undoHistory"
+            :disabled="!canUndo"
+            title="Отменить (Ctrl+Z)"
+            class="rounded-full p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+          >
+            <Undo2 class="h-3.5 w-3.5" />
+          </button>
+          <button
+            @click="redoHistory"
+            :disabled="!canRedo"
+            title="Повторить (Ctrl+Shift+Z)"
+            class="rounded-full p-1.5 text-zinc-300 transition hover:bg-white/10 hover:text-white disabled:opacity-30"
+          >
+            <Redo2 class="h-3.5 w-3.5" />
+          </button>
+        </div>
+
         <div class="hidden sm:block">
           <RubberSegment
             v-model="viewport"
@@ -465,6 +623,25 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
             </select>
           </div>
           <div>
+            <label class="mb-1.5 block text-slate-400">Готовые пары шрифтов</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                v-for="pair in fontPairPresets"
+                :key="pair.label"
+                type="button"
+                @click="applyFontPair(pair)"
+                class="rounded-lg border px-2 py-1 text-[11px] transition"
+                :class="
+                  site.theme.fontDisplay === pair.display
+                    ? 'border-indigo-500 bg-indigo-500/20 text-white'
+                    : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25'
+                "
+              >
+                {{ pair.label }}
+              </button>
+            </div>
+          </div>
+          <div>
             <label class="mb-1 block text-slate-400">Шрифт заголовков</label>
             <select v-model="site.theme.fontDisplay" class="w-full rounded-lg border border-white/10 bg-[#060608] px-3 py-2 text-white">
               <option value="Inter">Inter (универсальный)</option>
@@ -588,14 +765,44 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
       </aside>
 
       <!-- Center Live Isolated Iframe Canvas -->
-      <main class="flex-1 overflow-hidden bg-[#060608] p-3 sm:p-5">
-        <div class="h-full w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b0f] shadow-2xl">
+      <main class="flex flex-1 flex-col overflow-hidden bg-[#060608] p-3 sm:p-5">
+        <div
+          v-if="selectedBlock && selectedBlockIndex >= 0"
+          class="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0c0d12]/90 px-3 py-1.5 text-xs"
+        >
+          <div class="flex items-center gap-2">
+            <span class="rounded-md bg-indigo-500/20 px-2 py-0.5 font-medium text-indigo-300">
+              {{ selectedBlockIndex + 1 }}. {{ getBlockLabel(selectedBlock) }}
+            </span>
+            <span class="hidden md:inline text-[11px] text-zinc-500">
+              Двойной клик по тексту на макете — быстрая правка на месте
+            </span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button @click="moveBlock(selectedBlockIndex, -1)" class="rounded-md p-1 text-zinc-300 hover:bg-white/10" title="Переместить вверх">
+              <ArrowUp class="h-3.5 w-3.5" />
+            </button>
+            <button @click="moveBlock(selectedBlockIndex, 1)" class="rounded-md p-1 text-zinc-300 hover:bg-white/10" title="Переместить вниз">
+              <ArrowDown class="h-3.5 w-3.5" />
+            </button>
+            <button @click="duplicateBlock(selectedBlockIndex)" class="rounded-md px-2 py-1 text-indigo-300 hover:bg-white/10 inline-flex items-center gap-1" title="Дублировать блок">
+              <Copy class="h-3.5 w-3.5" />
+              <span class="hidden sm:inline">Копия</span>
+            </button>
+            <button @click="removeBlock(selectedBlockIndex)" class="rounded-md p-1 text-rose-400 hover:bg-white/10" title="Удалить блок">
+              <Trash2 class="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b0f] shadow-2xl">
           <PreviewIframe
             :site="site"
             :viewport="viewport"
             :editor-mode="true"
             :selected-block-id="selectedBlockId"
             @select-block="(id) => (selectedBlockId = id)"
+            @inline-edit="handleInlineEdit"
           />
         </div>
       </main>
@@ -615,6 +822,18 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
             <div class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-300">
               <Wand2 class="h-3.5 w-3.5" />
               Доработать блок с ИИ
+            </div>
+            <div class="mb-2 flex flex-wrap gap-1">
+              <button
+                v-for="chip in blockAiChips"
+                :key="chip"
+                type="button"
+                :disabled="blockAiLoading"
+                @click="applyAiChip(chip)"
+                class="rounded-md border border-indigo-400/25 bg-indigo-500/10 px-2 py-0.5 text-[10px] text-indigo-200 transition hover:bg-indigo-500/25 disabled:opacity-40"
+              >
+                {{ chip }}
+              </button>
             </div>
             <div class="flex gap-2">
               <input
@@ -686,13 +905,23 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
             </div>
 
             <div class="border-t border-white/[0.08] pt-3">
-              <button
-                type="button"
-                @click="showRawHtml = !showRawHtml"
-                class="text-[11px] font-medium text-indigo-300 hover:underline"
-              >
-                {{ showRawHtml ? 'Скрыть HTML / Tailwind код' : 'Показать HTML / Tailwind код' }}
-              </button>
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  @click="showRawHtml = !showRawHtml"
+                  class="text-[11px] font-medium text-indigo-300 hover:underline"
+                >
+                  {{ showRawHtml ? 'Скрыть HTML / Tailwind код' : 'Показать HTML / Tailwind код' }}
+                </button>
+                <button
+                  type="button"
+                  @click="copySectionHtml"
+                  class="inline-flex items-center gap-1 rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-300 hover:text-white"
+                >
+                  <Copy class="h-3 w-3" />
+                  Копировать HTML
+                </button>
+              </div>
               <textarea
                 v-if="showRawHtml"
                 v-model="selectedBlock.data.html"

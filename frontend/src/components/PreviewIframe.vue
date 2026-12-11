@@ -6,7 +6,7 @@ import type { SiteBlock, SiteTheme } from '@/types/site'
 const props = withDefaults(
   defineProps<{
     site: { title: string; theme: SiteTheme; blocks: SiteBlock[] }
-    viewport?: 'desktop' | 'mobile'
+    viewport?: 'desktop' | 'tablet' | 'mobile'
     editorMode?: boolean
     selectedBlockId?: string | null
   }>(),
@@ -19,6 +19,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'selectBlock', blockId: string): void
+  (e: 'inlineEdit', payload: { blockId: string; slotIndex: number; text: string }): void
 }>()
 
 const iframeRef = ref<HTMLIFrameElement | null>(null)
@@ -98,6 +99,17 @@ function onWindowMessage(ev: MessageEvent) {
   if (!ev.data || typeof ev.data !== 'object') return
   if (ev.data.type === 'siteforge:select' && typeof ev.data.blockId === 'string') {
     emit('selectBlock', ev.data.blockId)
+  } else if (
+    ev.data.type === 'siteforge:inlineEdit' &&
+    typeof ev.data.blockId === 'string' &&
+    typeof ev.data.slotIndex === 'number' &&
+    typeof ev.data.text === 'string'
+  ) {
+    emit('inlineEdit', {
+      blockId: ev.data.blockId,
+      slotIndex: ev.data.slotIndex,
+      text: ev.data.text,
+    })
   } else if (ev.data.type === 'siteforge:scroll' && typeof ev.data.y === 'number') {
     scrollY.value = ev.data.y
   }
@@ -125,6 +137,18 @@ onBeforeUnmount(() => {
         class="h-full w-full border-0 bg-white"
         sandbox="allow-scripts allow-forms"
         title="Мобильный предпросмотр (375px)"
+      />
+    </div>
+    <div
+      v-else-if="viewport === 'tablet'"
+      class="my-2 flex h-[820px] max-h-[calc(100%-1rem)] w-[768px] max-w-full shrink-0 flex-col overflow-hidden rounded-[24px] border-[8px] border-zinc-800 bg-black shadow-2xl"
+    >
+      <iframe
+        ref="iframeRef"
+        :srcdoc="renderedDoc"
+        class="h-full w-full border-0 bg-white"
+        sandbox="allow-scripts allow-forms"
+        title="Планшетный предпросмотр (768px)"
       />
     </div>
     <iframe
