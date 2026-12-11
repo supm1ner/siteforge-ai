@@ -228,18 +228,26 @@ def _pick_palette_for_prompt(
     text = f"{prompt} {niche or ''}".lower()
     if any(k in text for k in ("барбер", "бритв", "barber", "тату", "мото")):
         return PALETTE_PRESETS[7]
-    if any(k in text for k in ("кофе", "пекар", "ресторан", "кондитер", "бистро")):
-        return PALETTE_PRESETS[0] if style != "dark" else PALETTE_PRESETS[7]
-    if any(k in text for k in ("паркур", "фриран", "фитнес", "бокс", "авто", "детейл")):
+    if any(k in text for k in ("авто", "детейлинг", "полиров", "плёнк")):
         return PALETTE_PRESETS[1]
+    if any(k in text for k in ("ресторан", "бистро", "паст", "пицц", "суши", "кухн")):
+        return PALETTE_PRESETS[6] if style != "dark" else PALETTE_PRESETS[7]
+    if any(k in text for k in ("кофе", "пекар", "кондитер", "круассан", "кафе")):
+        return PALETTE_PRESETS[0] if style != "dark" else PALETTE_PRESETS[7]
+    if any(k in text for k in ("йога", "пилатес", "стретчинг")):
+        return PALETTE_PRESETS[4] if style == "dark" else PALETTE_PRESETS[0]
+    if any(k in text for k in ("паркур", "фриран", "фитнес", "бокс", "кроссфит", "трениров", "спорт")):
+        return PALETTE_PRESETS[1]
+    if any(k in text for k in ("курс", "школ", "обучен", "ментор", "интенсив")):
+        return PALETTE_PRESETS[4] if style != "light" else PALETTE_PRESETS[5]
+    if any(k in text for k in ("одежд", "шоурум", "гардероб", "худи", "тренч", "фэшн", "мода")):
+        return PALETTE_PRESETS[6] if style != "dark" else PALETTE_PRESETS[3]
     if any(k in text for k in ("архитектур", "интерьер", "бюро", "бетон", "недвижим")):
         return PALETTE_PRESETS[2]
     if any(k in text for k in ("стоматолог", "клиник", "медиц", "врач")):
         return PALETTE_PRESETS[5]
-    if any(k in text for k in ("красот", "салон", "маникюр", "вино", "мода", "одежд")):
+    if any(k in text for k in ("красот", "салон", "маникюр", "спа")):
         return PALETTE_PRESETS[6] if style != "dark" else PALETTE_PRESETS[3]
-    if any(k in text for k in ("школ", "курс", "йога", "эко", "природ")):
-        return PALETTE_PRESETS[4] if style != "light" else PALETTE_PRESETS[0]
     if any(k in text for k in ("saas", "crm", "сервис", "аналитик", "склад", "облак", "приложен", "бот", "api", "b2b")):
         return PALETTE_PRESETS[3] if style != "light" else PALETTE_PRESETS[5]
 

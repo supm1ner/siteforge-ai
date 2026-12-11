@@ -4,8 +4,17 @@ from .demo_blueprints import (
     _architecture_blueprint,
     _clinic_or_beauty_blueprint,
     _coffee_blueprint,
+    _contact_footer_block,
+    _header_block,
     _parkour_blueprint,
     _saas_blueprint,
+)
+from .demo_blueprints_extra import (
+    build_auto_blocks,
+    build_education_blocks,
+    build_fashion_blocks,
+    build_restaurant_blocks,
+    build_yoga_blocks,
 )
 from .media_library import VERIFIED_NICHE_PHOTOS
 
@@ -75,6 +84,127 @@ BLOCK_PRESETS: list[dict[str, Any]] = [
     <div class="flex items-center gap-10 px-5"><span>Фиксированная смета</span><span class="text-[var(--primary)]">✦</span><span>Адаптив под все экраны</span><span class="text-[var(--primary)]">✦</span><span>Прямая связь без посредников</span><span class="text-[var(--primary)]">✦</span><span>Быстрый старт за 24 часа</span><span class="text-[var(--primary)]">✦</span></div>
   </div>
 </section>""",
+        },
+    },
+    {
+        "type": "section",
+        "label": "FAQ Аккордеон",
+        "description": "Раскрывающиеся ответы на частые вопросы клиентов",
+        "category": "Контент",
+        "default_data": {
+            "name": "FAQ Аккордеон",
+            "category": "faq",
+            "html": """<section id="sf-faq" class="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+  <div class="mb-8 text-center">
+    <div class="font-mono text-xs uppercase tracking-widest text-[var(--primary)]">Частые вопросы</div>
+    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-bold text-[var(--text)]">Всё, что важно уточнить заранее</h2>
+  </div>
+  <div class="space-y-3">
+    <details open class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-5">
+      <summary class="cursor-pointer font-semibold flex items-center justify-between gap-4"><span>Сколько времени занимает старт работы?</span><span class="font-mono text-xs text-[var(--primary)]">+</span></summary>
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Первые результаты и план работ показываем уже в течение 24–48 часов после короткого брифа.</p>
+    </details>
+    <details class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-5">
+      <summary class="cursor-pointer font-semibold flex items-center justify-between gap-4"><span>Можно ли оплатить поэтапно или с расчётного счёта?</span><span class="font-mono text-xs text-[var(--primary)]">+</span></summary>
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">Да, принимаем оплату картой, по СБП и выставляем закрывающие документы для юрлиц и ИП.</p>
+    </details>
+    <details class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-5">
+      <summary class="cursor-pointer font-semibold flex items-center justify-between gap-4"><span>Есть ли гарантия и сопровождение после запуска?</span><span class="font-mono text-xs text-[var(--primary)]">+</span></summary>
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">После запуска остаёмся на связи в Telegram, отвечаем на вопросы команды и помогаем с доработками.</p>
+    </details>
+  </div>
+</section>""",
+        },
+    },
+    {
+        "type": "section",
+        "label": "Интерактивный прайс с табами",
+        "description": "Тарифная сетка с переключателем помесячно / за год",
+        "category": "Тарифы",
+        "default_data": {
+            "name": "Прайс с табами",
+            "category": "pricing",
+            "html": """<section id="sf-pricing" class="border-t border-[var(--border)] mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <div>
+      <div class="font-mono text-xs uppercase tracking-widest text-[var(--primary)]">Тарифы</div>
+      <h2 class="font-display mt-2 text-3xl sm:text-4xl font-bold">Прозрачные форматы работы</h2>
+    </div>
+    <div class="inline-flex rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-1 text-xs font-semibold" data-sf-billing-tabs>
+      <button type="button" data-bill="m" class="sf-bill-btn rounded-[calc(var(--radius)*0.7)] bg-[var(--primary)] text-[var(--on-primary)] px-4 py-2 transition">Месяц</button>
+      <button type="button" data-bill="y" class="sf-bill-btn rounded-[calc(var(--radius)*0.7)] text-[var(--muted)] px-4 py-2 transition">Год · −20%</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div data-sf-spotlight class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6 flex flex-col justify-between">
+      <div><h3 class="text-lg font-bold">Старт</h3><div class="font-display mt-3 text-3xl font-bold sf-price" data-m="9 900 ₽" data-y="7 900 ₽">9 900 ₽</div><p class="mt-2 text-xs text-[var(--muted)]">Для запуска первого проекта</p></div>
+      <a href="#sf-contact" class="mt-6 block text-center rounded-[var(--radius)] border border-[var(--border)] py-2.5 text-sm font-semibold">Выбрать</a>
+    </div>
+    <div data-sf-shader class="rounded-[var(--radius)] border-2 border-[var(--primary)] bg-[var(--surface)] p-6 flex flex-col justify-between">
+      <div><div class="flex justify-between items-center"><h3 class="text-lg font-bold">Про</h3><span class="rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--on-primary)]">Хит</span></div><div class="font-display mt-3 text-3xl font-bold sf-price" data-m="24 900 ₽" data-y="19 900 ₽">24 900 ₽</div><p class="mt-2 text-xs text-[var(--muted)]">Полное сопровождение и аналитика</p></div>
+      <a href="#sf-contact" data-sf-specular class="mt-6 block text-center rounded-[var(--radius)] bg-[var(--primary)] py-2.5 text-sm font-semibold text-[var(--on-primary)]">Выбрать Про</a>
+    </div>
+    <div data-sf-spotlight class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-6 flex flex-col justify-between">
+      <div><h3 class="text-lg font-bold">Команда</h3><div class="font-display mt-3 text-3xl font-bold sf-price" data-m="49 000 ₽" data-y="39 200 ₽">49 000 ₽</div><p class="mt-2 text-xs text-[var(--muted)]">Выделенный специалист и SLA</p></div>
+      <a href="#sf-contact" class="mt-6 block text-center rounded-[var(--radius)] border border-[var(--border)] py-2.5 text-sm font-semibold">Обсудить</a>
+    </div>
+  </div>
+  <script>
+    (function(){
+      document.querySelectorAll('[data-sf-billing-tabs]').forEach(function(wrap){
+        var btns = wrap.querySelectorAll('.sf-bill-btn');
+        var sec = wrap.closest('section');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            var mode = b.getAttribute('data-bill') === 'y' ? 'data-y' : 'data-m';
+            btns.forEach(function(x){ x.classList.remove('bg-[var(--primary)]','text-[var(--on-primary)]'); x.classList.add('text-[var(--muted)]'); });
+            b.classList.add('bg-[var(--primary)]','text-[var(--on-primary)]'); b.classList.remove('text-[var(--muted)]');
+            sec.querySelectorAll('.sf-price').forEach(function(p){ p.textContent = p.getAttribute(mode) || p.textContent; });
+          });
+        });
+      });
+    })();
+  </script>
+</section>""",
+        },
+    },
+    {
+        "type": "section",
+        "label": "Контакты и подвал",
+        "description": "Форма заявки, контакты с иконками и аккуратный футер",
+        "category": "Навигация",
+        "default_data": {
+            "name": "Контакты и подвал",
+            "category": "contact",
+            "html": """<div id="sf-contact" class="border-t border-[var(--border)] bg-[var(--surface)]/50">
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-5 space-y-3">
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--primary)]">Контакты</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--text)]">Обсудим вашу задачу</h2>
+        <p class="text-sm text-[var(--muted)] leading-relaxed">Ответим в Telegram или перезвоним за 15 минут в рабочее время.</p>
+        <div class="pt-4 space-y-2 text-sm border-t border-[var(--border)]">
+          <div>+7 (495) 000-00-00</div>
+          <div>hello@brand.ru</div>
+          <div>Москва, ул. Покровка, 19</div>
+        </div>
+      </div>
+      <form class="md:col-span-7 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-6 space-y-4" onsubmit="event.preventDefault(); var b=this.querySelector('button[type=submit]'); b.innerText='Заявка отправлена!'; b.disabled=true;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" required placeholder="Ваше имя" class="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--primary)]" />
+          <input type="text" required placeholder="Телефон или Telegram" class="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--primary)]" />
+        </div>
+        <button type="submit" data-sf-specular class="w-full rounded-[var(--radius)] bg-[var(--primary)] px-6 py-3.5 text-sm font-semibold text-[var(--on-primary)]">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+  <footer class="border-t border-[var(--border)] px-4 py-6 sm:px-6 text-xs text-[var(--muted)]">
+    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-display font-bold text-[var(--text)]">BrandName</span>
+      <span>© 2026 Все права защищены</span>
+    </div>
+  </footer>
+</div>""",
         },
     },
     {
@@ -308,6 +438,40 @@ _clinic_tpl_blocks = _clinic_or_beauty_blueprint(
     {},
     is_beauty=False,
 )
+_course_tpl_blocks = build_education_blocks(
+    "SkillPulse",
+    "Профессия продуктового дизайнера: практика на реальных брифах",
+    VERIFIED_NICHE_PHOTOS["education"],
+    _header_block,
+    _contact_footer_block,
+)
+_fashion_tpl_blocks = build_fashion_blocks(
+    "MONO",
+    VERIFIED_NICHE_PHOTOS["fashion"],
+    _header_block,
+    _contact_footer_block,
+)
+_restaurant_tpl_blocks = build_restaurant_blocks(
+    "Solyanka Bistro",
+    "Москва",
+    VERIFIED_NICHE_PHOTOS["restaurant"],
+    _header_block,
+    _contact_footer_block,
+)
+_yoga_tpl_blocks = build_yoga_blocks(
+    "PRANA SPACE",
+    "Санкт-Петербург",
+    VERIFIED_NICHE_PHOTOS["yoga"],
+    _header_block,
+    _contact_footer_block,
+)
+_auto_tpl_blocks = build_auto_blocks(
+    "GARAGE 77",
+    "Москва",
+    VERIFIED_NICHE_PHOTOS["auto"],
+    _header_block,
+    _contact_footer_block,
+)
 
 
 TEMPLATES: list[dict[str, Any]] = [
@@ -404,69 +568,22 @@ TEMPLATES: list[dict[str, Any]] = [
         "name": "SkillPulse — Онлайн-школа",
         "category": "Образование",
         "tier": "pro",
-        "description": "Конверсионный лендинг для запуска курса, вебинара или образовательной программы.",
+        "description": "Интенсивный лендинг онлайн-курса со sticky-программой по неделям, тарифами и формой куратора.",
         "theme": {
             "primaryColor": "#10b981",
             "bgColor": "#061512",
             "surfaceColor": "#0d2620",
             "textColor": "#ecfdf5",
             "mutedColor": "#a7f3d0",
+            "borderColor": "rgba(167,243,208,0.16)",
             "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Manrope",
+            "fontMono": "JetBrains Mono",
             "borderRadius": "16px",
+            "heroEffect": "aurora",
+            "cardEffect": "shader",
         },
-        "blocks": [
-            {"id": "b1", "type": "header", "data": {"brand": "SkillPulse", "links": ["Программа", "Тарифы", "Отзывы", "FAQ"], "ctaText": "Записаться"}},
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "Старт потока — 15 числа",
-                    "title": "Освойте профессию продуктового дизайнера за 12 недель",
-                    "subtitle": "Практика на реальных брифах, разборы от менторов и помощь с трудоустройством.",
-                    "primaryCta": "Занять место",
-                    "secondaryCta": "Скачать программу",
-                    "highlight": "3 проекта в портфолио к концу обучения",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "features",
-                "data": {
-                    "title": "Что вас ждёт на курсе",
-                    "subtitle": "Максимум практики и обратной связи",
-                    "items": [
-                        {"title": "Живые воркшопы", "description": "Еженедельные созвоны и разборы домашних заданий."},
-                        {"title": "Закрытое комьюнити", "description": "Нетворкинг с однокурсниками и вакансии от партнёров."},
-                        {"title": "Карьерный трек", "description": "Подготовка резюме и тренировочные собеседования."},
-                    ],
-                },
-            },
-            {
-                "id": "b4",
-                "type": "pricing",
-                "data": {
-                    "title": "Форматы обучения",
-                    "subtitle": "Возможна рассрочка на 6 месяцев",
-                    "items": [
-                        {"name": "Самостоятельный", "price": "19 900 ₽", "period": "", "popular": False, "features": ["Доступ к урокам навсегда", "Домашние задания", "Сертификат"], "cta": "Выбрать"},
-                        {"name": "С ментором", "price": "34 900 ₽", "period": "", "popular": True, "features": ["Личный ментор", "Проверка всех работ", "Карьерный центр"], "cta": "Записаться"},
-                        {"name": "VIP", "price": "59 900 ₽", "period": "", "popular": False, "features": ["Индивидуальные созвоны", "Гарантия стажировки", "Личный разбор портфолио"], "cta": "Подать заявку"},
-                    ],
-                },
-            },
-            {
-                "id": "b5",
-                "type": "faq",
-                "data": {
-                    "title": "Ответы на вопросы",
-                    "items": [
-                        {"q": "Нужен ли опыт?", "a": "Нет, программа рассчитана на старт с нуля."},
-                        {"q": "Сколько времени нужно уделять?", "a": "Достаточно 6–8 часов в неделю в удобном темпе."},
-                    ],
-                },
-            },
-            {"id": "b6", "type": "footer", "data": {"brand": "SkillPulse", "copyright": "© 2026 SkillPulse Academy", "links": ["Лицензия", "Оферта", "Поддержка"]}},
-        ],
+        "blocks": _course_tpl_blocks,
     },
     {
         "id": "beauty-salon",
@@ -603,45 +720,22 @@ TEMPLATES: list[dict[str, Any]] = [
         "name": "MONO — Магазин и бренд",
         "category": "Магазины и бренды",
         "tier": "pro",
-        "description": "Стильная витрина для локального бренда одежды, аксессуаров или гаджетов.",
+        "description": "Редакционный лукбук локального бренда одежды с живыми фотографиями коллекции и заявкой на примерку.",
         "theme": {
-            "primaryColor": "#2563eb",
-            "bgColor": "#ffffff",
-            "surfaceColor": "#f1f5f9",
-            "textColor": "#0f172a",
-            "mutedColor": "#64748b",
+            "primaryColor": "#111827",
+            "bgColor": "#FAFAFA",
+            "surfaceColor": "#FFFFFF",
+            "textColor": "#0F172A",
+            "mutedColor": "#64748B",
+            "borderColor": "rgba(15,23,42,0.12)",
             "fontFamily": "Inter, system-ui, sans-serif",
-            "borderRadius": "14px",
+            "fontDisplay": "Cormorant Garamond",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "8px",
+            "heroEffect": "none",
+            "cardEffect": "spotlight",
         },
-        "blocks": [
-            {"id": "b1", "type": "header", "data": {"brand": "MONO", "links": ["Коллекция", "Доставка", "О бренде"], "ctaText": "В каталог"}},
-            {
-                "id": "b2",
-                "type": "hero",
-                "data": {
-                    "badge": "Новая коллекция Осень / Зима",
-                    "title": "Минимализм в каждой детали вашего гардероба",
-                    "subtitle": "Натуральные ткани, идеальная посадка и доставка по всей России за 2–4 дня.",
-                    "primaryCta": "Смотреть новинки",
-                    "secondaryCta": "О материалах",
-                    "highlight": "Бесплатная доставка при заказе от 7 000 ₽",
-                },
-            },
-            {
-                "id": "b3",
-                "type": "gallery",
-                "data": {
-                    "title": "Хиты продаж",
-                    "subtitle": "Бестселлеры этого сезона",
-                    "items": [
-                        {"title": "Худи Oversize Heavy", "tag": "6 900 ₽", "description": "100% плотный хлопок 480 г/м², 4 цвета."},
-                        {"title": "Тренч Classic", "tag": "14 900 ₽", "description": "Водоотталкивающая пропитка, свободный крой."},
-                        {"title": "Шоппер Canvas", "tag": "2 900 ₽", "description": "Вместительная сумка на каждый день."},
-                    ],
-                },
-            },
-            {"id": "b4", "type": "footer", "data": {"brand": "MONO", "copyright": "© 2026 MONO Brand", "links": ["Доставка", "Возврат", "Telegram"]}},
-        ],
+        "blocks": _fashion_tpl_blocks,
     },
     {
         "id": "nordic-store",
@@ -1407,6 +1501,72 @@ TEMPLATES: list[dict[str, Any]] = [
             },
             {"id": "b4", "type": "footer", "data": {"brand": "MONO.DEV", "copyright": "© 2026 MonoDev.", "links": ["GitHub", "Документация", "Почта"]}},
         ],
+    },
+    {
+        "id": "restaurant-bistro",
+        "name": "Solyanka Bistro — Ресторан и кухня",
+        "category": "Кафе и рестораны",
+        "tier": "free",
+        "description": "Журнальный гастро-сайт с вкладками вечернего меню, историей шефа и бронированием столика.",
+        "theme": {
+            "primaryColor": "#9A3412",
+            "bgColor": "#F6F0E4",
+            "surfaceColor": "#FCF8F0",
+            "textColor": "#231A15",
+            "mutedColor": "#6B5B52",
+            "borderColor": "rgba(35,26,21,0.14)",
+            "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Playfair Display",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "10px",
+            "heroEffect": "none",
+            "cardEffect": "spotlight",
+        },
+        "blocks": _restaurant_tpl_blocks,
+    },
+    {
+        "id": "yoga-studio",
+        "name": "PRANA SPACE — Студия йоги и пилатеса",
+        "category": "Спорт и фитнес",
+        "tier": "free",
+        "description": "Светлое воздушное пространство с расписанием классов, карточками направлений и записью на коврик.",
+        "theme": {
+            "primaryColor": "#4D7C0F",
+            "bgColor": "#F7F5EF",
+            "surfaceColor": "#FFFFFF",
+            "textColor": "#1C2318",
+            "mutedColor": "#5E6857",
+            "borderColor": "rgba(28,35,24,0.14)",
+            "fontFamily": "'Golos Text', Inter, sans-serif",
+            "fontDisplay": "Cormorant Garamond",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "16px",
+            "heroEffect": "none",
+            "cardEffect": "spotlight",
+        },
+        "blocks": _yoga_tpl_blocks,
+    },
+    {
+        "id": "auto-detailing",
+        "name": "GARAGE 77 — Студия детейлинга",
+        "category": "Услуги и авто",
+        "tier": "free",
+        "description": "Тёмный контрастный сайт с интерактивным калькулятором класса кузова и записью в бокс.",
+        "theme": {
+            "primaryColor": "#F97316",
+            "bgColor": "#09090B",
+            "surfaceColor": "#151519",
+            "textColor": "#FAFAFA",
+            "mutedColor": "#A1A1AA",
+            "borderColor": "rgba(255,255,255,0.14)",
+            "fontFamily": "Inter, system-ui, sans-serif",
+            "fontDisplay": "Oswald",
+            "fontMono": "JetBrains Mono",
+            "borderRadius": "4px",
+            "heroEffect": "none",
+            "cardEffect": "shader",
+        },
+        "blocks": _auto_tpl_blocks,
     },
 ]
 

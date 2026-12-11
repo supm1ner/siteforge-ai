@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowUp,
   ArrowDown,
+  Copy,
   Trash2,
   Plus,
   Save,
@@ -184,6 +185,28 @@ function moveBlock(index: number, delta: number) {
   const arr = site.value.blocks
   const [item] = arr.splice(index, 1)
   arr.splice(target, 0, item)
+}
+
+function duplicateBlock(index: number) {
+  if (!site.value) return
+  const maxBlocks = auth.state.user?.max_blocks_per_site
+  if (maxBlocks !== null && maxBlocks !== undefined && site.value.blocks.length >= maxBlocks) {
+    errorMsg.value = `На вашем тарифе доступно до ${maxBlocks} блоков. Обновите подписку для безлимита!`
+    return
+  }
+  const source = site.value.blocks[index]
+  if (!source) return
+  const copy: SiteBlock = {
+    id: `blk_${Math.random().toString(36).slice(2, 10)}`,
+    type: source.type,
+    data: JSON.parse(JSON.stringify(source.data)),
+  }
+  if (copy.data && typeof copy.data.name === 'string') {
+    copy.data.name = `${copy.data.name} (копия)`
+  }
+  site.value.blocks.splice(index + 1, 0, copy)
+  selectedBlockId.value = copy.id
+  flashStatus('Блок продублирован')
 }
 
 function removeBlock(index: number) {
@@ -384,12 +407,15 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
               "
             >
               <span class="truncate font-medium">{{ idx + 1 }}. {{ getBlockLabel(blk) }}</span>
-              <div class="flex items-center gap-1">
+              <div class="flex shrink-0 items-center gap-0.5">
                 <button @click.stop="moveBlock(idx, -1)" class="rounded p-1 hover:bg-slate-800" title="Вверх">
                   <ArrowUp class="h-3 w-3" />
                 </button>
                 <button @click.stop="moveBlock(idx, 1)" class="rounded p-1 hover:bg-slate-800" title="Вниз">
                   <ArrowDown class="h-3 w-3" />
+                </button>
+                <button @click.stop="duplicateBlock(idx)" class="rounded p-1 text-indigo-300 hover:bg-slate-800" title="Копия">
+                  <Copy class="h-3 w-3" />
                 </button>
                 <button @click.stop="removeBlock(idx)" class="rounded p-1 text-rose-400 hover:bg-slate-800" title="Удалить">
                   <Trash2 class="h-3 w-3" />

@@ -155,6 +155,22 @@ function renderLegacyBlock(blk: SiteBlock, theme: SiteTheme): string {
   return ''
 }
 
+function extractMetaDescription(site: { title: string; blocks: SiteBlock[] }): string {
+  for (const blk of site.blocks || []) {
+    if (blk.type === 'hero' && blk.data?.subtitle) {
+      return String(blk.data.subtitle).trim().slice(0, 160)
+    }
+    if (blk.type === 'section' && typeof blk.data?.html === 'string') {
+      const m = blk.data.html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)
+      if (m) {
+        const txt = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+        if (txt.length > 15) return txt.slice(0, 160)
+      }
+    }
+  }
+  return String(site.title || 'Сайт на SiteForge AI').slice(0, 160)
+}
+
 export function buildSiteDocument(
   site: { title: string; theme: SiteTheme; blocks: SiteBlock[] },
   opts: { editorMode?: boolean; selectedBlockId?: string | null; initialScrollY?: number } = {},
@@ -171,6 +187,11 @@ export function buildSiteDocument(
   const fontBody = (t.fontFamily || 'Inter, system-ui, sans-serif').split(',')[0].trim().replace(/['"]/g, '') || 'Inter'
   const fontMono = (t.fontMono || 'JetBrains Mono').replace(/['"]/g, '')
   const onPrimary = contrastOnHex(primary)
+  const metaDesc = extractMetaDescription(site)
+  const bodyFxClasses: string[] = []
+  if ((t.buttonEffect || 'specular') !== 'classic') bodyFxClasses.push('sf-specular-on')
+  if ((t.cardEffect || 'spotlight') === 'shader') bodyFxClasses.push('sf-shader-on')
+  const bodyFxStr = bodyFxClasses.join(' ')
 
   const sections = (site.blocks || [])
     .map((blk) => {
@@ -204,6 +225,27 @@ export function buildSiteDocument(
     .sf-edit-wrap { position: relative; cursor: pointer; transition: outline .12s ease; }
     .sf-edit-wrap:hover { outline: 2px dashed rgba(99,102,241,0.7); outline-offset: -2px; }
     .sf-edit-wrap.is-selected { outline: 2px solid #6366f1; outline-offset: -2px; box-shadow: inset 0 0 0 3px rgba(99,102,241,0.16); }
+    .sf-edit-wrap:hover::after, .sf-edit-wrap.is-selected::after {
+      content: attr(data-block-label);
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 60;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      font: 600 11px/1.2 Inter, system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .sf-edit-wrap.is-selected::after {
+      background: #6366f1;
+      border-color: #a5b4fc;
+      color: #ffffff;
+    }
     `
     : ''
 
@@ -347,6 +389,10 @@ export function buildSiteDocument(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(site.title)}</title>
+  <meta name="description" content="${escapeHtml(metaDesc)}">
+  <meta property="og:title" content="${escapeHtml(site.title)}">
+  <meta property="og:description" content="${escapeHtml(metaDesc)}">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fontsUrl}" rel="stylesheet">
@@ -400,14 +446,31 @@ export function buildSiteDocument(
     .font-display { font-family: var(--font-display); }
     .font-mono { font-family: var(--font-mono); }
     @keyframes sf-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes sf-shader-glow {
+      0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--primary) 22%, transparent); }
+      50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 68%, #06b6d4), 0 14px 36px -10px color-mix(in srgb, var(--primary) 36%, transparent); }
+    }
     .sf-marquee-track { display: flex; width: max-content; animation: sf-marquee 26s linear infinite; }
     .sf-marquee-track:hover { animation-play-state: paused; }
-    @media (prefers-reduced-motion: reduce) { .sf-marquee-track { animation: none; } }
+    .sf-specular-on [data-sf-specular] { position: relative; overflow: hidden; transition: transform .2s ease, filter .2s ease; }
+    .sf-specular-on [data-sf-specular]::after {
+      content: ""; position: absolute; top: -40%; bottom: -40%; left: -120%; width: 55%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.34) 50%, transparent 80%);
+      transform: skewX(-22deg); pointer-events: none; transition: left .6s ease;
+    }
+    .sf-specular-on [data-sf-specular]:hover::after { left: 145%; }
+    .sf-specular-on [data-sf-specular]:hover { transform: translateY(-1px); }
+    .sf-shader-on [data-sf-shader] { animation: sf-shader-glow 4s ease-in-out infinite; transition: transform .25s ease, box-shadow .25s ease; }
+    .sf-shader-on [data-sf-shader]:hover { transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) {
+      .sf-marquee-track, .sf-shader-on [data-sf-shader] { animation: none; }
+      .sf-specular-on [data-sf-specular]::after { transition: none; }
+    }
     ${editorCss}
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)] ${bodyFxStr}">
   ${sections}
   <script>${runtimeJs}${editorJs}</script>
 </body>

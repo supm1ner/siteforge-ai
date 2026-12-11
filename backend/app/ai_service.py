@@ -10,6 +10,7 @@ import httpx
 from .config import settings
 from .demo_blueprints import build_demo_studio_site
 from .design_direction import draw_design_direction
+from .html_validator import sanitize_section_html, validate_site_blocks
 from .media_library import fetch_photos_for_prompt
 
 SKILL_PATH = Path(__file__).resolve().parent / "skills" / "site_design_skill.md"
@@ -138,6 +139,7 @@ def _normalize_site_payload(
     if not blocks:
         blocks = fallback["blocks"]
 
+    blocks = validate_site_blocks(blocks, prompt=fallback_prompt, niche=niche)
     return {"title": title, "theme": theme, "blocks": blocks}
 
 
@@ -363,7 +365,7 @@ async def rewrite_block_with_ai(
         try:
             raw_text = await _call_openai_raw(system_prompt, user_prompt, target_model, json_mode=not is_html_section)
             if is_html_section:
-                cleaned = _strip_think_and_fences(raw_text)
+                cleaned = sanitize_section_html(_strip_think_and_fences(raw_text))
                 if "<" in cleaned and ">" in cleaned:
                     return {**current_data, "html": cleaned}, target_model
             else:

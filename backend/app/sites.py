@@ -141,7 +141,8 @@ async def create_site(
     else:
         default_tpl = TEMPLATES[0]
         theme = copy.deepcopy(default_tpl["theme"])
-        blocks = copy.deepcopy(default_tpl["blocks"][:3])
+        tpl_blocks = default_tpl["blocks"]
+        blocks = copy.deepcopy([tpl_blocks[0], tpl_blocks[1], tpl_blocks[-1]] if len(tpl_blocks) >= 3 else tpl_blocks)
 
     if user["max_blocks_per_site"] is not None and len(blocks) > user["max_blocks_per_site"]:
         blocks = blocks[: user["max_blocks_per_site"]]

@@ -332,6 +332,27 @@ def _vue_bits_runtime_js(hero_effect: str, card_effect: str, primary: str) -> st
 """
 
 
+def _extract_meta_description(site: dict[str, Any]) -> str:
+    import re
+
+    explicit = str(site.get("description") or "").strip()
+    if explicit:
+        return explicit[:160]
+    for blk in site.get("blocks") or []:
+        btype = blk.get("type", "")
+        d = blk.get("data") or {}
+        if btype == "hero" and d.get("subtitle"):
+            return str(d["subtitle"]).strip()[:160]
+        if btype == "section" and isinstance(d.get("html"), str):
+            m = re.search(r"<p[^>]*>(.*?)</p>", d["html"], re.S | re.I)
+            if m:
+                txt = re.sub(r"<[^>]+>", " ", m.group(1))
+                txt = re.sub(r"\s+", " ", txt).strip()
+                if len(txt) > 15:
+                    return txt[:160]
+    return str(site.get("title") or "Сайт на SiteForge AI")[:160]
+
+
 def render_site_html(
     site: dict[str, Any],
     editor_mode: bool = False,
@@ -350,6 +371,13 @@ def render_site_html(
     font_body = font_body_raw.split(",")[0].strip().strip("'\"") or "Inter"
     font_mono = str(t.get("fontMono") or "JetBrains Mono").strip("'\"")
     on_primary = _contrast_on_hex(primary)
+    meta_desc = _extract_meta_description(site)
+    body_fx_classes = []
+    if str(t.get("buttonEffect") or "specular") != "classic":
+        body_fx_classes.append("sf-specular-on")
+    if str(t.get("cardEffect") or "spotlight") == "shader":
+        body_fx_classes.append("sf-shader-on")
+    body_fx_str = " ".join(body_fx_classes)
 
     sections = "\n".join(_render_block_wrapper(b, t, editor_mode) for b in (site.get("blocks") or []))
     runtime_js = _vue_bits_runtime_js(t.get("heroEffect", "none"), t.get("cardEffect", "spotlight"), primary)
@@ -358,6 +386,27 @@ def render_site_html(
     .sf-edit-wrap { position: relative; cursor: pointer; transition: outline .15s ease; }
     .sf-edit-wrap:hover { outline: 2px dashed rgba(99,102,241,0.65); outline-offset: -2px; }
     .sf-edit-wrap.is-selected { outline: 2px solid #6366f1; outline-offset: -2px; box-shadow: inset 0 0 0 3px rgba(99,102,241,0.18); }
+    .sf-edit-wrap:hover::after, .sf-edit-wrap.is-selected::after {
+      content: attr(data-block-label);
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 60;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      font: 600 11px/1.2 Inter, system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .sf-edit-wrap.is-selected::after {
+      background: #6366f1;
+      border-color: #a5b4fc;
+      color: #ffffff;
+    }
     """ if editor_mode else ""
 
     editor_js = f"""
@@ -400,6 +449,10 @@ def render_site_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{_e(site.get('title', 'SiteForge Site'))}</title>
+  <meta name="description" content="{_e(meta_desc)}">
+  <meta property="og:title" content="{_e(site.get('title', 'SiteForge Site'))}">
+  <meta property="og:description" content="{_e(meta_desc)}">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{fonts_url}" rel="stylesheet">
@@ -453,14 +506,31 @@ def render_site_html(
     .font-display {{ font-family: var(--font-display); }}
     .font-mono {{ font-family: var(--font-mono); }}
     @keyframes sf-marquee {{ 0% {{ transform: translateX(0); }} 100% {{ transform: translateX(-50%); }} }}
+    @keyframes sf-shader-glow {{
+      0%, 100% {{ box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--primary) 22%, transparent); }}
+      50% {{ box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 68%, #06b6d4), 0 14px 36px -10px color-mix(in srgb, var(--primary) 36%, transparent); }}
+    }}
     .sf-marquee-track {{ display: flex; width: max-content; animation: sf-marquee 26s linear infinite; }}
     .sf-marquee-track:hover {{ animation-play-state: paused; }}
-    @media (prefers-reduced-motion: reduce) {{ .sf-marquee-track {{ animation: none; }} }}
+    .sf-specular-on [data-sf-specular] {{ position: relative; overflow: hidden; transition: transform .2s ease, filter .2s ease; }}
+    .sf-specular-on [data-sf-specular]::after {{
+      content: ""; position: absolute; top: -40%; bottom: -40%; left: -120%; width: 55%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.34) 50%, transparent 80%);
+      transform: skewX(-22deg); pointer-events: none; transition: left .6s ease;
+    }}
+    .sf-specular-on [data-sf-specular]:hover::after {{ left: 145%; }}
+    .sf-specular-on [data-sf-specular]:hover {{ transform: translateY(-1px); }}
+    .sf-shader-on [data-sf-shader] {{ animation: sf-shader-glow 4s ease-in-out infinite; transition: transform .25s ease, box-shadow .25s ease; }}
+    .sf-shader-on [data-sf-shader]:hover {{ transform: translateY(-2px); }}
+    @media (prefers-reduced-motion: reduce) {{
+      .sf-marquee-track, .sf-shader-on [data-sf-shader] {{ animation: none; }}
+      .sf-specular-on [data-sf-specular]::after {{ transition: none; }}
+    }}
     {editor_css}
   </style>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+<body class="min-h-screen bg-[var(--bg)] text-[var(--text)] {body_fx_str}">
   {sections}
   <script>{runtime_js}{editor_js}</script>
 </body>

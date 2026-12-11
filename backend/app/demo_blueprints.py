@@ -4,6 +4,13 @@ import html
 import re
 from typing import Any
 
+from .demo_blueprints_extra import (
+    build_auto_blocks,
+    build_education_blocks,
+    build_fashion_blocks,
+    build_restaurant_blocks,
+    build_yoga_blocks,
+)
 from .design_direction import draw_design_direction
 from .media_library import get_fallback_photos
 
@@ -960,8 +967,8 @@ def _extract_brand(prompt: str, fallback: str) -> str:
     quoted = re.search(r"[«\"']([^«\"']{2,32})[»\"']", prompt)
     if quoted:
         return quoted.group(1).strip()
-    caps = re.search(r"\b([A-ZА-ЯЁ][A-ZА-ЯЁ0-9\s\-]{2,20})\b", prompt)
-    if caps and caps.group(1).strip() not in ("B2B", "WB", "SaaS", "UI", "AI"):
+    caps = re.search(r"\b([A-ZА-ЯЁ]{3,}(?:\s+[A-ZА-ЯЁ]{2,})?)\b", prompt)
+    if caps and caps.group(1).strip().upper() not in ("B2B", "WB", "OZON", "SAAS", "UI", "UX", "AI"):
         return caps.group(1).strip()
     return fallback
 
@@ -985,10 +992,20 @@ def build_demo_studio_site(
         brand = brand_name.strip()
     elif any(k in text for k in ("барбер", "бритв", "barber")):
         brand = _extract_brand(prompt, "Сталь и Бритва")
-    elif any(k in text for k in ("кофе", "пекар", "кафе", "ресторан")):
+    elif any(k in text for k in ("авто", "детейлинг", "полиров", "плёнк")):
+        brand = _extract_brand(prompt, "APEX DETAILING")
+    elif any(k in text for k in ("йога", "пилатес", "стретчинг")):
+        brand = _extract_brand(prompt, "ПРАНА СТУДИЯ")
+    elif any(k in text for k in ("ресторан", "бистро", "паст", "пицц", "суши", "кухн")):
+        brand = _extract_brand(prompt, "Osteria Solyanka")
+    elif any(k in text for k in ("кофе", "пекар", "кафе", "круассан")):
         brand = _extract_brand(prompt, "Покровка 19")
-    elif any(k in text for k in ("паркур", "фриран", "фитнес", "бокс")):
+    elif any(k in text for k in ("паркур", "фриран", "фитнес", "бокс", "кроссфит")):
         brand = _extract_brand(prompt, "URBAN JUMP")
+    elif any(k in text for k in ("курс", "школ", "обучен", "ментор", "интенсив")):
+        brand = _extract_brand(prompt, "SkillPulse")
+    elif any(k in text for k in ("одежд", "шоурум", "гардероб", "худи", "тренч")):
+        brand = _extract_brand(prompt, "MONO")
     elif any(k in text for k in ("архитектур", "бюро", "интерьер")):
         brand = _extract_brand(prompt, "ФОРМА БЮРО")
     elif any(k in text for k in ("стоматолог", "клиник", "медиц")):
@@ -1022,13 +1039,23 @@ def build_demo_studio_site(
 
     if any(k in text for k in ("барбер", "бритв", "barber")):
         blocks = _barbershop_blueprint(brand, city, photos)
-    elif any(k in text for k in ("кофе", "пекар", "кафе", "ресторан")):
+    elif any(k in text for k in ("авто", "детейлинг", "полиров", "плёнк")):
+        blocks = build_auto_blocks(brand, city, photos, _header_block, _contact_footer_block)
+    elif any(k in text for k in ("йога", "пилатес", "стретчинг")):
+        blocks = build_yoga_blocks(brand, city, photos, _header_block, _contact_footer_block)
+    elif any(k in text for k in ("ресторан", "бистро", "паст", "пицц", "суши", "кухн")):
+        blocks = build_restaurant_blocks(brand, city, photos, _header_block, _contact_footer_block)
+    elif any(k in text for k in ("кофе", "пекар", "кафе", "круассан")):
         blocks = _coffee_blueprint(brand, photos, theme)
-    elif any(k in text for k in ("паркур", "фриран", "фитнес", "бокс", "трениров", "зал")):
+    elif any(k in text for k in ("паркур", "фриран", "фитнес", "бокс", "кроссфит", "трениров", "зал")):
         blocks = _parkour_blueprint(brand, photos, theme)
+    elif any(k in text for k in ("курс", "школ", "обучен", "ментор", "интенсив")):
+        blocks = build_education_blocks(brand, prompt, photos, _header_block, _contact_footer_block)
+    elif any(k in text for k in ("одежд", "шоурум", "гардероб", "худи", "тренч")):
+        blocks = build_fashion_blocks(brand, photos, _header_block, _contact_footer_block)
     elif any(k in text for k in ("архитектур", "интерьер", "бюро", "недвижимост")):
         blocks = _architecture_blueprint(brand, photos, theme)
-    elif any(k in text for k in ("стоматолог", "клиник", "врач", "медиц", "красот", "салон", "спа")):
+    elif any(k in text for k in ("стоматолог", "клиник", "врач", "медиц", "красот", "салон", "спа", "маникюр")):
         is_beauty = any(k in text for k in ("красот", "салон", "спа", "маникюр"))
         blocks = _clinic_or_beauty_blueprint(brand, photos, theme, is_beauty=is_beauty)
     elif any(k in text for k in ("saas", "crm", "сервис", "аналитик", "склад", "маркетплейс", "остатк", "облак", "приложен", "бот", "ai", "ии")):
