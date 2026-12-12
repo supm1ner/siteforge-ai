@@ -236,7 +236,7 @@ async function deleteSite(site: SiteItem) {
         <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <div class="font-mono-accent text-xs uppercase tracking-wider text-indigo-400">Помощник генерации</div>
-            <h2 class="mt-1 text-2xl font-semibold tracking-tight text-white">Создать сайт с ИИ и Vue Bits</h2>
+            <h2 class="mt-1 text-2xl font-semibold tracking-tight text-white">Создать сайт с ИИ</h2>
           </div>
           <RubberSegment v-model="generatorMode" :options="generatorModeOptions" accent-color="#6366f1" size="sm" />
         </div>

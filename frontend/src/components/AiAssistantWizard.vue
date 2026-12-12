@@ -43,9 +43,11 @@ const niches = [
   { id: 'Онлайн-школа / Курсы', label: 'Онлайн-школа', desc: 'Программа, тарифы, запись', hint: 'Практический онлайн-курс с менторами, домашними заданиями и портфолио', heroSample: 'Освойте новую профессию за 12 недель' },
   { id: 'Красота / Медицина', label: 'Бьюти / Клиника', desc: 'Услуги, мастера, запись', hint: 'Современная студия красоты и ухода с онлайн-записью к мастерам', heroSample: 'Бережный уход и запись в два клика' },
   { id: 'Магазин / Бренд', label: 'Магазин / Бренд', desc: 'Каталог, хиты, доставка', hint: 'Локальный бренд одежды и аксессуаров с доставкой по всей России', heroSample: 'Новая коллекция из натуральных тканей' },
+  { id: 'Свой вариант', label: '+ Свой вариант', desc: 'Любая другая сфера', hint: '', heroSample: 'Уникальный сайт для вашего бизнеса' },
 ]
 
 const selectedNiche = ref(niches[0].id)
+const customNiche = ref('')
 const brandName = ref('')
 const prompt = ref('')
 
@@ -132,7 +134,7 @@ function selectPalette(p: (typeof palettes)[number]) {
 
 function selectNiche(n: (typeof niches)[number]) {
   selectedNiche.value = n.id
-  if (!prompt.value.trim()) {
+  if (n.id !== 'Свой вариант' && !prompt.value.trim()) {
     prompt.value = n.hint
   }
 }
@@ -186,9 +188,13 @@ const modelOptions = [
 
 function submitWizard() {
   const base = currentPalette.value
+  const effectiveNiche =
+    selectedNiche.value === 'Свой вариант'
+      ? customNiche.value.trim() || 'Свой бизнес'
+      : selectedNiche.value
   emit('generate', {
-    prompt: prompt.value.trim() || currentNicheObj.value.hint,
-    niche: selectedNiche.value,
+    prompt: prompt.value.trim() || currentNicheObj.value.hint || `Сайт для сферы: ${effectiveNiche}`,
+    niche: effectiveNiche,
     brand_name: brandName.value.trim(),
     style: base.style,
     colors: {
@@ -245,15 +251,26 @@ function submitWizard() {
               type="button"
               @click="selectNiche(n)"
               class="rounded-xl border p-3 text-left transition"
-              :class="
+              :class="[
+                n.id === 'Свой вариант' ? 'col-span-2 sm:col-span-3 border-dashed' : '',
                 selectedNiche === n.id
                   ? 'border-indigo-500 bg-indigo-500/15 text-white'
-                  : 'border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:border-white/20'
-              "
+                  : 'border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:border-white/20',
+              ]"
             >
               <div class="text-xs font-semibold">{{ n.label }}</div>
               <div class="mt-0.5 text-[11px] text-zinc-400">{{ n.desc }}</div>
             </button>
+          </div>
+
+          <div v-if="selectedNiche === 'Свой вариант'" class="mt-3">
+            <label class="mb-1.5 block text-xs font-medium text-indigo-300">Укажите вашу сферу бизнеса</label>
+            <input
+              v-model="customNiche"
+              type="text"
+              placeholder="Например: Автосервис, юридическая компания, фотостудия, доставка цветов..."
+              class="w-full rounded-xl border border-indigo-500/40 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-indigo-400"
+            />
           </div>
         </div>
 
