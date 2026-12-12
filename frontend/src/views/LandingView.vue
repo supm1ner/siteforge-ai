@@ -14,6 +14,8 @@ import InteractiveAiDemos from '@/components/InteractiveAiDemos.vue'
 import type { PlanConfig } from '@/types/site'
 
 const plans = ref<PlanConfig[]>([])
+const templatesCount = ref(36)
+const blocksCount = ref(33)
 
 async function simulateSlideCommitDemo() {
   await new Promise((r) => setTimeout(r, 600))
@@ -21,8 +23,13 @@ async function simulateSlideCommitDemo() {
 
 onMounted(async () => {
   try {
-    const res = await apiFetch<{ plans: PlanConfig[] }>('/billing/plans')
-    plans.value = res.plans
+    const [plansRes, tplRes] = await Promise.all([
+      apiFetch<{ plans: PlanConfig[] }>('/billing/plans'),
+      apiFetch<{ templates: unknown[]; block_presets: unknown[] }>('/templates'),
+    ])
+    plans.value = plansRes.plans
+    if (tplRes.templates?.length) templatesCount.value = tplRes.templates.length
+    if (tplRes.block_presets?.length) blocksCount.value = tplRes.block_presets.length
   } catch {
     // ignore if backend not reachable
   }
@@ -79,11 +86,11 @@ onMounted(async () => {
     <section class="border-y border-white/[0.07] bg-white/[0.015]">
       <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/[0.07] sm:grid-cols-4">
         <div class="px-6 py-7">
-          <div class="font-mono-accent text-2xl font-bold text-white">11 блоков</div>
-          <div class="mt-1 text-xs text-zinc-400">От шапки и меню до тарифов и FAQ</div>
+          <div class="font-mono-accent text-2xl font-bold text-white">{{ blocksCount }} блока</div>
+          <div class="mt-1 text-xs text-zinc-400">От шапки и таймлайна до тарифов и FAQ</div>
         </div>
         <div class="px-6 py-7">
-          <div class="font-mono-accent text-2xl font-bold text-white">8 шаблонов</div>
+          <div class="font-mono-accent text-2xl font-bold text-white">{{ templatesCount }} шаблонов</div>
           <div class="mt-1 text-xs text-zinc-400">Разные палитры и сетки под ниши</div>
         </div>
         <div class="px-6 py-7">

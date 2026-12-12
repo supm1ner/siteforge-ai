@@ -15,10 +15,12 @@ const router = useRouter()
 
 const templates = ref<TemplateItem[]>([])
 const selectedCategory = ref('Все')
+const searchQuery = ref('')
 const previewTpl = ref<TemplateItem | null>(null)
-const previewViewport = ref<'desktop' | 'mobile'>('desktop')
+const previewViewport = ref<'desktop' | 'tablet' | 'mobile'>('desktop')
 const previewViewportOptions = [
   { value: 'desktop', label: 'Десктоп' },
+  { value: 'tablet', label: 'Планшет' },
   { value: 'mobile', label: 'Мобайл 375px' },
 ]
 const creatingId = ref<string | null>(null)
@@ -35,9 +37,26 @@ const categoryOptions = computed(() => {
 })
 
 const filteredTemplates = computed(() => {
-  if (selectedCategory.value === 'Все') return templates.value
-  return templates.value.filter((t) => t.category === selectedCategory.value)
+  const q = searchQuery.value.trim().toLowerCase()
+  return templates.value.filter((t) => {
+    const matchCat = selectedCategory.value === 'Все' || t.category === selectedCategory.value
+    const matchQ = !q || t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
+    return matchCat && matchQ
+  })
 })
+
+function extractPreviewImage(tpl: TemplateItem): string | null {
+  for (const blk of tpl.blocks || []) {
+    if (blk.type === 'hero' && typeof blk.data?.image === 'string' && blk.data.image.startsWith('http')) {
+      return blk.data.image
+    }
+    if (blk.type === 'section' && typeof blk.data?.html === 'string') {
+      const m = blk.data.html.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i)
+      if (m) return m[1]
+    }
+  }
+  return null
+}
 
 function isLocked(tpl: TemplateItem) {
   if (tpl.tier === 'free') return false
@@ -77,15 +96,21 @@ async function useTemplate(tpl: TemplateItem) {
       <AuroraBackground primary-color="#6366f1" secondary-color="#06b6d4" />
     </div>
 
-    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6">
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <div class="font-mono-accent text-xs uppercase tracking-widest text-indigo-400">Библиотека</div>
+          <div class="font-mono-accent text-xs uppercase tracking-widest text-indigo-400">Библиотека ({{ templates.length }})</div>
           <h1 class="mt-1 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Галерея шаблонов</h1>
           <p class="mt-2 text-sm text-zinc-400">
             Выберите готовый дизайн под вашу нишу и настройте блоки или тексты в редакторе
           </p>
         </div>
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Поиск по шаблонам и нишам..."
+          class="w-full rounded-full border border-white/10 bg-[#0c0d12] px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-indigo-500 md:w-72"
+        />
       </div>
 
       <div v-if="error" class="mb-6 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
@@ -112,11 +137,25 @@ async function useTemplate(tpl: TemplateItem) {
           <div class="flex h-full flex-col justify-between">
             <div>
               <div
-                class="relative flex h-44 flex-col justify-between p-5"
+                class="relative flex h-48 flex-col justify-between overflow-hidden p-5"
                 :style="{ backgroundColor: tpl.theme.bgColor, color: tpl.theme.textColor }"
               >
-                <div class="flex items-center justify-between">
-                  <span class="rounded-full bg-black/40 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">
+                <img
+                  v-if="extractPreviewImage(tpl)"
+                  :src="extractPreviewImage(tpl)!"
+                  :alt="tpl.name"
+                  loading="lazy"
+                  class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 transition duration-500 group-hover:scale-105"
+                />
+                <div
+                  v-if="extractPreviewImage(tpl)"
+                  class="pointer-events-none absolute inset-0"
+                  :style="{
+                    background: `linear-gradient(180deg, ${tpl.theme.bgColor}aa 0%, ${tpl.theme.bgColor}dd 65%, ${tpl.theme.bgColor} 100%)`,
+                  }"
+                />
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">
                     {{ tpl.category }}
                   </span>
                   <span
@@ -125,13 +164,20 @@ async function useTemplate(tpl: TemplateItem) {
                   >
                     <Crown class="h-3 w-3" /> PRO
                   </span>
-                  <span v-else class="font-mono-accent rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <span v-else class="font-mono-accent rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
                     FREE
                   </span>
                 </div>
-                <div>
-                  <div class="text-lg font-bold leading-snug">{{ tpl.name }}</div>
-                  <div class="font-mono-accent mt-1 text-[11px] opacity-75">{{ tpl.blocks.length }} блоков</div>
+                <div class="relative z-10 flex items-end justify-between gap-3">
+                  <div>
+                    <div class="text-lg font-bold leading-snug">{{ tpl.name }}</div>
+                    <div class="font-mono-accent mt-1 text-[11px] opacity-80">{{ tpl.blocks.length }} блоков</div>
+                  </div>
+                  <span
+                    class="h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-white/25"
+                    :style="{ backgroundColor: tpl.theme.primaryColor }"
+                    title="Акцентный цвет"
+                  />
                 </div>
               </div>
 

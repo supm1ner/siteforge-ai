@@ -1,59 +1,70 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowUpRight, Clock, MapPin, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, MapPin, Sparkles } from 'lucide-vue-next'
 import RubberSegment from '@/components/effects/RubberSegment.vue'
-import SlideCommit from '@/components/effects/SlideCommit.vue'
 
-const activeDemo = ref<'saas' | 'coffee' | 'arch' | 'school'>('saas')
+const activeDemo = ref<'saas' | 'detailing' | 'parkour' | 'bistro'>('saas')
 
 const demoOptions = [
-  { value: 'saas', label: 'SaaS-сервис' },
-  { value: 'coffee', label: 'Кофейня' },
-  { value: 'arch', label: 'Арх-бюро' },
-  { value: 'school', label: 'Онлайн-курс' },
+  { value: 'saas', label: 'SaaS · NovaAI' },
+  { value: 'detailing', label: 'Авто · GARAGE 77' },
+  { value: 'parkour', label: 'Спорт · URBAN JUMP' },
+  { value: 'bistro', label: 'Бистро · Solyanka' },
 ]
 
-const cafeTab = ref<'coffee' | 'pastry'>('coffee')
-const cafeTabs = [
-  { value: 'coffee', label: 'Кофе' },
-  { value: 'pastry', label: 'Выпечка' },
-]
-
-const archProjects = [
-  { id: '01', name: 'Дом в Переделкино', area: '340 м²', year: '2025', material: 'Клинкер и лиственница', note: 'Частная резиденция с панорамным остеклением' },
-  { id: '02', name: 'Офис на Яузе', area: '620 м²', year: '2026', material: 'Бетон и матовое стекло', note: 'Реконструкция цеха 1928 года' },
-  { id: '03', name: 'Павильон у воды', area: '95 м²', year: '2026', material: 'Термоясень и сталь', note: 'Автономный гостевой дом' },
-]
-const selectedArchId = ref('01')
-const activeArch = computed(() => archProjects.find((p) => p.id === selectedArchId.value) || archProjects[0])
-
+// SaaS billing toggle
 const saasBilling = ref<'month' | 'year'>('month')
 const saasBillingOptions = [
   { value: 'month', label: 'Месяц' },
   { value: 'year', label: 'Год −20%' },
 ]
 
-const promptMeta: Record<string, { prompt: string; domain: string }> = {
-  coffee: {
-    prompt: 'Сайт для кофейни на Покровке со светлым меню и ценами на выпечку',
-    domain: 'pokrovka19.siteforge.ru',
-  },
-  arch: {
-    prompt: 'Минималистичное портфолио архитектурного бюро со списком проектов',
-    domain: 'sever-yug.siteforge.ru',
-  },
-  saas: {
-    prompt: 'Лендинг сервиса складского учёта для малого бизнеса с тарифом',
-    domain: 'skladpro.siteforge.ru',
-  },
-  school: {
-    prompt: 'Страница интенсива по вёрстке с программой по неделям и записью',
-    domain: 'shrift-lab.siteforge.ru',
-  },
+// Detailing calculator
+const carClass = ref<'sedan' | 'suv' | 'offroad'>('sedan')
+const carClassOptions = [
+  { value: 'sedan', label: 'Седан' },
+  { value: 'suv', label: 'Кроссовер' },
+  { value: 'offroad', label: 'Внедорожник' },
+]
+const carMultiplier = computed(() => (carClass.value === 'sedan' ? 1 : carClass.value === 'suv' ? 1.2 : 1.4))
+function fmtPrice(base: number) {
+  const val = Math.round((base * carMultiplier.value) / 500) * 500
+  return `${val.toLocaleString('ru-RU')} ₽`
 }
 
-async function demoEnroll() {
-  await new Promise((r) => setTimeout(r, 550))
+// Parkour zones
+const parkourZone = ref<'parkour' | 'trampoline' | 'acro'>('parkour')
+const parkourZones = [
+  { id: 'parkour' as const, title: 'Паркур-трасса', area: '420 м²', desc: 'Бетонные боксы, турники и модули для связок любой сложности.' },
+  { id: 'trampoline' as const, title: 'Акро-батуты', area: '180 м²', desc: 'Олимпийские сетки с поролоновой ямой для безопасного изучения сальто.' },
+  { id: 'acro' as const, title: 'Ковёр и растяжка', area: '150 м²', desc: 'Пружинящее покрытие для флипов, разминки и ОФП под контролем тренера.' },
+]
+const activeParkourZone = computed(() => parkourZones.find((z) => z.id === parkourZone.value) || parkourZones[0])
+
+// Bistro menu tabs
+const bistroTab = ref<'pasta' | 'antipasti'>('pasta')
+const bistroTabs = [
+  { value: 'pasta', label: 'Паста и печь' },
+  { value: 'antipasti', label: 'Закуски' },
+]
+
+const promptMeta: Record<string, { prompt: string; domain: string }> = {
+  saas: {
+    prompt: 'B2B SaaS-платформа сквозной аналитики и учёта остатков с тарифами',
+    domain: 'nova-ai.siteforge.ru',
+  },
+  detailing: {
+    prompt: 'Тёмная студия детейлинга GARAGE 77 с калькулятором по классу кузова',
+    domain: 'garage77.siteforge.ru',
+  },
+  parkour: {
+    prompt: 'Школа паркура URBAN JUMP в стиле дерзкого брутализма с зонами зала',
+    domain: 'urbanjump.siteforge.ru',
+  },
+  bistro: {
+    prompt: 'Итальянское бистро Solyanka с авторской подачей и вечерним меню',
+    domain: 'solyanka.siteforge.ru',
+  },
 }
 </script>
 
@@ -63,11 +74,11 @@ async function demoEnroll() {
     <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <span class="font-mono-accent text-xs uppercase tracking-wider text-indigo-300">
-          Примеры ИИ-сборки
+          Реальные примеры ИИ-сборки
         </span>
         <span class="hidden h-3 w-px bg-white/15 sm:inline-block" />
         <span class="hidden text-xs text-zinc-400 sm:inline">
-          Переключайте ниши и нажимайте элементы внутри макета
+          Переключайте проекты и тестируйте интерактив прямо в макете
         </span>
       </div>
       <RubberSegment v-model="activeDemo" :options="demoOptions" accent-color="#6366f1" />
@@ -86,177 +97,21 @@ async function demoEnroll() {
           <Sparkles class="h-3 w-3 shrink-0 text-indigo-400" />
           <span class="truncate">«{{ promptMeta[activeDemo].prompt }}»</span>
         </div>
-        <div class="font-mono-accent hidden text-xs text-zinc-500 md:block">
-          {{ promptMeta[activeDemo].domain }}
-        </div>
+        <router-link
+          to="/dashboard"
+          class="hidden items-center gap-1 text-xs font-medium text-indigo-300 transition hover:text-indigo-200 md:inline-flex"
+        >
+          Создать похожий
+          <ArrowRight class="h-3.5 w-3.5" />
+        </router-link>
       </div>
 
-      <!-- DEMO 1: COFFEE SHOP (Dark Espresso Editorial) -->
-      <div
-        v-if="activeDemo === 'coffee'"
-        class="bg-[#13100E] p-6 text-[#F5EDE0] sm:p-10"
-      >
-        <div class="flex items-center justify-between border-b border-[#F5EDE0]/15 pb-4">
-          <div class="font-mono-accent text-xl font-bold tracking-tight">Покровка 19</div>
-          <div class="hidden gap-6 text-xs font-medium uppercase tracking-wider text-[#F5EDE0]/65 sm:flex">
-            <span>Меню</span>
-            <span>Зерно</span>
-            <span>Контакты</span>
-          </div>
-          <span class="rounded-full bg-[#D96B43] px-4 py-1.5 text-xs font-semibold text-white">
-            Забронировать стол
-          </span>
-        </div>
-
-        <div class="mt-8 grid items-start gap-8 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <div class="flex items-center gap-4 text-xs font-medium text-[#E88A66]">
-              <span class="inline-flex items-center gap-1"><Clock class="h-3.5 w-3.5" /> 08:00 – 22:00</span>
-              <span class="inline-flex items-center gap-1"><MapPin class="h-3.5 w-3.5" /> Москва, Покровка, 19</span>
-            </div>
-            <h3 class="mt-4 text-3xl font-bold leading-[1.06] tracking-tight sm:text-4xl">
-              Свежая обжарка и слоёная выпечка к 8 утра
-            </h3>
-            <p class="mt-4 text-sm leading-relaxed text-[#F5EDE0]/70">
-              Варим фильтр на зерне класса спешелти из Эфиопии и Колумбии. Выпекаем круассаны на фермерском сливочном масле каждые два часа.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <div class="rounded-lg border border-[#F5EDE0]/12 bg-[#1D1815] px-4 py-2.5 text-xs">
-                <div class="font-semibold">С собой −15%</div>
-                <div class="text-[#F5EDE0]/60">В свою кружку весь день</div>
-              </div>
-              <div class="rounded-lg border border-[#F5EDE0]/12 bg-[#1D1815] px-4 py-2.5 text-xs">
-                <div class="font-semibold">Wi-Fi и розетки</div>
-                <div class="text-[#F5EDE0]/60">Тихий зал на втором этаже</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-[#F5EDE0]/12 bg-[#1B1613] p-5 md:col-span-6">
-            <div class="mb-4 flex items-center justify-between">
-              <span class="font-mono-accent text-xs uppercase tracking-wider text-[#F5EDE0]/55">Меню дня</span>
-              <RubberSegment v-model="cafeTab" :options="cafeTabs" accent-color="#D96B43" size="sm" />
-            </div>
-
-            <div v-if="cafeTab === 'coffee'" class="divide-y divide-[#F5EDE0]/10 text-sm">
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Фильтр Эфиопия Гуджи</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Бергамот, персик, жасмин • 250 мл</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">270 ₽</span>
-              </div>
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Флэт уайт на овсяном</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Двойной эспрессо Бразилия • 200 мл</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">310 ₽</span>
-              </div>
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Пряный раф с кардамоном</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Сливки 11%, молотый кардамон • 300 мл</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">340 ₽</span>
-              </div>
-            </div>
-
-            <div v-else class="divide-y divide-[#F5EDE0]/10 text-sm">
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Миндальный круассан</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Франжипан, лепестки миндаля</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">310 ₽</span>
-              </div>
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Бриошь с фисташкой</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Заварной крем на иранской фисташке</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">340 ₽</span>
-              </div>
-              <div class="flex items-baseline justify-between py-3">
-                <div>
-                  <div class="font-semibold">Канеле с ромом и ванилью</div>
-                  <div class="text-xs text-[#F5EDE0]/55">Карамельная корочка, нежный центр</div>
-                </div>
-                <span class="font-mono-accent text-base font-bold text-[#E88A66]">220 ₽</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- DEMO 2: ARCHITECTURE STUDIO (Dark Slate Concrete) -->
-      <div
-        v-else-if="activeDemo === 'arch'"
-        class="bg-[#111317] p-6 text-[#EAE7DF] sm:p-10"
-      >
-        <div class="flex items-center justify-between border-b border-white/15 pb-3 text-xs font-medium uppercase tracking-widest">
-          <span class="font-mono-accent text-sm font-bold">БЮРО СЕВЕР-ЮГ</span>
-          <span class="hidden text-zinc-400 sm:inline">МОСКВА / САНКТ-ПЕТЕРБУРГ</span>
-          <span class="text-zinc-300">+7 (495) 810-24-11</span>
-        </div>
-
-        <div class="mt-7 grid gap-8 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <h3 class="text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-4xl">
-              ЧАСТНЫЕ ДОМА И ОБЩЕСТВЕННЫЕ ПРОСТРАНСТВА
-            </h3>
-            <p class="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400">
-              Проектируем с нуля: геология участка, архитектура, рабочая документация и авторский надзор до сдачи ключей.
-            </p>
-
-            <div class="mt-6 border-t border-white/15">
-              <button
-                v-for="proj in archProjects"
-                :key="proj.id"
-                type="button"
-                @click="selectedArchId = proj.id"
-                class="flex w-full items-center justify-between border-b border-white/10 py-3 text-left text-sm transition"
-                :class="selectedArchId === proj.id ? 'bg-indigo-500/20 px-3 text-white' : 'hover:bg-white/[0.04] px-1 text-zinc-300'"
-              >
-                <span class="font-medium">
-                  <span class="font-mono-accent mr-3 text-xs opacity-60">{{ proj.id }}</span>
-                  {{ proj.name }}
-                </span>
-                <span class="font-mono-accent text-xs">{{ proj.area }}</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-col justify-between border border-white/15 bg-[#181B22] p-6 md:col-span-5">
-            <div>
-              <div class="font-mono-accent flex items-center justify-between text-xs uppercase text-zinc-400">
-                <span>ОБЪЕКТ {{ activeArch.id }}</span>
-                <span>{{ activeArch.year }}</span>
-              </div>
-              <div class="mt-4 flex h-28 items-end justify-between border border-white/10 bg-[#21252F] p-4">
-                <span class="text-xs font-medium uppercase text-zinc-200">{{ activeArch.material }}</span>
-                <ArrowUpRight class="h-4 w-4 text-indigo-400" />
-              </div>
-              <h4 class="mt-5 text-2xl font-bold">{{ activeArch.name }}</h4>
-              <p class="mt-1 text-sm text-zinc-400">{{ activeArch.note }}</p>
-            </div>
-            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold">
-              <span>Площадь: {{ activeArch.area }}</span>
-              <span class="text-indigo-400 underline">Смотреть чертежи</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- DEMO 3: B2B SAAS -->
-      <div
-        v-else-if="activeDemo === 'saas'"
-        class="bg-[#0F1115] p-6 text-[#F4F5F7] sm:p-10"
-      >
+      <!-- DEMO 1: SAAS NOVAAI -->
+      <div v-if="activeDemo === 'saas'" class="bg-[#07090F] p-6 text-[#F8FAFC] sm:p-10">
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
-          <div class="flex items-center gap-2 text-lg font-bold">
+          <div class="flex items-center gap-2 text-lg font-bold tracking-tight">
             <span class="h-3 w-3 rounded-sm bg-indigo-500" />
-            СкладПро
+            NovaAI
           </div>
           <RubberSegment
             v-model="saasBilling"
@@ -269,15 +124,15 @@ async function demoEnroll() {
         <div class="mt-8 grid items-center gap-8 md:grid-cols-12">
           <div class="md:col-span-6">
             <div class="font-mono-accent text-xs uppercase tracking-wider text-indigo-400">
-              Учёт остатков для Wildberries, Ozon и розницы
+              Сквозная аналитика для SaaS и e-commerce
             </div>
             <h3 class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              Прекратите терять маржу из-за пустых полок и пересорта
+              Управляйте ростом выручки на одном экране
             </h3>
             <p class="mt-4 text-sm leading-relaxed text-zinc-400">
-              Сервис сверяет остатки по складам каждые 5 минут, сам формирует заказ поставщику и предупреждает, когда товара осталось меньше чем на неделю.
+              Подключаем CRM, рекламные кабинеты и эквайринг за 5 минут. Сервис автоматически считает ROMI, LTV и предупреждает о просадке конверсии.
             </p>
-            <div class="mt-6 flex items-center gap-4">
+            <div class="mt-6 flex flex-wrap items-center gap-4">
               <span class="rounded-lg bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white">
                 Попробовать 14 дней
               </span>
@@ -287,10 +142,10 @@ async function demoEnroll() {
             </div>
           </div>
 
-          <div class="rounded-xl border border-white/10 bg-[#161920] p-5 md:col-span-6">
+          <div class="rounded-xl border border-white/10 bg-[#111624] p-5 md:col-span-6">
             <div class="mb-4 flex items-center justify-between text-xs text-zinc-400">
-              <span>Оборачиваемость по складам</span>
-              <span class="font-mono-accent text-cyan-400">+24% за квартал</span>
+              <span>Динамика MRR по когортам</span>
+              <span class="font-mono-accent text-cyan-400">+38% за квартал</span>
             </div>
             <div class="grid h-32 grid-cols-6 items-end gap-2.5 border-b border-white/10 pb-3 pt-4">
               <div class="h-[42%] rounded-t bg-zinc-700" />
@@ -302,67 +157,178 @@ async function demoEnroll() {
             </div>
             <div class="mt-4 grid grid-cols-3 gap-3 text-xs">
               <div class="rounded-lg bg-black/30 p-3">
-                <div class="text-zinc-500">Позиций SKU</div>
-                <div class="font-mono-accent mt-1 text-base font-bold">14 280</div>
+                <div class="text-zinc-500">Конверсия</div>
+                <div class="font-mono-accent mt-1 text-base font-bold">4.8%</div>
               </div>
               <div class="rounded-lg bg-black/30 p-3">
-                <div class="text-zinc-500">Заказов/день</div>
-                <div class="font-mono-accent mt-1 text-base font-bold">840</div>
+                <div class="text-zinc-500">LTV / CAC</div>
+                <div class="font-mono-accent mt-1 text-base font-bold">4.2x</div>
               </div>
               <div class="rounded-lg bg-black/30 p-3">
-                <div class="text-zinc-500">Синхронизация</div>
-                <div class="font-mono-accent mt-1 text-base font-bold text-cyan-400">5 мин</div>
+                <div class="text-zinc-500">SLA</div>
+                <div class="font-mono-accent mt-1 text-base font-bold text-cyan-400">99.98%</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- DEMO 4: COURSE / SCHOOL -->
-      <div
-        v-else
-        class="bg-[#0B1B15] p-6 text-[#F1E9D6] sm:p-10"
-      >
-        <div class="flex items-center justify-between border-b border-[#F1E9D6]/15 pb-4">
-          <div class="font-mono-accent text-xl font-bold">Школа «Шрифт»</div>
-          <span class="font-mono-accent text-xs text-emerald-300">СТАРТ 18 МАЯ • 14 МЕСТ</span>
+      <!-- DEMO 2: AUTO DETAILING GARAGE 77 -->
+      <div v-else-if="activeDemo === 'detailing'" class="bg-[#09090B] p-6 text-[#FAFAFA] sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div class="font-mono-accent text-lg font-bold tracking-wider">GARAGE 77</div>
+          <RubberSegment
+            v-model="carClass"
+            :options="carClassOptions"
+            accent-color="#F97316"
+            size="sm"
+          />
         </div>
 
         <div class="mt-8 grid items-center gap-8 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <h3 class="text-3xl font-bold leading-[1.08] sm:text-4xl">
-              Типографика и журнальная вёрстка для веба
+          <div class="md:col-span-6 space-y-4">
+            <div class="font-mono-accent text-xs uppercase tracking-widest text-orange-400">
+              Детейлинг и полиуретан · Москва
+            </div>
+            <h3 class="text-3xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-4xl">
+              Возвращаем глубокий блеск и защищаем кузов на годы
             </h3>
-            <p class="mt-4 text-sm leading-relaxed text-[#F1E9D6]/75">
-              Восемь недель практики с арт-директорами. Научитесь работать со шрифтовыми парами, сетками и ритмом страницы.
-            </p>
-            <div class="mt-6 max-w-sm">
-              <SlideCommit
-                label="Проведите для записи на курс"
-                loading-label="Бронируем место..."
-                success-label="Вы в списке потока!"
-                accent-color="#10b981"
-                :on-commit="demoEnroll"
-                :auto-reset-ms="2400"
-              />
+            <div class="divide-y divide-white/10 border-y border-white/10 text-sm">
+              <div class="flex items-center justify-between py-2.5">
+                <span class="text-zinc-300">Восстановительная полировка 2 фазы</span>
+                <span class="font-mono-accent font-bold text-orange-400">{{ fmtPrice(18000) }}</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5">
+                <span class="text-zinc-300">Керамическое покрытие 9H (2 слоя)</span>
+                <span class="font-mono-accent font-bold text-orange-400">{{ fmtPrice(24000) }}</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5">
+                <span class="text-zinc-300">Зона риска полиуретаном XPEL</span>
+                <span class="font-mono-accent font-bold text-orange-400">{{ fmtPrice(65000) }}</span>
+              </div>
             </div>
           </div>
 
-          <div class="space-y-3 md:col-span-6">
-            <div class="rounded-xl border border-[#F1E9D6]/15 bg-[#122920] p-4">
-              <div class="font-mono-accent text-xs text-emerald-300">НЕДЕЛИ 1–3</div>
-              <div class="mt-1 font-semibold">Модульная сетка и ритм</div>
-              <div class="mt-1 text-xs text-[#F1E9D6]/65">Ломаем симметрию, работаем с полями и контрастом масштаба.</div>
+          <div class="md:col-span-6">
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-[#151519]">
+              <img
+                src="https://images.unsplash.com/photo-1705563666935-4d0a72709948?auto=format&fit=crop&w=1200&q=85"
+                alt="Автомобиль в тёмной студии детейлинга"
+                class="h-60 w-full object-cover sm:h-72"
+              />
+              <div class="flex items-center justify-between px-4 py-3 text-xs text-zinc-400">
+                <span>Гарантия по договору до 5 лет</span>
+                <span class="font-mono-accent text-orange-400">Фотоотчёт в Telegram</span>
+              </div>
             </div>
-            <div class="rounded-xl border border-[#F1E9D6]/15 bg-[#122920] p-4">
-              <div class="font-mono-accent text-xs text-emerald-300">НЕДЕЛИ 4–6</div>
-              <div class="mt-1 font-semibold">Кириллическая типографика</div>
-              <div class="mt-1 text-xs text-[#F1E9D6]/65">Подбор шрифтовых пар, настройка трекинга и интерлиньяжа.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO 3: PARKOUR CLUB URBAN JUMP -->
+      <div v-else-if="activeDemo === 'parkour'" class="bg-[#0A0A0C] p-6 text-[#F5F5F7] sm:p-10">
+        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+          <div class="font-mono-accent text-lg font-extrabold tracking-tight">URBAN JUMP</div>
+          <span class="rounded bg-[#b8f229] px-3.5 py-1.5 text-xs font-bold uppercase text-black">
+            Пробная · 0 ₽
+          </span>
+        </div>
+
+        <div class="mt-8 grid items-center gap-8 md:grid-cols-12">
+          <div class="md:col-span-6 space-y-4">
+            <div class="font-mono-accent text-xs uppercase tracking-widest text-[#b8f229]">
+              Паркур и фриран для детей и взрослых
             </div>
-            <div class="rounded-xl border border-[#F1E9D6]/15 bg-[#122920] p-4">
-              <div class="font-mono-accent text-xs text-emerald-300">НЕДЕЛИ 7–8</div>
-              <div class="mt-1 font-semibold">Сборка финального проекта</div>
-              <div class="mt-1 text-xs text-[#F1E9D6]/65">Разбор работ в прямом эфире и кейс в портфолио.</div>
+            <h3 class="text-3xl font-extrabold uppercase leading-[0.98] sm:text-4xl">
+              Прыгай выше, приземляйся безопасно
+            </h3>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button
+                v-for="z in parkourZones"
+                :key="z.id"
+                type="button"
+                @click="parkourZone = z.id"
+                class="rounded border px-3 py-1.5 text-xs font-semibold transition"
+                :class="
+                  parkourZone === z.id
+                    ? 'border-[#b8f229] bg-[#b8f229] text-black'
+                    : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/30'
+                "
+              >
+                {{ z.title }}
+              </button>
+            </div>
+            <div class="rounded-lg border border-white/10 bg-[#141418] p-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-white">{{ activeParkourZone.title }}</span>
+                <span class="font-mono-accent text-[#b8f229]">{{ activeParkourZone.area }}</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">{{ activeParkourZone.desc }}</p>
+            </div>
+          </div>
+
+          <div class="md:col-span-6">
+            <img
+              src="https://images.unsplash.com/photo-1555131672-5fc5c9dec8dc?auto=format&fit=crop&w=1200&q=85"
+              alt="Атлет в паркур-прыжке"
+              class="h-64 w-full rounded border border-white/15 object-cover sm:h-80"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- DEMO 4: BISTRO SOLYANKA -->
+      <div v-else class="bg-[#13100E] p-6 text-[#F5EDE0] sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F5EDE0]/15 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="font-mono-accent text-lg font-bold">Solyanka Bistro</span>
+            <span class="hidden items-center gap-1 text-xs text-[#E88A66] sm:inline-flex">
+              <MapPin class="h-3.5 w-3.5" /> ул. Солянка, 12
+            </span>
+          </div>
+          <RubberSegment v-model="bistroTab" :options="bistroTabs" accent-color="#D96B43" size="sm" />
+        </div>
+
+        <div class="mt-8 grid items-center gap-8 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+              alt="Авторская подача блюда"
+              class="h-64 w-full rounded-xl border border-[#F5EDE0]/15 object-cover sm:h-72"
+            />
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <h3 class="text-2xl font-bold leading-tight sm:text-3xl">
+              Свежая паста, дровяная печь и сезонное меню
+            </h3>
+            <div v-if="bistroTab === 'pasta'" class="divide-y divide-[#F5EDE0]/10 text-sm">
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Тальолини с чёрным трюфелем</div><div class="text-xs text-[#F5EDE0]/55">Сливочный соус, выдержанный пармезан</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">1 190 ₽</span>
+              </div>
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Фокачча из печи с розмарином</div><div class="text-xs text-[#F5EDE0]/55">Собственная закваска, оливковое масло</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">420 ₽</span>
+              </div>
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Лосось с печёными овощами</div><div class="text-xs text-[#F5EDE0]/55">Цитрусовый глянцевый соус</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">1 490 ₽</span>
+              </div>
+            </div>
+            <div v-else class="divide-y divide-[#F5EDE0]/10 text-sm">
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Тартар из говядины</div><div class="text-xs text-[#F5EDE0]/55">Трюфельный айоли, хрустящий багет</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">890 ₽</span>
+              </div>
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Буррата с печёным перцем</div><div class="text-xs text-[#F5EDE0]/55">Базиликовое масло, кедровые орехи</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">960 ₽</span>
+              </div>
+              <div class="flex items-baseline justify-between py-2.5">
+                <div><div class="font-semibold">Крудо из морского окуня</div><div class="text-xs text-[#F5EDE0]/55">Юдзу, зелёный чили, фенхель</div></div>
+                <span class="font-mono-accent font-bold text-[#E88A66]">940 ₽</span>
+              </div>
             </div>
           </div>
         </div>

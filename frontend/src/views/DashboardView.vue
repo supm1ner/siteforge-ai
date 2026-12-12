@@ -156,7 +156,7 @@ async function deleteSite(site: SiteItem) {
       <AuroraBackground primary-color="#6366f1" secondary-color="#06b6d4" />
     </div>
 
-    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6">
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <div class="font-mono-accent text-xs uppercase tracking-widest text-indigo-400">Рабочее пространство</div>

@@ -1,13 +1,16 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowUpRight, LogOut } from 'lucide-vue-next'
+import { ArrowUpRight, LogOut, Menu, X } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 const router = useRouter()
+const mobileOpen = ref(false)
 
 function handleLogout() {
   auth.logout()
+  mobileOpen.value = false
   router.push('/')
 }
 </script>
@@ -74,6 +77,30 @@ function handleLogout() {
             <ArrowUpRight class="h-3.5 w-3.5" />
           </router-link>
         </template>
+
+        <button
+          type="button"
+          @click="mobileOpen = !mobileOpen"
+          aria-label="Меню"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-200 md:hidden"
+        >
+          <X v-if="mobileOpen" class="h-4 w-4" />
+          <Menu v-else class="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+
+    <div
+      v-if="mobileOpen"
+      class="border-t border-white/[0.08] bg-[#060608]/95 px-4 py-4 text-sm text-zinc-300 backdrop-blur-xl md:hidden"
+    >
+      <div class="flex flex-col space-y-2.5">
+        <a href="/#demos" @click="mobileOpen = false" class="py-1 hover:text-white">Примеры</a>
+        <a href="/#features" @click="mobileOpen = false" class="py-1 hover:text-white">Возможности</a>
+        <router-link to="/templates" @click="mobileOpen = false" class="py-1 hover:text-white">Шаблоны</router-link>
+        <a href="/#pricing" @click="mobileOpen = false" class="py-1 hover:text-white">Тарифы</a>
+        <router-link v-if="auth.state.user" to="/dashboard" @click="mobileOpen = false" class="py-1 hover:text-white">Проекты</router-link>
+        <router-link v-if="auth.state.user" to="/billing" @click="mobileOpen = false" class="py-1 hover:text-white">Оплата</router-link>
       </div>
     </div>
   </header>
