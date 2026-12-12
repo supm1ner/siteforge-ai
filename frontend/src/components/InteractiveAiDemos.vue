@@ -4,12 +4,12 @@ import { ArrowUpRight, Clock, MapPin, Sparkles } from 'lucide-vue-next'
 import RubberSegment from '@/components/effects/RubberSegment.vue'
 import SlideCommit from '@/components/effects/SlideCommit.vue'
 
-const activeDemo = ref<'coffee' | 'arch' | 'saas' | 'school'>('coffee')
+const activeDemo = ref<'saas' | 'coffee' | 'arch' | 'school'>('saas')
 
 const demoOptions = [
+  { value: 'saas', label: 'SaaS-сервис' },
   { value: 'coffee', label: 'Кофейня' },
   { value: 'arch', label: 'Арх-бюро' },
-  { value: 'saas', label: 'SaaS-сервис' },
   { value: 'school', label: 'Онлайн-курс' },
 ]
 
@@ -91,113 +91,113 @@ async function demoEnroll() {
         </div>
       </div>
 
-      <!-- DEMO 1: COFFEE SHOP -->
+      <!-- DEMO 1: COFFEE SHOP (Dark Espresso Editorial) -->
       <div
         v-if="activeDemo === 'coffee'"
-        class="bg-[#F6F0E4] p-6 text-[#231A15] sm:p-10"
+        class="bg-[#13100E] p-6 text-[#F5EDE0] sm:p-10"
       >
-        <div class="flex items-center justify-between border-b border-[#231A15]/15 pb-4">
+        <div class="flex items-center justify-between border-b border-[#F5EDE0]/15 pb-4">
           <div class="font-mono-accent text-xl font-bold tracking-tight">Покровка 19</div>
-          <div class="hidden gap-6 text-xs font-medium uppercase tracking-wider text-[#231A15]/70 sm:flex">
+          <div class="hidden gap-6 text-xs font-medium uppercase tracking-wider text-[#F5EDE0]/65 sm:flex">
             <span>Меню</span>
             <span>Зерно</span>
             <span>Контакты</span>
           </div>
-          <span class="rounded-full bg-[#C85A32] px-4 py-1.5 text-xs font-semibold text-white">
+          <span class="rounded-full bg-[#D96B43] px-4 py-1.5 text-xs font-semibold text-white">
             Забронировать стол
           </span>
         </div>
 
         <div class="mt-8 grid items-start gap-8 md:grid-cols-12">
           <div class="md:col-span-6">
-            <div class="flex items-center gap-4 text-xs font-medium text-[#C85A32]">
+            <div class="flex items-center gap-4 text-xs font-medium text-[#E88A66]">
               <span class="inline-flex items-center gap-1"><Clock class="h-3.5 w-3.5" /> 08:00 – 22:00</span>
               <span class="inline-flex items-center gap-1"><MapPin class="h-3.5 w-3.5" /> Москва, Покровка, 19</span>
             </div>
             <h3 class="mt-4 text-3xl font-bold leading-[1.06] tracking-tight sm:text-4xl">
               Свежая обжарка и слоёная выпечка к 8 утра
             </h3>
-            <p class="mt-4 text-sm leading-relaxed text-[#231A15]/75">
+            <p class="mt-4 text-sm leading-relaxed text-[#F5EDE0]/70">
               Варим фильтр на зерне класса спешелти из Эфиопии и Колумбии. Выпекаем круассаны на фермерском сливочном масле каждые два часа.
             </p>
             <div class="mt-6 flex flex-wrap gap-3">
-              <div class="rounded-lg border border-[#231A15]/15 bg-[#EDE4D3] px-4 py-2.5 text-xs">
+              <div class="rounded-lg border border-[#F5EDE0]/12 bg-[#1D1815] px-4 py-2.5 text-xs">
                 <div class="font-semibold">С собой −15%</div>
-                <div class="text-[#231A15]/65">В свою кружку весь день</div>
+                <div class="text-[#F5EDE0]/60">В свою кружку весь день</div>
               </div>
-              <div class="rounded-lg border border-[#231A15]/15 bg-[#EDE4D3] px-4 py-2.5 text-xs">
+              <div class="rounded-lg border border-[#F5EDE0]/12 bg-[#1D1815] px-4 py-2.5 text-xs">
                 <div class="font-semibold">Wi-Fi и розетки</div>
-                <div class="text-[#231A15]/65">Тихий зал на втором этаже</div>
+                <div class="text-[#F5EDE0]/60">Тихий зал на втором этаже</div>
               </div>
             </div>
           </div>
 
-          <div class="rounded-xl border border-[#231A15]/15 bg-[#FCF8F0] p-5 md:col-span-6">
+          <div class="rounded-xl border border-[#F5EDE0]/12 bg-[#1B1613] p-5 md:col-span-6">
             <div class="mb-4 flex items-center justify-between">
-              <span class="font-mono-accent text-xs uppercase tracking-wider text-[#231A15]/60">Меню дня</span>
-              <RubberSegment v-model="cafeTab" :options="cafeTabs" accent-color="#231A15" size="sm" />
+              <span class="font-mono-accent text-xs uppercase tracking-wider text-[#F5EDE0]/55">Меню дня</span>
+              <RubberSegment v-model="cafeTab" :options="cafeTabs" accent-color="#D96B43" size="sm" />
             </div>
 
-            <div v-if="cafeTab === 'coffee'" class="divide-y divide-[#231A15]/10 text-sm">
+            <div v-if="cafeTab === 'coffee'" class="divide-y divide-[#F5EDE0]/10 text-sm">
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Фильтр Эфиопия Гуджи</div>
-                  <div class="text-xs text-[#231A15]/60">Бергамот, персик, жасмин • 250 мл</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Бергамот, персик, жасмин • 250 мл</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">270 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">270 ₽</span>
               </div>
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Флэт уайт на овсяном</div>
-                  <div class="text-xs text-[#231A15]/60">Двойной эспрессо Бразилия • 200 мл</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Двойной эспрессо Бразилия • 200 мл</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">310 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">310 ₽</span>
               </div>
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Пряный раф с кардамоном</div>
-                  <div class="text-xs text-[#231A15]/60">Сливки 11%, молотый кардамон • 300 мл</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Сливки 11%, молотый кардамон • 300 мл</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">340 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">340 ₽</span>
               </div>
             </div>
 
-            <div v-else class="divide-y divide-[#231A15]/10 text-sm">
+            <div v-else class="divide-y divide-[#F5EDE0]/10 text-sm">
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Миндальный круассан</div>
-                  <div class="text-xs text-[#231A15]/60">Франжипан, лепестки миндаля</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Франжипан, лепестки миндаля</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">310 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">310 ₽</span>
               </div>
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Бриошь с фисташкой</div>
-                  <div class="text-xs text-[#231A15]/60">Заварной крем на иранской фисташке</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Заварной крем на иранской фисташке</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">340 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">340 ₽</span>
               </div>
               <div class="flex items-baseline justify-between py-3">
                 <div>
                   <div class="font-semibold">Канеле с ромом и ванилью</div>
-                  <div class="text-xs text-[#231A15]/60">Карамельная корочка, нежный центр</div>
+                  <div class="text-xs text-[#F5EDE0]/55">Карамельная корочка, нежный центр</div>
                 </div>
-                <span class="font-mono-accent text-base font-bold text-[#C85A32]">220 ₽</span>
+                <span class="font-mono-accent text-base font-bold text-[#E88A66]">220 ₽</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- DEMO 2: ARCHITECTURE STUDIO -->
+      <!-- DEMO 2: ARCHITECTURE STUDIO (Dark Slate Concrete) -->
       <div
         v-else-if="activeDemo === 'arch'"
-        class="bg-[#EAE7DF] p-6 text-[#141413] sm:p-10"
+        class="bg-[#111317] p-6 text-[#EAE7DF] sm:p-10"
       >
-        <div class="flex items-center justify-between border-b border-[#141413] pb-3 text-xs font-medium uppercase tracking-widest">
+        <div class="flex items-center justify-between border-b border-white/15 pb-3 text-xs font-medium uppercase tracking-widest">
           <span class="font-mono-accent text-sm font-bold">БЮРО СЕВЕР-ЮГ</span>
-          <span class="hidden sm:inline">МОСКВА / САНКТ-ПЕТЕРБУРГ</span>
-          <span>+7 (495) 810-24-11</span>
+          <span class="hidden text-zinc-400 sm:inline">МОСКВА / САНКТ-ПЕТЕРБУРГ</span>
+          <span class="text-zinc-300">+7 (495) 810-24-11</span>
         </div>
 
         <div class="mt-7 grid gap-8 md:grid-cols-12">
@@ -205,18 +205,18 @@ async function demoEnroll() {
             <h3 class="text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-4xl">
               ЧАСТНЫЕ ДОМА И ОБЩЕСТВЕННЫЕ ПРОСТРАНСТВА
             </h3>
-            <p class="mt-4 max-w-lg text-sm leading-relaxed text-[#141413]/75">
+            <p class="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400">
               Проектируем с нуля: геология участка, архитектура, рабочая документация и авторский надзор до сдачи ключей.
             </p>
 
-            <div class="mt-6 border-t border-[#141413]/20">
+            <div class="mt-6 border-t border-white/15">
               <button
                 v-for="proj in archProjects"
                 :key="proj.id"
                 type="button"
                 @click="selectedArchId = proj.id"
-                class="flex w-full items-center justify-between border-b border-[#141413]/15 py-3 text-left text-sm transition"
-                :class="selectedArchId === proj.id ? 'bg-[#141413] px-3 text-[#EAE7DF]' : 'hover:bg-[#141413]/5 px-1'"
+                class="flex w-full items-center justify-between border-b border-white/10 py-3 text-left text-sm transition"
+                :class="selectedArchId === proj.id ? 'bg-indigo-500/20 px-3 text-white' : 'hover:bg-white/[0.04] px-1 text-zinc-300'"
               >
                 <span class="font-medium">
                   <span class="font-mono-accent mr-3 text-xs opacity-60">{{ proj.id }}</span>
@@ -227,22 +227,22 @@ async function demoEnroll() {
             </div>
           </div>
 
-          <div class="flex flex-col justify-between border border-[#141413] bg-[#F5F3EE] p-6 md:col-span-5">
+          <div class="flex flex-col justify-between border border-white/15 bg-[#181B22] p-6 md:col-span-5">
             <div>
-              <div class="font-mono-accent flex items-center justify-between text-xs uppercase text-[#141413]/60">
+              <div class="font-mono-accent flex items-center justify-between text-xs uppercase text-zinc-400">
                 <span>ОБЪЕКТ {{ activeArch.id }}</span>
                 <span>{{ activeArch.year }}</span>
               </div>
-              <div class="mt-4 flex h-28 items-end justify-between border border-[#141413]/20 bg-[#DCD8CE] p-4">
-                <span class="text-xs font-medium uppercase">{{ activeArch.material }}</span>
-                <ArrowUpRight class="h-4 w-4" />
+              <div class="mt-4 flex h-28 items-end justify-between border border-white/10 bg-[#21252F] p-4">
+                <span class="text-xs font-medium uppercase text-zinc-200">{{ activeArch.material }}</span>
+                <ArrowUpRight class="h-4 w-4 text-indigo-400" />
               </div>
               <h4 class="mt-5 text-2xl font-bold">{{ activeArch.name }}</h4>
-              <p class="mt-1 text-sm text-[#141413]/70">{{ activeArch.note }}</p>
+              <p class="mt-1 text-sm text-zinc-400">{{ activeArch.note }}</p>
             </div>
-            <div class="mt-6 flex items-center justify-between border-t border-[#141413]/15 pt-4 text-xs font-semibold">
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold">
               <span>Площадь: {{ activeArch.area }}</span>
-              <span class="text-[#1D4ED8] underline">Смотреть чертежи</span>
+              <span class="text-indigo-400 underline">Смотреть чертежи</span>
             </div>
           </div>
         </div>

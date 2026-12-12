@@ -17,6 +17,7 @@ from .demo_blueprints_extra import (
     build_yoga_blocks,
 )
 from .media_library import VERIFIED_NICHE_PHOTOS
+from .tilda_blocks_pack import TAILBLOCKS_PRESETS, build_tailblocks_templates
 
 BLOCK_PRESETS: list[dict[str, Any]] = [
     {
@@ -404,6 +405,7 @@ BLOCK_PRESETS: list[dict[str, Any]] = [
         },
     },
 ]
+BLOCK_PRESETS.extend(TAILBLOCKS_PRESETS)
 
 
 _coffee_tpl_blocks = _coffee_blueprint(
@@ -1569,6 +1571,7 @@ TEMPLATES: list[dict[str, Any]] = [
         "blocks": _auto_tpl_blocks,
     },
 ]
+TEMPLATES.extend(build_tailblocks_templates())
 
 
 def get_template_by_id(template_id: str) -> dict[str, Any] | None:

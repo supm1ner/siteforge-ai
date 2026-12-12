@@ -75,6 +75,8 @@ const selectedBlockId = ref<string | null>(null)
 const leftTab = ref<'blocks' | 'theme' | 'ai'>('blocks')
 const viewport = ref<'desktop' | 'tablet' | 'mobile'>('desktop')
 const showBlockModal = ref(false)
+const blockCategoryFilter = ref('Все')
+const blockSearch = ref('')
 const showRawHtml = ref(false)
 const aiModel = ref('gc/gemini-2.5-flash')
 
@@ -104,6 +106,25 @@ const editableDom = computed(() => {
     return null
   }
   return extractEditableFields(selectedBlock.value.data.html)
+})
+
+const blockCategories = computed(() => {
+  const cats = new Set<string>(['Все'])
+  presets.value.forEach((p) => cats.add(p.category || 'Другое'))
+  return Array.from(cats)
+})
+
+const filteredPresets = computed(() => {
+  const q = blockSearch.value.trim().toLowerCase()
+  return presets.value.filter((p) => {
+    const matchCat = blockCategoryFilter.value === 'Все' || p.category === blockCategoryFilter.value
+    const matchSearch =
+      !q ||
+      p.label.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    return matchCat && matchSearch
+  })
 })
 
 const historyStack = ref<string[]>([])
@@ -994,17 +1015,44 @@ function getBlockLabel(blkOrType: SiteBlock | string) {
 
     <!-- Add Block Modal -->
     <div v-if="showBlockModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div class="max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0d12] shadow-2xl">
+      <div class="flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0d12] shadow-2xl">
         <div class="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
-          <h3 class="text-lg font-semibold text-white">Библиотека готовых блоков</h3>
+          <div>
+            <h3 class="text-lg font-semibold text-white">Библиотека готовых блоков ({{ presets.length }})</h3>
+            <p class="text-xs text-zinc-400">Адаптивные секции и компоненты в стиле Tilda &amp; Tailblocks (MIT)</p>
+          </div>
           <button @click="showBlockModal = false" class="rounded-full border border-white/10 p-1.5 text-zinc-400 hover:text-white">
             <X class="h-4 w-4" />
           </button>
         </div>
-        <div class="grid max-h-[70vh] gap-3 overflow-y-auto p-6 sm:grid-cols-2">
+        <div class="space-y-3 border-b border-white/[0.08] bg-black/30 px-6 py-3">
+          <input
+            v-model="blockSearch"
+            type="text"
+            placeholder="Поиск блока (например: таймлайн, отзывы, тарифы, форма)..."
+            class="w-full rounded-xl border border-white/10 bg-[#060608] px-3.5 py-2 text-xs text-white outline-none focus:border-indigo-500"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              v-for="cat in blockCategories"
+              :key="cat"
+              type="button"
+              @click="blockCategoryFilter = cat"
+              class="rounded-full border px-3 py-1 text-[11px] font-medium transition"
+              :class="
+                blockCategoryFilter === cat
+                  ? 'border-indigo-500 bg-indigo-500/20 text-white'
+                  : 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white'
+              "
+            >
+              {{ cat }}
+            </button>
+          </div>
+        </div>
+        <div class="grid flex-1 gap-3 overflow-y-auto p-6 sm:grid-cols-2">
           <button
-            v-for="preset in presets"
-            :key="preset.type"
+            v-for="preset in filteredPresets"
+            :key="preset.label"
             @click="addBlockFromPreset(preset)"
             class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-left transition hover:border-indigo-500/60 hover:bg-indigo-500/10"
           >
