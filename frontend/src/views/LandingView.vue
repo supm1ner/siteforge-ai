@@ -2,7 +2,6 @@
 import { onMounted, ref } from 'vue'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-vue-next'
 import { apiFetch } from '@/api/client'
-import AuroraBackground from '@/components/effects/AuroraBackground.vue'
 import ParticlesCanvas from '@/components/effects/ParticlesCanvas.vue'
 import BlurText from '@/components/effects/BlurText.vue'
 import SpotlightCard from '@/components/effects/SpotlightCard.vue'
@@ -38,13 +37,12 @@ onMounted(async () => {
 
 <template>
   <main class="relative overflow-hidden bg-[#060608] text-zinc-100">
-    <!-- Seamless top atmospheric backdrop (Aurora + Particles + Grid with smooth bottom fade) -->
+    <!-- Clean dark architectural grid backdrop (no color gradients) -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 h-[1120px] [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]"
+      class="pointer-events-none absolute inset-x-0 top-0 h-[980px] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]"
     >
-      <div class="absolute inset-0 bg-hairline-grid [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]" />
-      <AuroraBackground primary-color="#6366f1" secondary-color="#06b6d4" />
-      <ParticlesCanvas color="#a5b4fc" :count="42" />
+      <div class="absolute inset-0 bg-hairline-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+      <ParticlesCanvas color="#a5b4fc" :count="34" />
     </div>
 
     <!-- HERO SECTION -->
