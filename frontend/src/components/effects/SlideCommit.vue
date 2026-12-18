@@ -120,46 +120,51 @@ onBeforeUnmount(() => {
   <div
     ref="trackRef"
     @dragstart.prevent
-    class="relative flex h-12 w-full select-none items-center overflow-hidden rounded-full border p-1 transition-colors duration-300"
+    class="sc-track relative flex h-12 w-full select-none items-center overflow-hidden rounded-full border p-1 transition-colors duration-300"
     :class="[
       state === 'error' ? 'animate-shake border-rose-500/60 bg-rose-950/30' : '',
-      state === 'success' ? 'border-emerald-500/60 bg-emerald-500/15' : 'border-white/15 bg-white/[0.04]',
+      state === 'success' ? 'border-emerald-400/70 bg-emerald-500/15' : 'border-white/15 bg-[#0c0d14]',
     ]"
   >
-    <!-- Progress fill -->
+    <!-- Ambient flowing gradient shimmer on track -->
     <div
       v-if="state === 'idle'"
-      class="pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-25"
+      class="sc-shimmer pointer-events-none absolute inset-0 rounded-full opacity-45"
+    />
+
+    <!-- Gradient progress trail behind thumb -->
+    <div
+      v-if="state === 'idle'"
+      class="sc-gradient-flow pointer-events-none absolute inset-y-0 left-0 rounded-full opacity-75"
       :style="{
         width: `${dragX + 44}px`,
-        backgroundColor: accentColor,
         transition: dragging ? 'none' : 'width 280ms cubic-bezier(0.22, 1, 0.36, 1)',
       }"
     />
 
     <!-- Center Label -->
     <div
-      class="pointer-events-none flex w-full items-center justify-center gap-2 text-xs font-semibold tracking-wide transition-opacity duration-150"
-      :style="{ opacity: state === 'idle' ? Math.max(0.15, 1 - progress * 0.85) : 1 }"
+      class="pointer-events-none relative z-10 flex w-full items-center justify-center gap-2 text-xs font-semibold tracking-wide transition-opacity duration-150"
+      :style="{ opacity: state === 'idle' ? Math.max(0.2, 1 - progress * 0.85) : 1 }"
     >
       <template v-if="state === 'loading'">
-        <Loader2 class="h-4 w-4 animate-spin text-indigo-300" />
-        <span class="text-zinc-200">{{ loadingLabel }}</span>
+        <Loader2 class="h-4 w-4 animate-spin text-cyan-300" />
+        <span class="text-white">{{ loadingLabel }}</span>
       </template>
       <template v-else-if="state === 'success'">
-        <Check class="h-4 w-4 text-emerald-400" />
-        <span class="text-emerald-300">{{ successLabel }}</span>
+        <Check class="h-4 w-4 text-emerald-300" />
+        <span class="text-emerald-200">{{ successLabel }}</span>
       </template>
       <template v-else-if="state === 'error'">
         <X class="h-4 w-4 text-rose-400" />
         <span class="text-rose-300">{{ errorLabel }}</span>
       </template>
       <template v-else>
-        <span class="pl-8 text-zinc-300">{{ label }}</span>
+        <span class="sc-text-shimmer pl-8">{{ label }}</span>
       </template>
     </div>
 
-    <!-- Draggable Thumb -->
+    <!-- Gradient Draggable Thumb -->
     <div
       v-if="state === 'idle' || state === 'error'"
       ref="thumbRef"
@@ -170,10 +175,9 @@ onBeforeUnmount(() => {
       aria-valuemax="100"
       @pointerdown="onPointerDown"
       @keydown.enter.space.prevent="maxDrag = computeMaxDrag(); triggerCommit()"
-      class="absolute left-1 top-1 flex h-10 w-10 cursor-grab items-center justify-center rounded-full text-white shadow-lg active:cursor-grabbing touch-none will-change-transform"
+      class="sc-gradient-flow absolute left-1 top-1 z-20 flex h-10 w-10 cursor-grab items-center justify-center rounded-full text-white shadow-[0_0_24px_rgba(99,102,241,0.55)] ring-1 ring-white/30 active:cursor-grabbing touch-none will-change-transform"
       :style="{
-        backgroundColor: accentColor,
-        transform: `translate3d(${dragX}px, 0, 0) scale(${dragging ? 1.05 : 1})`,
+        transform: `translate3d(${dragX}px, 0, 0) scale(${dragging ? 1.07 : 1})`,
         transition: dragging
           ? 'none'
           : 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -185,6 +189,54 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+@keyframes scFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes scTextSweep {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+.sc-gradient-flow {
+  background: linear-gradient(110deg, #6366f1 0%, #06b6d4 35%, #a855f7 70%, #6366f1 100%);
+  background-size: 240% 240%;
+  animation: scFlow 4.5s ease infinite;
+}
+
+.sc-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(6, 182, 212, 0.24) 40%,
+    rgba(168, 85, 247, 0.18) 70%,
+    rgba(99, 102, 241, 0.14) 100%
+  );
+  background-size: 240% 100%;
+  animation: scFlow 5.5s ease infinite;
+}
+
+.sc-text-shimmer {
+  background: linear-gradient(90deg, #a1a1aa 0%, #ffffff 45%, #a5b4fc 55%, #a1a1aa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: scTextSweep 3.2s linear infinite;
+}
+
 @keyframes shake {
   0%,
   100% {

@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router'
 import { Crown, Eye, Lock, Sparkles, X } from 'lucide-vue-next'
 import { apiFetch } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import AuroraBackground from '@/components/effects/AuroraBackground.vue'
 import SpotlightCard from '@/components/effects/SpotlightCard.vue'
 import RubberSegment from '@/components/effects/RubberSegment.vue'
 import PreviewIframe from '@/components/PreviewIframe.vue'
@@ -93,7 +92,6 @@ async function useTemplate(tpl: TemplateItem) {
   <div class="relative min-h-[calc(100vh-56px)] overflow-hidden bg-[#060608]">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:linear-gradient(to_bottom,black_30%,transparent_100%)]">
       <div class="absolute inset-0 bg-hairline-grid [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_75%)]" />
-      <AuroraBackground primary-color="#6366f1" secondary-color="#06b6d4" />
     </div>
 
     <div class="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6">

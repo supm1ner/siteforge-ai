@@ -3,7 +3,6 @@ import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowRight } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
-import AuroraBackground from '@/components/effects/AuroraBackground.vue'
 import ParticlesCanvas from '@/components/effects/ParticlesCanvas.vue'
 import SpotlightCard from '@/components/effects/SpotlightCard.vue'
 import RubberSegment from '@/components/effects/RubberSegment.vue'
@@ -54,7 +53,6 @@ async function submit() {
   <div class="relative flex min-h-[calc(100vh-56px)] items-center justify-center overflow-hidden bg-[#060608] px-4 py-14">
     <div class="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]">
       <div class="absolute inset-0 bg-hairline-grid" />
-      <AuroraBackground primary-color="#6366f1" secondary-color="#06b6d4" />
       <ParticlesCanvas color="#a5b4fc" :count="30" />
     </div>
 
